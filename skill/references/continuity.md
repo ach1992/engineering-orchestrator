@@ -72,7 +72,7 @@ A user-relayed new-Master prompt should be compact and use [relay-transport.md](
 ```text
 Use github-project-orchestrator as MASTER.
 Repository(s): <exact active repository(s)>
-Mode: RECOVER.
+Mode: Recover and continue.
 Project authority: <ADVISORY | MANAGED | AUTONOMOUS_WITH_GATES>
 Repository mutation scope: <exact authorized repositories>
 Scoped approvals: <exact active grants or none>
