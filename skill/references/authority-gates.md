@@ -63,15 +63,15 @@ Distinguish source implementation, published release, installed host, client-exp
 
 Reuse still-valid capability evidence; refresh when the task, connection, environment, permissions or observed behavior changes. Simple metadata/docs work needs no exhaustive tool or host sweep. Do not build a capability registry.
 
-If a needed option is unavailable/degraded, inspect reasonable authorized equivalents, then report the precise remaining limitation. Uncertainty blocks only dependent work. Before creating or repeating execution resources, apply [continuity.md](continuity.md).
+If a needed option is unavailable/degraded, inspect reasonable authorized equivalents; use unfiltered output when necessary or report the precise remaining limitation. Uncertainty blocks only dependent work. Before creating or repeating execution resources, apply [continuity.md](continuity.md).
 
 ### Evidence retrieval
 
-Match the read to the decision: metadata for status/identity, discussion for decisions/findings, and relevant source/diff plus required checks for acceptance. Prefer an adequate native narrow operation. Otherwise, when supported, select needed fields from one response before emitting it, and reuse that response for dependent questions. Expand when the decision requires more; a metadata view is not a review.
+Use metadata for status/identity, discussion for decisions/findings, and relevant source/diff plus required checks for acceptance. Prefer an adequate native narrow read or supported field selection, reusing the response.
 
-Preserve source/object/revision identity, provenance, nested failures, unknown/partial state, pagination/continuation and useful diagnostic context. A top-level success or empty field does not prove completeness. Remove a duplicate representation only when it is redundant for this question: nonempty Markdown may suffice for reading a comment, while missing Markdown or a rendering question needs the other representation. Retain the original response while useful or an exact retrieval locator, and expose material omissions/limitations. Never discard required evidence merely to shorten output.
+Preserve identity/provenance, nested failures, unknown/partial state, pagination/continuation and useful diagnostics. A success flag or empty field does not prove completeness. Omit duplicate representations only when equivalent for this question; keep fallback content such as HTML when Markdown is absent. Retain the original or an exact retrieval locator and state material omissions.
 
-Batch independent reads when supported; keep dependent reads and mutations ordered. Reuse still-valid results and refresh invalidated facts at their required boundary. If the client cannot select output, use a suitable supported route or accept its cost; do not invent filtering or add a wrapper by default. Fewer emitted bytes are a proxy, not measured token/cache/credit or network savings.
+Batch independent reads; order dependent reads and mutations.
 
 ### Rejected execution and Safety Checks
 

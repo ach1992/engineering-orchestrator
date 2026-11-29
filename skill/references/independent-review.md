@@ -8,7 +8,7 @@ Prefer one independent review after the candidate is stable enough for acceptanc
 
 ## Dispatch
 
-Give the reviewer only what is needed to reproduce the review envelope. Carry its exact identity and authority inline; reference the accepted work item, validation evidence and receiving contract without duplicating their bodies when accessible. Reuse the applicable contract already available to the receiver at the same revision, not an earlier candidate's verdict:
+Give the reviewer only what is needed to reproduce the review envelope:
 
 ```text
 # INDEPENDENT REVIEW

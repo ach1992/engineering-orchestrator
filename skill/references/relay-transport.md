@@ -2,9 +2,7 @@
 
 Load only for a **MachineRelay** intended for another agent/chat. Domain references own payload semantics; this file owns transport.
 
-Render exactly one self-contained fenced copy block; current-user explanation may stay outside.
-
-Self-contained means actionable from the block and receiver-accessible references, not embedding every source body. Choose inline content versus references by total sender/receiver effort and correctness; do not merely shift text into repeated lookups. Domain-required identity, authority, findings and limitations remain complete.
+Render exactly one fenced copy block, actionable from its contents and receiver-accessible references. Choose inline text or references by total sender/receiver effort. Keep current-user explanation outside.
 
 Before sending, verify:
 

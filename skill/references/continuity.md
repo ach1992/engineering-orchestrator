@@ -81,4 +81,4 @@ Current locator: <active Issue/PR/milestone/release when useful>
 Do not rely on this relay as live truth. Reconcile current repository/GitHub/CI/release evidence first, then continue until a real boundary.
 ```
 
-Use direct locators to the natural current sources instead of copying their bodies or creating a separate handoff document. Keep the bootstrapping authority/scope and any necessary context those locators cannot supply. An inline snapshot identifies its source/revision and limitations; it never substitutes for a required live check. Do not copy full project history into the rotation prompt.
+Do not copy full project history into the rotation prompt.

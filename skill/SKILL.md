@@ -42,9 +42,7 @@ Ask the user only for real authorization, an owner-level decision, or unavailabl
 
 ## Load only when triggered
 
-Reuse applicable guidance already available in the current context from the same revision. Read again when it is missing, changed, or a newly relevant section is needed; this does not replace required checks of mutable evidence.
-
-Fit emitted results to observed client limits by selecting relevant sections/fields or splitting presentation before truncation. If presentation is incomplete, recover the missing part from retained data or a bounded continuation instead of repeating the full read.
+Reuse guidance already in context at the current revision; load missing or changed sections. Fit results to observed client limits and recover truncated portions from retained data or supported continuations.
 
 | Trigger | Load |
 |---|---|
@@ -60,8 +58,6 @@ Fit emitted results to observed client limits by selecting relevant sections/fie
 | before encoding a fixed compatibility/operational assumption or limit, or selecting a control, prerequisite, failure policy, or recovery layer; another material engineering concern changes implementation or evidence | [engineering-quality.md](references/engineering-quality.md) |
 | unresolved user-interface judgment could change intended user-visible behavior or interaction | [interface-specialist.md](references/interface-specialist.md) |
 | a prompt/result is intended for another agent/chat | [relay-transport.md](references/relay-transport.md) |
-
-Apply [relay transport](references/relay-transport.md) when sending a prompt or result to another agent or chat.
 
 ## Worker entry
 
