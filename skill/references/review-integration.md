@@ -22,7 +22,7 @@ Use Draft/Ready when the platform or repository gives it useful semantics.
 
 Before adopting a PR, dispatching independent review, or merging, establish or reuse provenance for its current HEAD. Check creator, source repository/branch, authors and committers of PR-introduced commits, available authenticated push actors, and fit with authorized work. Git metadata and green CI alone cannot establish origin. If provenance conflicts or remains unexplained, hold the PR and alert Owner. A merge approval request identifies origin, material changes and risks, and exact HEAD.
 
-Master owns this prerequisite; Reviewer assesses provenance relevant to the assigned envelope. A narrower technical assessment does not clear a live gate.
+Master owns the live prerequisite; a Reviewer assesses assigned provenance, and a narrower technical assessment does not clear the gate.
 
 ## 2. Review standard
 
@@ -34,7 +34,7 @@ Classify findings against accepted obligations and current evidence:
 - `REQUIRED`: an unmet accepted obligation or concrete defect material to the current change that must be fixed.
 - `OPTIONAL`: useful improvement without a mandatory basis above.
 
-For touched accepted behavior, check effective compatibility/operational bounds, including inherited dependency or platform limits exposed by the change, against [adaptability by default](engineering-quality.md#adaptability-by-default); do not turn this into a repository-wide constants audit.
+Check effective bounds of touched accepted behavior, including inherited dependency/platform limits, against [adaptability by default](engineering-quality.md#adaptability-by-default); no repository-wide constants audit.
 
 A mandatory finding identifies the obligation or concrete failure path, current evidence, and smallest repair and verification. A label or style preference alone cannot establish that basis. Assess [proposed controls](engineering-quality.md#control-decisions) against the authorized workflow. Record a proven unmet obligation as a finding. If access prevents assessment, record the missing evidence as a limitation.
 
@@ -86,10 +86,8 @@ If a merge queue creates a distinct merge-group commit, required queue evidence 
 
 Self-authored work still gets an exact-diff reviewer mindset. When the current envelope requires independent review, load [independent-review.md](independent-review.md); self-review never satisfies that separation.
 
-Prefer one independent review after candidate stabilization. If remediation changes the candidate, re-review the exact delta plus any affected interactions; do not restart analysis of unchanged surfaces without reason.
-
 ## 7. After integration
 
 Verify that the intended change actually reached the Integration Target. Then reconcile the owning Issue/work item against its real acceptance criteria and required post-integration evidence.
 
-Do not close work merely because a PR merged. If delivery is required, completion waits for [release.md](release.md) delivery proof. Record only actionable follow-up that is outside current completion, update durable docs only when a lasting rule/decision changed, and reconcile task resources through [master-cycle.md](master-cycle.md#9-resource-lifecycle).
+Do not close work merely because a PR merged. If delivery is required, completion waits for [release.md](release.md) delivery proof. Record only actionable follow-up that is outside current completion, update durable docs only when a lasting rule/decision changed, and reconcile task resources through [master-cycle.md](master-cycle.md#7-resource-lifecycle).

@@ -8,7 +8,7 @@ Prefer one independent review after the candidate is stable enough for acceptanc
 
 ## Dispatch
 
-Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Provide source, check and provenance locators rather than recounting conclusions the Reviewer must independently verify. Include material concerns and access/scope limits. Use this envelope:
+Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Use this envelope with [relay transport](relay-transport.md):
 
 ```text
 # INDEPENDENT REVIEW
@@ -18,8 +18,8 @@ Repository: <exact repository>
 Integration Target/Base: <branch + current sha>
 Candidate: <exact sha> (PR <url/number if applicable>)
 Work item / acceptance: <identity + current revision when persisted, or concise criteria>
-Risk-specific concerns: <only material items>
-Current validation evidence: <checks/CI tied to candidate>
+Risk-specific concerns: <material risks and scope/access gaps>
+Current validation evidence: <candidate-bound check/CI and relevant source/provenance locators>
 Reviewer authority: READ_ONLY unless an exact additional action is explicitly authorized
 
 Result contract: <receiver-accessible reference to this Skill revision's independent-review.md#result>.

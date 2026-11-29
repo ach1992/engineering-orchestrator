@@ -2,7 +2,7 @@
 
 Load only for a **MachineRelay** intended for another agent/chat. Domain references own payload semantics; this file owns transport.
 
-Render exactly one fenced copy block, actionable from its contents and receiver-accessible references. In prompts, use the domain template. Reference receiver-accessible guidance and evidence rather than restating what the receiver must inspect. Preserve identity, authority, unique decisions, constraints, risks and access gaps; inline necessary inaccessible content and facts that reduce total effort. Disclose remaining material evidence gaps. Keep current-user explanation outside.
+Render one complete fenced copy block using the applicable domain template; keep current-user explanation outside. In prompts, link accessible guidance and evidence rather than restating them or conclusions the receiver must independently establish. Include exact identity, authority, unique decisions, constraints, risks and access gaps; inline needed inaccessible content or facts that reduce total effort.
 
 Before sending, verify:
 

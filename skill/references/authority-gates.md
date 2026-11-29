@@ -55,7 +55,7 @@ Before a consequential mutation, confirm only what matters:
 - required capability exists;
 - mutable identity that could be overwritten/integrated/deployed is fresh enough.
 
-For selecting an execution or evidence route when needed, use [execution-evidence.md](execution-evidence.md).
+For capability selection, use [execution-evidence.md](execution-evidence.md).
 
 ### Rejected execution and Safety Checks
 
