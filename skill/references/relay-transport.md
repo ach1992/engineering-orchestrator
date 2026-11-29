@@ -4,6 +4,8 @@ Load only for a **MachineRelay** intended for another agent/chat. Domain referen
 
 Render exactly one self-contained fenced copy block; current-user explanation may stay outside.
 
+Self-contained means actionable from the block and receiver-accessible references, not embedding every source body. Choose inline content versus references by total sender/receiver effort and correctness; do not merely shift text into repeated lookups. Domain-required identity, authority, findings and limitations remain complete.
+
 Before sending, verify:
 
 1. the block contains the complete relay and no current-user-only text;

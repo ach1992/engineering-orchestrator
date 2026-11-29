@@ -65,6 +65,14 @@ Reuse still-valid capability evidence; refresh when the task, connection, enviro
 
 If a needed option is unavailable/degraded, inspect reasonable authorized equivalents, then report the precise remaining limitation. Uncertainty blocks only dependent work. Before creating or repeating execution resources, apply [continuity.md](continuity.md).
 
+### Evidence retrieval
+
+Match the read to the decision: metadata for status/identity, discussion for decisions/findings, and relevant source/diff plus required checks for acceptance. Prefer an adequate native narrow operation. Otherwise, when supported, select needed fields from one response before emitting it, and reuse that response for dependent questions. Expand when the decision requires more; a metadata view is not a review.
+
+Preserve source/object/revision identity, provenance, nested failures, unknown/partial state, pagination/continuation and useful diagnostic context. A top-level success or empty field does not prove completeness. Remove a duplicate representation only when it is redundant for this question: nonempty Markdown may suffice for reading a comment, while missing Markdown or a rendering question needs the other representation. Retain the original response while useful or an exact retrieval locator, and expose material omissions/limitations. Never discard required evidence merely to shorten output.
+
+Batch independent reads when supported; keep dependent reads and mutations ordered. Reuse still-valid results and refresh invalidated facts at their required boundary. If the client cannot select output, use a suitable supported route or accept its cost; do not invent filtering or add a wrapper by default. Fewer emitted bytes are a proxy, not measured token/cache/credit or network savings.
+
 ### Rejected execution and Safety Checks
 
 Treat a rejection as evidence about the attempted call, not the whole task. Inspect the documented invocation, error/code, actor, target, and possible state changes. Distinguish invalid arguments, unsupported operations, missing prerequisites or permissions, platform-policy denials, and uncertain writes.
