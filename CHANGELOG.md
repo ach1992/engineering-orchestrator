@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.2.7] - 2026-11-30
+
+### Improved
+
+- Maintain current decision-relevant project records at their natural owner instead of accumulating snapshots; preserve unique obligations, provenance, useful historical decisions and nonreproducible evidence.
+- Keep Master, Worker and Reviewer relays focused on exact identity, authority, accessible work contracts and evidence. Use adequate installed Skill contracts directly without routine release pins or redundant result instructions; carry revision-specific guidance or inline fallback when needed.
+- Reuse one Worker dispatch/correction envelope, preserve exact assignment and checkpoint verification, and reconcile materially changed acceptance against existing review and approval gates.
+
+### Validation
+
+- [PR #174](https://github.com/ach1992/github-project-orchestrator/pull/174) was independently approved and integrated with [post-merge CI](https://github.com/ach1992/github-project-orchestrator/actions/runs/46323840710) passing all ten distributions. The final release candidate includes the narrowly scoped Owner relay clarification in [Issue #173](https://github.com/ach1992/github-project-orchestrator/issues/173) and requires exact-candidate review and CI.
+- Source and scenario comparisons support reduced repeated relay and record content; actual model adherence, aggregate credit savings and monetary savings have not been measured.
+
 ## [2.2.6] - 2026-11-29
 
 ### Improved
