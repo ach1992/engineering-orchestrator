@@ -11,7 +11,8 @@ Prefer one independent review after the candidate is stable enough for acceptanc
 Give the reviewer only what is needed to reproduce the review envelope:
 
 ```text
-Use github-project-orchestrator as INDEPENDENT REVIEWER.
+# INDEPENDENT REVIEW
+Skill: github-project-orchestrator
 
 Repository: <exact repository>
 Integration Target/Base: <branch + current sha>
