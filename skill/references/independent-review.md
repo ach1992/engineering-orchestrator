@@ -8,7 +8,7 @@ Prefer one independent review after the candidate is stable enough for acceptanc
 
 ## Dispatch
 
-Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Use this envelope with [relay transport](relay-transport.md):
+Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Use this envelope with [relay transport](relay-transport.md). Add necessary review concerns, scope/access gaps and candidate-bound evidence/provenance locators when the referenced sources do not suffice:
 
 ```text
 # INDEPENDENT REVIEW
@@ -18,16 +18,14 @@ Repository: <exact repository>
 Integration Target/Base: <branch + current sha>
 Candidate: <exact sha> (PR <url/number if applicable>)
 Work item / acceptance: <identity + current revision when persisted, or concise criteria>
-Risk-specific concerns: <material risks and scope/access gaps>
-Current validation evidence: <candidate-bound check/CI and relevant source/provenance locators>
-Reviewer authority: READ_ONLY unless an exact additional action is explicitly authorized
+Reviewer authority: READ_ONLY <plus exact authorized exception, if any>
 
 Result contract: <receiver-accessible reference to this Skill revision's independent-review.md#result>.
 ```
 
 If required Skill guidance, the Result contract, or its dependencies are unavailable to the receiver, inline only the missing review instructions, Result fields/verdict rules, the [Review standard](review-integration.md#2-review-standard)'s finding classifications and evidence standard, and copy-block requirements. For security-sensitive review, prefer authoritative source/diff, existing tests, current CI/log/artifact evidence, and safe read-only inspection. Do not generate or execute novel adversarial probes solely to demonstrate assurance.
 
-For a remediation re-review, include the prior reviewed candidate and current candidate so the reviewer can focus on the exact delta and affected interactions rather than redoing unchanged analysis.
+For a remediation re-review, add the prior reviewed candidate and a reachable locator to its findings (inline necessary inaccessible findings) so the reviewer can focus on the exact delta and affected interactions.
 
 ## Result
 

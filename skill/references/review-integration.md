@@ -14,7 +14,7 @@ Before review/integration, establish the current envelope:
 - required checks/approvals/policy;
 - environment when it materially affects evidence.
 
-A review applies only while the effective change and material assumptions it reviewed remain current. If the candidate or target changes, inspect the exact delta and refresh only affected analysis/evidence. Prior reasoning may remain useful; prior approval/verdict never automatically transfers to a different candidate.
+A review applies only while the effective change and material assumptions it reviewed remain current. For edited acceptance records, establish equivalent governing requirements before reusing a verdict; otherwise refresh affected review and required approvals. If the candidate or target changes, inspect the exact delta and refresh only affected analysis/evidence. Prior reasoning may remain useful; prior approval/verdict never automatically transfers to a different candidate.
 
 Use Draft/Ready when the platform or repository gives it useful semantics.
 

@@ -75,37 +75,41 @@ def section(source: str, heading: str) -> str:
     return source[start:end]
 
 
-def packet(source: str, name: str) -> str:
+def packet(source: str, first_line: str) -> str:
     blocks = re.findall(r"^(`{3,}|~{3,})[^\n]*\n(.*?)^\1[ \t]*$", source, re.M | re.S)
-    matches = [body for _, body in blocks if body.splitlines()[:1] == [f"# {name}"]]
+    matches = [body for _, body in blocks if body.splitlines()[:1] == [first_line]]
     if len(matches) != 1:
-        raise AssertionError(f"Expected one complete fenced {name} packet")
+        raise AssertionError(f"Expected one complete fenced {first_line} packet")
     return matches[0]
 
 
-def require_fields(body: str, fields: tuple[str, ...]) -> None:
-    actual = {line.partition(":")[0] for line in body.splitlines() if ":" in line}
-    missing = set(fields) - actual
+def require_fields(body: str, fields: tuple[str, ...], *, compact_template: bool = False) -> None:
+    labels = [line.partition(":")[0] for line in body.splitlines() if ":" in line]
+    missing = set(fields) - set(labels)
     if missing:
         raise AssertionError(f"{body.splitlines()[0]} missing fields: {sorted(missing)}")
+    # Guard the default templates only; actual dispatches may carry necessary extra context.
+    if compact_template and sorted(labels) != sorted(fields):
+        raise AssertionError(f"{body.splitlines()[0]} has extra or duplicate default fields")
 
 
 def check_worker(contract: str, protocol: str) -> None:
     identity = section(contract, "## Worker assignment identity")
     correction = section(protocol, "## 6. Correction/resume")
     for field in WORKER_IDENTITY:
-        if field not in identity or field not in correction:
-            raise AssertionError(f"Assignment or correction lost identity: {field}")
+        if field not in identity:
+            raise AssertionError(f"Persisted assignment lost identity: {field}")
+    if "(#2-dispatch)" not in correction or "Checkpoint HEAD" not in correction:
+        raise AssertionError("Correction must reuse the dispatch envelope with a current checkpoint")
 
-    dispatch = packet(protocol, "WORKER DISPATCH")
+    dispatch = packet(protocol, "# WORKER DISPATCH")
     require_fields(dispatch, WORKER_IDENTITY + (
-        "Issue/Work item", "Allowed actions", "Goal / Scope / Acceptance",
-        "Required validation", "Special constraints",
-    ))
-    if "worker-protocol.md#5-handoff" not in dispatch:
-        raise AssertionError("Copied dispatch has no receiver handoff contract")
+        "Issue/Work item", "Allowed actions",
+    ), compact_template=True)
+    if "worker-protocol.md#5-handoff" not in dispatch or "Use github-project-orchestrator as WORKER." not in dispatch:
+        raise AssertionError("Copied dispatch lost Worker activation or receiver handoff contract")
 
-    handoff = packet(section(protocol, "## 5. Handoff"), "WORKER HANDOFF")
+    handoff = packet(section(protocol, "## 5. Handoff"), "# WORKER HANDOFF")
     require_fields(handoff, WORKER_IDENTITY + (
         "STATUS", "Issue/Work item", "HEAD", "PR", "Completed", "Validation", "Blocker/Decision",
     ))
@@ -120,16 +124,15 @@ def check_worker(contract: str, protocol: str) -> None:
 
 
 def check_reviewer(protocol: str) -> None:
-    dispatch = packet(protocol, "INDEPENDENT REVIEW")
+    dispatch = packet(protocol, "# INDEPENDENT REVIEW")
     require_fields(dispatch, (
         "Skill", "Repository", "Integration Target/Base", "Candidate",
-        "Work item / acceptance", "Risk-specific concerns", "Current validation evidence",
-        "Reviewer authority", "Result contract",
-    ))
-    if "independent-review.md#result" not in dispatch:
-        raise AssertionError("Copied reviewer dispatch has no receiver result contract")
+        "Work item / acceptance", "Reviewer authority", "Result contract",
+    ), compact_template=True)
+    if "independent-review.md#result" not in dispatch or not re.search(r"^Reviewer authority: READ_ONLY(?: |$)", dispatch, re.M):
+        raise AssertionError("Copied reviewer dispatch lost read-only default or receiver result contract")
     result = section(protocol, "## Result")
-    body = packet(result, "INDEPENDENT REVIEW RESULT")
+    body = packet(result, "# INDEPENDENT REVIEW RESULT")
     require_fields(body, (
         "Completion", "Verdict", "Envelope", "- Repository", "- Integration Target/Base",
         "- Candidate", "- Pull Request", "- Work item/acceptance", "Findings", "  Evidence",
@@ -141,6 +144,17 @@ def check_reviewer(protocol: str) -> None:
     for pair in ("INCOMPLETE / NO_VERDICT", "COMPLETE / CHANGES_REQUIRED", "COMPLETE / APPROVE"):
         if f"`{pair}`" not in result:
             raise AssertionError(f"Independent review lost decision: {pair}")
+
+
+def check_rotation(continuity: str) -> None:
+    rotation = section(continuity, "## 5. Rotation")
+    dispatch = packet(rotation, "Use github-project-orchestrator as MASTER.")
+    require_fields(dispatch, (
+        "Repository(s)", "Mode", "Project authority", "Repository mutation scope",
+        "Scoped approvals", "Current locator",
+    ), compact_template=True)
+    if "Mode: Recover and continue." not in dispatch or "(relay-transport.md)" not in rotation:
+        raise AssertionError("Master rotation lost recovery or relay routing")
 
 
 def check_pending(kernel: str, jobs: str, review: str) -> None:
@@ -205,6 +219,7 @@ def main() -> None:
         (references / "worker-protocol.md").read_text(encoding="utf-8"),
     )
     check_reviewer((references / "independent-review.md").read_text(encoding="utf-8"))
+    check_rotation((references / "continuity.md").read_text(encoding="utf-8"))
     check_pending(
         kernel.read_text(encoding="utf-8"),
         (references / "pending-jobs.md").read_text(encoding="utf-8"),

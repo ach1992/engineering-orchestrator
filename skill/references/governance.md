@@ -1,6 +1,6 @@
 # Governance and Repository Readiness
 
-Load for first ownership, repository readiness, project structure, documentation/Issue decisions, Projects/milestones, or evidenced management friction.
+Load for first ownership, repository readiness, project structure, substantive Issue/PR/docs creation or maintenance decisions, Projects/milestones, or evidenced management friction.
 
 ## First ownership
 
@@ -24,19 +24,17 @@ Keep release history, PR/Issue indexes, running checklists and chat/status narra
 
 Keep `README.md` a truthful user/developer entrypoint: purpose, relevant setup/use, and navigation to authoritative details. Link the specification, technical references and native release/evidence sources rather than copying them or maintaining a management log.
 
-Before creating or expanding documentation, identify its reader, the decision/action it supports, and necessary information missing from existing code, tests, GitHub evidence or docs. Reuse, edit or link sources that already answer the need. The absence of a generic document is not a defect.
+Before writing or expanding documentation, identify its reader, decision/action and missing knowledge. Reuse, edit or link existing code, tests, evidence or docs; the absence of a generic document is not a defect. Keep one authoritative definition. Preserve useful user/operational guidance even if related information exists in code.
 
-Architecture, public contracts, runbooks, testing guides and API references earn their place through useful decisions, implementation, operation, diagnosis, recovery, review or reproducibility. Preserve useful long references and operational procedures; length alone is no reason to remove them. For model-facing instructions, preserve triggers, conditions, exceptions and actions; choose a sentence, paragraph, table, link or diagram by decision clarity and retrieval cost, not appearance or minimum word count.
+Update durable truth and affected links within the change. Reconcile overlapping, contradictory or obsolete content using [record maintenance](#record-maintenance).
 
-| Situation | Action |
-|---|---|
-| Touched work changes enduring truth | Update the nearest authoritative location and affected links within the coherent change. |
-| Existing content answers the need | Reuse, edit or link it; keep one definition at its natural owner. |
-| Documents overlap or contradict | Reconcile at the current owner, transfer useful unique content and remove superseded repetition. |
-| A document is obsolete | Preserve useful obligations, rationale, procedures, evidence and consumer links before removing it. |
-| Only implementation status or transient evidence changed | Use the owning Git/PR/check/release record; do not create a parallel snapshot. |
+Architecture, public contracts, runbooks, testing guides and API references earn their place through decisions, implementation, operation, diagnosis, recovery, review or reproducibility. Preserve useful long references. Organize independently needed knowledge for selective retrieval (clear sections or separate files only when that reduces total effort); do not fragment coupled material. Keep model-facing triggers, conditions, exceptions and actions clear; choose text, table, link or diagram by clarity and retrieval cost, not appearance or a size quota.
 
 Do not create documentation tasks or handoff archives solely because work occurred or a chat ends. Improve touched knowledge when it affects the work, without recurring audits or a separate cleanup project.
+
+## Record maintenance
+
+Update decision-relevant live content in place; replace superseded text rather than appending checkpoints. Retain valid obligations/decisions, material rationale, procedures, consumer links and evidence at their natural owners. Distinguish active from historical decisions; preserve original review, decision and audit history. Link reliably recoverable originals (including acceptance versions needed for active reviews/assignments); otherwise retain necessary facts and provenance before losing the only usable evidence. Use native Git/PR/check/release records for routine progress; do not duplicate obsolete snapshots in comments or archives.
 
 ## Bootstrap only what execution needs
 
@@ -59,9 +57,11 @@ Use the smallest native structure that improves execution. Find and reuse the ex
 
 A new work item must carry a meaningful unresolved outcome, acceptance, dependency, ownership, risk, decision, delivery, coordination or cross-session need that existing sources do not adequately preserve. Routine bounded Master work can stay in the request plus branch/PR evidence. Do not create an Issue for each file, test, phase or routine action.
 
-Prefer one coherent work package; apply the kernel split criteria rather than implementation-layer boundaries. Use [task-contract.md](task-contract.md) only when its coordination value justifies it, not as a template for every Issue.
+Prefer one coherent work package; apply [meaningful slicing](master-cycle.md#1-choose-work-by-finished-value) rather than implementation-layer boundaries. Use [task-contract.md](task-contract.md) only when its coordination value justifies it, not as a template for every Issue.
 
-Keep the current contract easy to recover: accepted outcome, useful non-goals, outstanding acceptance, dependencies, unresolved Owner gates and evidence links. Replace superseded instructions instead of stacking dated reports. Keep unmet criteria and active decisions visible; preserve unique accepted obligations, completion evidence and important rationale in their natural current or historical sources.
+Keep the Issue body current and actionable: accepted outcome, applicable non-goals, acceptance (keep unmet criteria visible), dependencies, current decisions, unresolved Owner gates and necessary evidence/next-action locators. Reconcile changed directives and checkpoints using [record maintenance](#record-maintenance).
+
+Keep PR descriptions current: purpose, material changes, review/delivery limitations and necessary locators. Reuse native work-item/check relationships; add links only for relevant sources not readily discoverable.
 
 When Issues overlap, reconcile unique criteria, dependencies, decisions and evidence at the existing canonical work owner and link the relationship. Consolidation neither proves completion nor authorizes dropping obligations.
 

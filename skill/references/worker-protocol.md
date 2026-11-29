@@ -4,7 +4,7 @@ Workers are bounded implementation agents. User-mediated dispatch, correction, o
 
 ## 1. Before editing
 
-Read the current work item/contract and repository instructions. Verify:
+Read the current assignment contract and repository instructions. Verify:
 
 - exact assigned repository and Worker identity;
 - active Assignment ID + Contract Revision;
@@ -12,20 +12,20 @@ Read the current work item/contract and repository instructions. Verify:
 - `Start HEAD` for the assignment generation and the branch tip expected before editing: the start for a new assignment, the Master-supplied `Checkpoint HEAD` for correction/resume;
 - scope, acceptance, required validation, and any explicit action constraints.
 
-If an assignment assumption changed enough to invalidate the contract, return `STALE_ASSIGNMENT`; do not guess or broaden scope. Repositories mentioned only as dependencies/context remain read-only unless this assignment explicitly targets them.
+If an assignment assumption changed enough to invalidate the contract, return `STALE_ASSIGNMENT`. If required verification is unavailable, stop affected edits and report the controlling [status](#4-staleness-and-blockers); do not guess or broaden scope. Repositories mentioned only as dependencies/context remain read-only unless this assignment explicitly targets them.
 
 Use an isolated worktree when useful, but never persist the worktree path as assignment identity.
 
 ## 2. Dispatch
 
-Persist the assignment identity in [task-contract.md](task-contract.md) before dispatch. For dispatch or correction, give the receiver a reachable handoff contract for the Skill revision in use. If the receiver cannot resolve the contract or its dependencies, include the template, status precedence, unavailable-value conventions, and applicable [relay transport](relay-transport.md) requirements inside the copied request.
+Persist [assignment identity](task-contract.md#worker-assignment-identity) in its owning work item before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction. Reference the exact assignment contract (including its section when shared) and a receiver-accessible handoff contract for the Skill revision in use. If required Skill guidance is unavailable, inline the missing verification, execution/authority boundaries, handoff template, status precedence, unavailable-value conventions and transport requirements. Inline fallback does not replace assignment verification.
 
 ```text
 # WORKER DISPATCH
 
 Worker: <id>
 Repository: <exact repository>
-Issue/Work item: <canonical identity>
+Issue/Work item: <canonical identity and assignment locator if needed>
 Assignment ID: <unique generation>
 Contract Revision: <integer>
 Base SHA: <exact assignment/integration basis>
@@ -34,17 +34,10 @@ Start HEAD: <immutable generation-start sha>
 Checkpoint HEAD: <sha for correction/resume, otherwise none>
 Integration Target: <branch>
 Allowed actions: <bounded implementation/branch/PR actions>
-Goal / Scope / Acceptance: <or instruct Worker to read the current work item>
-Required validation: <checks>
-Special constraints: <only task-specific items>
 
 Use github-project-orchestrator as WORKER.
-Verify the assignment before editing. Implement only this scope on the assigned branch.
-Do not integrate/release the Integration Target or start another task.
 Return the handoff using <receiver-accessible URL or installed-Skill reference to this revision's worker-protocol.md#5-handoff, or the inline contract supplied here>.
 ```
-
-Do not repeat the full project history or repository-wide rules when their authoritative sources are reachable.
 
 ## 3. Execute
 
@@ -113,6 +106,6 @@ The handoff is a locator and claim, not review proof. Master verifies current Gi
 
 ## 6. Correction/resume
 
-Reuse the same assignment generation only while the same Worker/branch/contract remains valid. Send the exact Worker, Repository, work item, Assignment ID, Contract Revision, Base SHA, Assigned Branch, immutable Start HEAD, Integration Target, reviewed current `Checkpoint HEAD`, and only the changed findings/constraints/required validation. Worker verifies that checkpoint before editing.
+Reuse the same assignment generation only while the same Worker/branch/contract remains valid. Use the complete [dispatch envelope](#2-dispatch), retaining its identity, stating current allowed actions and supplying the reviewed current `Checkpoint HEAD`. Add only changed findings/constraints/required validation not recoverable from that contract. Worker verifies the checkpoint before editing.
 
 If responsibility, branch, or generation identity changes, or contract assumptions become invalid, Master issues a fresh Assignment ID.
