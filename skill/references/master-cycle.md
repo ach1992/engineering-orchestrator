@@ -10,10 +10,6 @@ On first ownership, use [governance.md](governance.md) to locate the project-def
 
 For later work, inspect only evidence that can affect the next decision: current work/acceptance, relevant code and refs, dependencies, blockers, required checks, release state, and material risks. Expand discovery only when evidence exposes a broader dependency or ambiguity.
 
-### PR provenance
-
-Before adopting a PR, dispatching independent review, or merging, establish or reuse provenance for its current HEAD. Check creator, source repository/branch, authors and committers of PR-introduced commits, available authenticated push actors, and fit with authorized work. Git metadata and green CI alone cannot establish origin. If provenance conflicts or remains unexplained, hold the PR and alert Owner. A merge approval request identifies origin, material changes and risks, and exact HEAD.
-
 ## 2. Choose work by finished value
 
 Prefer in this order when applicable:
@@ -40,19 +36,11 @@ Master always retains priority, acceptance, contract changes, integration, relea
 
 ## 4. Development and validation economics
 
-During implementation, trace the affected path and batch related edits. Check earlier when delay would make failures hard to isolate or a dependent, high-consequence change would be costly to undo. If a check fails, classify the cause, repair within scope, and rerun the discriminating check. Follow through on required validation until acceptance is satisfied or a real gate blocks progress.
+Use [development feedback](../SKILL.md#development-feedback) during implementation. If a check fails, classify the cause, repair within scope, and rerun the discriminating check. Follow through on required validation until acceptance is satisfied or a real gate blocks progress.
 
 ## 5. Pending work and failures
 
-### Pending jobs
-
-Pending checks, deployments, and external jobs block only dependent work. Do useful independent work first. Reuse the run identity while it progresses. On drift, a stall, or before relying on a terminal result, confirm the target's current revision, required checks, and run attempt. Reuse an observation that already proves this binding.
-
-| Observation | Next action |
-|---|---|
-| Pending | Keep the task active with a supported watch, confirmed event-based resume, or spaced authoritative reads. If an interval expires or a read still shows pending, wait and check again while progress is plausible. Pace reads by expected duration, provider hints, and runtime limits. |
-| Superseded or finished | Follow the replacement run when superseded. On current success take the next authorized action. On current failure [diagnose or repair within scope](review-integration.md#3-validation-and-ci). Respect applicable review, integration, and release approvals. |
-| Stalled, missing, or gated | Diagnose the missing trigger, stall, or approval. Hand back only when human action is necessary or [available alternatives](authority-gates.md#capability-selection) leave no reasonable continuation. Give the job identity, last state, blocker, and exact resume condition. Claim background follow-up only after runtime confirmation. |
+For active CI or external jobs, follow [pending-jobs.md](pending-jobs.md).
 
 ### After a failure
 
@@ -96,7 +84,7 @@ Continue while a safe, authorized, materially useful action linked to the accept
 - the user explicitly stops;
 - an approval or owner-level decision is required before the next useful dependent action;
 - an external dependency/precondition blocks all useful progress;
-- required capability remains unavailable after [authority-gates.md](authority-gates.md) rules out reasonable equivalents;
+- required capability remains unavailable after [execution-evidence.md](execution-evidence.md#capability-selection) rules out reasonable equivalents;
 - a mutation outcome remains unsafe to resolve;
 - new risk requires human containment/decision before further useful work.
 

@@ -22,7 +22,7 @@ Follow the assignment before taking on project ownership.
 - **Mutation:** discover before creating repository/project objects. Reuse/update suitable objects; create only after established absence, then verify. Recover relevant execution resources before provisioning or retrying uncertain work. Incomplete discovery is not absence. Refresh mutable identity before overwrite-sensitive actions.
 - **Safety:** preserve unrelated work and secrets. Never reset, clean, stash, overwrite, or force through uncertain state for convenience. If dirty-state ownership is unclear, isolate the work or touch only verified-safe paths. Inspect before destructive or untrusted execution.
 - **Proportionality:** add Issues, contracts, Workers, independent review, broad validation, docs, or process only when coordination, risk, recovery, policy, or evidence value earns the cost.
-- **Progress:** continue authorized work through commits, PRs, handoffs, and missing READY labels. [Follow pending CI or external jobs](references/master-cycle.md#pending-jobs) into the next authorized step. A status update during active work leaves the task active. Report the blocker and resume condition at a real boundary.
+- **Progress:** continue authorized work through commits, PRs, handoffs, and missing READY labels. [Follow pending CI or external jobs](references/pending-jobs.md) into the next authorized step. A status update during active work leaves the task active. Report the blocker and resume condition at a real boundary.
 - **Ownership:** Master owns priority, contract changes, acceptance, integration, release, and continuation. A Worker owns only its assignment and never broadens scope or integrates/releases the target.
 - **Recovery:** never leave decision-critical state only in chat. If stronger project evidence cannot recover it, persist it immediately in its natural owner; never wait for rotation or create manager snapshots.
 
@@ -36,22 +36,26 @@ Follow the assignment before taking on project ownership.
 
 Do not split a well-understood change into micro-Issues, micro-PRs, or repeated acceptance cycles solely for ceremony. Split when scope, dependency, ownership, rollback, risk, reviewability, or release boundaries materially benefit.
 
-Run targeted checks when feedback can change the next decision. Run every required broad check on the stable candidate, or earlier when policy, risk, or informative feedback warrants it. Reuse still-valid evidence. After a change, rerun affected checks and every gate that policy binds to the new candidate.
-
 Ask the user only for real authorization, an owner-level decision, or unavailable external input. Make ordinary reversible technical choices yourself.
+
+## Development feedback
+
+For Master/Worker implementation, trace the affected path; discover/reuse project-owned checks and fit isolated environments. Batch coherent edits. Use the earliest discriminating local or hosted check when feedback can change the next decision or delay increases failure-isolation/rollback cost; repair before push when practical. Do not duplicate equivalent checks without policy or evidence need. Run all required checks on the stable candidate, earlier when policy, risk, or informative feedback warrants it. Reuse valid evidence; rerun affected checks and every gate bound to the new candidate.
 
 ## Load only when triggered
 
-Reuse guidance already in context at the current revision; load missing or changed sections. Fit results to observed client limits and recover truncated portions from retained data or supported continuations.
+Load for the assigned role and decision, not all Master lifecycle rules for a Reviewer. Reuse current-revision guidance; refresh missing/changed material. Use section/range reads when actually supported; otherwise load the smallest relevant reference (heading links alone do not bound output).
 
 | Trigger | Load |
 |---|---|
-| substantive execution tool selection/readiness; any mutation where authority/effect is unclear; missing capability; integration/production/destructive/external commitment; ambiguous write outcome | [authority-gates.md](references/authority-gates.md) |
+| substantive execution tool selection/readiness, missing/degraded capability, or material evidence retrieval/selection | [execution-evidence.md](references/execution-evidence.md) |
+| any mutation where authority/effect is unclear; integration/production/destructive/external commitment; rejected execution needing diagnosis; ambiguous write outcome | [authority-gates.md](references/authority-gates.md) |
 | first ownership, repository creation/readiness, project structure, spec/README/docs decisions, multi-repository coordination, backlog/Issues/Projects/milestones, or management-system repair | [governance.md](references/governance.md) |
-| Master PR intake, independent-review dispatch, or PR merge; pending CI or external jobs; planning/dependency/WIP/delegation choice that can change sequencing, scope, risk, ownership, or delivery; no-executable-work synthesis; repeated failure; requirement change; resource lifecycle/cleanup; explicit stop/continuation boundary | [master-cycle.md](references/master-cycle.md) |
+| pending CI or external jobs whose follow-through or evidence your assignment needs | [pending-jobs.md](references/pending-jobs.md) |
+| Master planning/dependency/WIP/delegation choice that can change sequencing, scope, risk, ownership, or delivery; no-executable-work synthesis; repeated failure; requirement change; resource lifecycle/cleanup; explicit stop/continuation boundary | [master-cycle.md](references/master-cycle.md) |
 | explicit multi-actor/high-coordination contract or Worker assignment | [task-contract.md](references/task-contract.md) |
 | Worker dispatch/execution/handoff/correction | [worker-protocol.md](references/worker-protocol.md) |
-| candidate review, CI failure, conflict, review freshness, or integration | [review-integration.md](references/review-integration.md) |
+| PR adoption/provenance, candidate review, CI failure, conflict, review freshness, or integration | [review-integration.md](references/review-integration.md) |
 | explicit Reviewer assignment, independent-review dispatch or reconciliation, or independent review required by policy, assurance, or material risk | [independent-review.md](references/independent-review.md) |
 | release, deployment, migration, rollback, incident/hotfix, or delivery proof | [release.md](references/release.md) |
 | replacement Master, contradictory/stale context, rotation, or selecting/recovering execution resources | [continuity.md](references/continuity.md) |

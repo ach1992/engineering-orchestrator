@@ -18,6 +18,12 @@ A review applies only while the effective change and material assumptions it rev
 
 Use Draft/Ready when the platform or repository gives it useful semantics.
 
+### PR provenance
+
+Before adopting a PR, dispatching independent review, or merging, establish or reuse provenance for its current HEAD. Check creator, source repository/branch, authors and committers of PR-introduced commits, available authenticated push actors, and fit with authorized work. Git metadata and green CI alone cannot establish origin. If provenance conflicts or remains unexplained, hold the PR and alert Owner. A merge approval request identifies origin, material changes and risks, and exact HEAD.
+
+Master owns this prerequisite; Reviewer assesses provenance relevant to the assigned envelope. A narrower technical assessment does not clear a live gate.
+
 ## 2. Review standard
 
 Inspect only concerns material to the change: acceptance/scope, architecture fit, correctness, security, data/compatibility, reliability, tests, performance/operations, release/config implications, supply-chain/execution surfaces, and unintended artifacts.
@@ -36,7 +42,7 @@ Before executing untrusted contributor changes, inspect changed workflows/instal
 
 ## 3. Validation and CI
 
-Tie each result to the code, configuration, environment, and requirement it proves. When a required job is pending during active delivery, [follow it to its outcome](master-cycle.md#pending-jobs). At acceptance, verify that required checks cover the candidate or merge-group identity specified by repository policy.
+Tie each result to the code, configuration, environment, and requirement it proves. When a required job is pending during active delivery, [follow it to its outcome](pending-jobs.md). At acceptance, verify that required checks cover the candidate or merge-group identity specified by repository policy.
 
 Classify CI failures before changing product code:
 
