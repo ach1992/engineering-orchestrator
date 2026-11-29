@@ -1,6 +1,6 @@
 # Authority and Gates
 
-Load for substantive execution tool selection/readiness, unclear authority/effect, or integration, production, destructive/irreversible, access-boundary, or external-commitment actions. Gate the action being taken; future risky steps do not block safe preparation.
+Load for unclear authority/effect of a contemplated action, rejected execution requiring current diagnosis/recovery, ambiguous writes, or integration, production, destructive/irreversible, access-boundary, or external-commitment actions. Gate the action being taken; future risky steps do not block safe preparation.
 
 ## 1. Authority and repository scope
 
@@ -55,15 +55,7 @@ Before a consequential mutation, confirm only what matters:
 - required capability exists;
 - mutable identity that could be overwritten/integrated/deployed is fresh enough.
 
-### Capability selection
-
-For substantive code inspection/editing, build/test, debugging, browser/E2E or runtime work, inspect relevant client-advertised capabilities even before a preferred route fails. Choose an effective authorized workflow by task fitness, safety, readiness and total execution/context cost. Keep GitHub collaboration and durable truth on their native route; execution can use another suitable tool.
-
-Distinguish source implementation, published release, installed host, client-exposed capability and validated use case. One layer does not prove the next. Verify only readiness, permissions and environment facts that affect the current decision; do not simulate access or hardcode providers, methods, paths or versions as selection rules.
-
-Reuse still-valid capability evidence; refresh when the task, connection, environment, permissions or observed behavior changes. Simple metadata/docs work needs no exhaustive tool or host sweep. Do not build a capability registry.
-
-If a needed option is unavailable/degraded, inspect reasonable authorized equivalents, then report the precise remaining limitation. Uncertainty blocks only dependent work. Before creating or repeating execution resources, apply [continuity.md](continuity.md).
+For capability selection, use [execution-evidence.md](execution-evidence.md).
 
 ### Rejected execution and Safety Checks
 

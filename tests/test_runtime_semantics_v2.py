@@ -38,9 +38,12 @@ WORKER_PRECEDENCE = (
 REQUIRED_HIGH_CONSEQUENCE_RULES = {
     "OUTCOME-INTEGRITY",
     "EVIDENCE-TRUTH",
+    "EVIDENCE-SELECTION",
+    "CAPABILITY-SELECTION",
     "MUTATION-IDEMPOTENT",
     "AUTHORITY-SCOPE",
     "PERSISTENT-PROGRESS",
+    "PENDING-JOB-FOLLOW-THROUGH",
     "VALIDATION-ECONOMICS",
     "DEFENSIVE-SECURITY-CONTINUITY",
     "WORKER-BOUNDED",
@@ -118,6 +121,11 @@ def check_worker(contract: str, protocol: str) -> None:
 
 def check_reviewer(protocol: str) -> None:
     dispatch = packet(protocol, "INDEPENDENT REVIEW")
+    require_fields(dispatch, (
+        "Skill", "Repository", "Integration Target/Base", "Candidate",
+        "Work item / acceptance", "Risk-specific concerns", "Current validation evidence",
+        "Reviewer authority", "Result contract",
+    ))
     if "independent-review.md#result" not in dispatch:
         raise AssertionError("Copied reviewer dispatch has no receiver result contract")
     result = section(protocol, "## Result")
@@ -135,15 +143,15 @@ def check_reviewer(protocol: str) -> None:
             raise AssertionError(f"Independent review lost decision: {pair}")
 
 
-def check_pending(kernel: str, master: str, review: str) -> None:
-    route = "master-cycle.md#pending-jobs)"
+def check_pending(kernel: str, jobs: str, review: str) -> None:
+    route = "pending-jobs.md)"
     if route not in kernel or route not in section(review, "## 3. Validation and CI"):
         raise AssertionError("Pending jobs must be reachable from both active delivery and CI")
-    pending = section(master, "### Pending jobs")
+    pending = section(jobs, "# Pending Jobs")
     rows = re.findall(r"^\|[^|\n]+\|[ \t]*([^|\n]+?)[ \t]*\|$", pending, re.M)
     actions = [cell for cell in rows[1:] if cell.strip("-: ")]
     failure = "(review-integration.md#3-validation-and-ci)"
-    alternatives = "(authority-gates.md#capability-selection)"
+    alternatives = "(execution-evidence.md#capability-selection)"
     if not (any(failure in action for action in actions)
             and any(alternatives in action for action in actions)
             and any(failure not in action and alternatives not in action for action in actions)):
@@ -199,7 +207,7 @@ def main() -> None:
     check_reviewer((references / "independent-review.md").read_text(encoding="utf-8"))
     check_pending(
         kernel.read_text(encoding="utf-8"),
-        (references / "master-cycle.md").read_text(encoding="utf-8"),
+        (references / "pending-jobs.md").read_text(encoding="utf-8"),
         (references / "review-integration.md").read_text(encoding="utf-8"),
     )
     check_link_validation()
