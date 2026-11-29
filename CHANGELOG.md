@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.2.6] - 2026-11-29
+
+### Improved
+
+- Consolidate ordinary evidence selection and development feedback in the canonical runtime; use decision-specific execution and pending-job references instead of loading unrelated authority or Master lifecycle guidance.
+- Prefer discriminating validation and reuse still-valid evidence while preserving required exact-candidate checks, failure handling, independent review and delivery gates.
+- Keep Master/Reviewer relays focused on current identity, acceptance, authority and accessible evidence; retain complete review results and inline fallback when shared guidance is unavailable. Explicitly continue accepted work after Master recovery.
+
+### Validation
+
+- [PR #170](https://github.com/ach1992/github-project-orchestrator/pull/170) and [PR #171](https://github.com/ach1992/github-project-orchestrator/pull/171) were independently approved and integrated; [post-merge CI](https://github.com/ach1992/github-project-orchestrator/actions/runs/46312422171) validated the exact integrated runtime and all ten distributions.
+- Selective route consolidation is supported by source comparisons and prior bounded trials. Combined-path overhead and measurement limitations remain: no observed final-candidate aggregate token, credit, billing, network or monetary savings are established. See [Issue #169](https://github.com/ach1992/github-project-orchestrator/issues/169) for the accepted scope and evidence.
+
 ## [2.2.5] - 2026-11-27
 
 ### Improved
