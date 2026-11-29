@@ -44,15 +44,15 @@ For Master/Worker implementation, trace the affected path; discover/reuse projec
 
 ## Load only when triggered
 
-Load for the assigned role and decision, not all Master lifecycle rules for a Reviewer. Reuse current-revision guidance; refresh missing/changed material. Use section/range reads when actually supported; otherwise load the smallest relevant reference (heading links alone do not bound output).
+Load for the assigned role and actual decision. Incidental cross-links, recorded failures or settled boundaries alone do not trigger other workflows; load guidance when their resolution requires it. Reuse current-revision guidance; refresh missing/changed material. Use supported section/range reads or the smallest relevant reference (heading links alone do not bound output).
 
 | Trigger | Load |
 |---|---|
 | substantive execution tool selection/readiness, missing/degraded capability, or material evidence retrieval/selection | [execution-evidence.md](references/execution-evidence.md) |
-| any mutation where authority/effect is unclear; integration/production/destructive/external commitment; rejected execution needing diagnosis; ambiguous write outcome | [authority-gates.md](references/authority-gates.md) |
+| any mutation where authority/effect is unclear; integration/production/destructive/external commitment; rejected operation requiring current diagnosis/recovery; ambiguous write outcome | [authority-gates.md](references/authority-gates.md) |
 | first ownership, repository creation/readiness, project structure, spec/README/docs decisions, multi-repository coordination, backlog/Issues/Projects/milestones, or management-system repair | [governance.md](references/governance.md) |
 | pending CI or external jobs whose follow-through or evidence your assignment needs | [pending-jobs.md](references/pending-jobs.md) |
-| Master planning/dependency/WIP/delegation choice that can change sequencing, scope, risk, ownership, or delivery; no-executable-work synthesis; repeated failure; requirement change; resource lifecycle/cleanup; explicit stop/continuation boundary | [master-cycle.md](references/master-cycle.md) |
+| Master planning/dependency/WIP/delegation choice that can change sequencing, scope, risk, ownership, or delivery; no-executable-work synthesis; repeated failure; requirement change; resource disposition/cleanup decision; unresolved continuation/stop decision or explicit user stop | [master-cycle.md](references/master-cycle.md) |
 | explicit multi-actor/high-coordination contract or Worker assignment | [task-contract.md](references/task-contract.md) |
 | Worker dispatch/execution/handoff/correction | [worker-protocol.md](references/worker-protocol.md) |
 | PR adoption/provenance, candidate review, CI failure, conflict, review freshness, or integration | [review-integration.md](references/review-integration.md) |

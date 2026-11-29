@@ -8,7 +8,7 @@ Prefer one independent review after the candidate is stable enough for acceptanc
 
 ## Dispatch
 
-Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Give the reviewer only what is needed to reproduce the review envelope:
+Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Provide source, check and provenance locators rather than recounting conclusions the Reviewer must independently verify. Include material concerns and access/scope limits. Use this envelope:
 
 ```text
 # INDEPENDENT REVIEW

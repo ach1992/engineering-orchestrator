@@ -34,7 +34,7 @@ Classify findings against accepted obligations and current evidence:
 - `REQUIRED`: an unmet accepted obligation or concrete defect material to the current change that must be fixed.
 - `OPTIONAL`: useful improvement without a mandatory basis above.
 
-For touched behavior, check new fixed compatibility/operational bounds against [adaptability by default](engineering-quality.md#adaptability-by-default); do not turn this into a repository-wide constants audit.
+For touched accepted behavior, check effective compatibility/operational bounds, including inherited dependency or platform limits exposed by the change, against [adaptability by default](engineering-quality.md#adaptability-by-default); do not turn this into a repository-wide constants audit.
 
 A mandatory finding identifies the obligation or concrete failure path, current evidence, and smallest repair and verification. A label or style preference alone cannot establish that basis. Assess [proposed controls](engineering-quality.md#control-decisions) against the authorized workflow. Record a proven unmet obligation as a finding. If access prevents assessment, record the missing evidence as a limitation.
 

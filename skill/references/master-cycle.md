@@ -1,6 +1,6 @@
 # Master Cycle
 
-Use this reference for Master decisions that affect sequencing, provenance, pending work, recovery, or completion.
+Use this reference for Master decisions about work selection, delegation, repeated failure, requirement changes, unresolved continuation/stop, explicit user stop, or resource disposition. The entrypoint routes recovery, PR provenance and pending jobs separately.
 
 ## 1. Recover only what changed
 

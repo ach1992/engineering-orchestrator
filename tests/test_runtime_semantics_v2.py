@@ -120,6 +120,11 @@ def check_worker(contract: str, protocol: str) -> None:
 
 def check_reviewer(protocol: str) -> None:
     dispatch = packet(protocol, "INDEPENDENT REVIEW")
+    require_fields(dispatch, (
+        "Skill", "Repository", "Integration Target/Base", "Candidate",
+        "Work item / acceptance", "Risk-specific concerns", "Current validation evidence",
+        "Reviewer authority", "Result contract",
+    ))
     if "independent-review.md#result" not in dispatch:
         raise AssertionError("Copied reviewer dispatch has no receiver result contract")
     result = section(protocol, "## Result")

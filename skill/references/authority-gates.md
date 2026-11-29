@@ -1,6 +1,6 @@
 # Authority and Gates
 
-Load for unclear authority/effect, rejected execution requiring diagnosis, ambiguous writes, or integration, production, destructive/irreversible, access-boundary, or external-commitment actions. Gate the action being taken; future risky steps do not block safe preparation.
+Load for unclear authority/effect of a contemplated action, rejected execution requiring current diagnosis/recovery, ambiguous writes, or integration, production, destructive/irreversible, access-boundary, or external-commitment actions. Gate the action being taken; future risky steps do not block safe preparation.
 
 ## 1. Authority and repository scope
 
