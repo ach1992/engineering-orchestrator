@@ -1,6 +1,6 @@
 # Governance and Repository Readiness
 
-Load for first ownership, repository readiness, project structure, substantive Issue/PR/docs maintenance decisions, Projects/milestones, or evidenced management friction.
+Load for first ownership, repository readiness, project structure, substantive Issue/PR/docs creation or maintenance decisions, Projects/milestones, or evidenced management friction.
 
 ## First ownership
 
@@ -34,7 +34,7 @@ Do not create documentation tasks or handoff archives solely because work occurr
 
 ## Record maintenance
 
-Replace superseded content in affected records instead of appending checkpoints. Retain unique obligations, necessary decisions/rationale, procedures, consumer links and evidence at their natural owners. Link verified accessible originals; preserve decision-critical facts and provenance before removing the only usable record (e.g. expiring or nonreproducible evidence). Use native Git/PR/check/release records for transient implementation/delivery state; do not copy obsolete snapshots into new comments or archives.
+Replace superseded live content in editable records instead of appending checkpoints. Retain still-valid obligations and decisions, material rationale, necessary procedures, consumer links and evidence at their natural owners. Distinguish active from historical decisions; preserve original decision/review and audit history. Link accessible originals; preserve decision-critical facts and provenance before removing the only usable record (e.g. expiring or nonreproducible evidence). Use native Git/PR/check/release records for transient implementation/delivery state; do not copy obsolete snapshots into new comments or archives.
 
 ## Bootstrap only what execution needs
 
@@ -57,11 +57,11 @@ Use the smallest native structure that improves execution. Find and reuse the ex
 
 A new work item must carry a meaningful unresolved outcome, acceptance, dependency, ownership, risk, decision, delivery, coordination or cross-session need that existing sources do not adequately preserve. Routine bounded Master work can stay in the request plus branch/PR evidence. Do not create an Issue for each file, test, phase or routine action.
 
-Prefer one coherent work package; apply the kernel split criteria rather than implementation-layer boundaries. Use [task-contract.md](task-contract.md) only when its coordination value justifies it, not as a template for every Issue.
+Prefer one coherent work package; apply [meaningful slicing](master-cycle.md#1-choose-work-by-finished-value) rather than implementation-layer boundaries. Use [task-contract.md](task-contract.md) only when its coordination value justifies it, not as a template for every Issue.
 
-Keep the Issue body current and actionable: applicable outcome, non-goals, acceptance (keep unmet criteria visible), dependencies, decisions, unresolved Owner gates and necessary locators. Reconcile changed directives and checkpoints using [record maintenance](#record-maintenance).
+Keep the Issue body current and actionable: accepted outcome, applicable non-goals, acceptance (keep unmet criteria visible), dependencies, current decisions, unresolved Owner gates and necessary evidence/next-action locators. Reconcile changed directives and checkpoints using [record maintenance](#record-maintenance).
 
-Keep PR descriptions current: purpose, material changes, review/delivery limitations and necessary locators. Link the work item and native checks rather than restating them. Preserve original review/decision discussion.
+Keep PR descriptions current: purpose, material changes, review/delivery limitations and necessary locators. Link the work item and native checks rather than restating them.
 
 When Issues overlap, reconcile unique criteria, dependencies, decisions and evidence at the existing canonical work owner and link the relationship. Consolidation neither proves completion nor authorizes dropping obligations.
 

@@ -12,13 +12,13 @@ Read the current work item/contract and repository instructions. Verify:
 - `Start HEAD` for the assignment generation and the branch tip expected before editing: the start for a new assignment, the Master-supplied `Checkpoint HEAD` for correction/resume;
 - scope, acceptance, required validation, and any explicit action constraints.
 
-If an assignment assumption changed enough to invalidate the contract, return `STALE_ASSIGNMENT`; do not guess or broaden scope. Repositories mentioned only as dependencies/context remain read-only unless this assignment explicitly targets them.
+If an assignment assumption changed enough to invalidate the contract, return `STALE_ASSIGNMENT`. If required verification is unavailable, stop affected edits and report the controlling [status](#4-staleness-and-blockers); do not guess or broaden scope. Repositories mentioned only as dependencies/context remain read-only unless this assignment explicitly targets them.
 
 Use an isolated worktree when useful, but never persist the worktree path as assignment identity.
 
 ## 2. Dispatch
 
-Persist the assignment identity in [task-contract.md](task-contract.md) before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction; the reachable current work item supplies scope, acceptance, validation and constraints. Add only necessary context beyond it. Reference the reachable handoff contract for the Skill revision in use. If required guidance is unavailable, inline the missing Worker verification, execution/authority boundaries, handoff template, status precedence, unavailable-value conventions and transport requirements.
+Persist the assignment identity in [task-contract.md](task-contract.md) before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction. Reference the current work item for scope, acceptance, validation and constraints, and a receiver-accessible handoff contract for the Skill revision in use. Inline necessary inaccessible contract content. If required Skill guidance is unavailable, supply the missing verification, execution/authority boundaries, handoff template, status precedence, unavailable-value conventions and transport requirements. Inline fallback does not replace assignment verification.
 
 ```text
 # WORKER DISPATCH

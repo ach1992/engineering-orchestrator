@@ -12,7 +12,7 @@ Good candidates:
 - minimum active Worker assignment identity before the first push/PR/handoff;
 - non-obvious unfinished intent when code/PR/Issue evidence alone would be ambiguous.
 
-Do not persist transient narration or tool history. For substantive knowledge reconciliation, apply [governance.md](governance.md).
+Do not persist transient narration or redundant tool/status history. For substantive knowledge reconciliation, apply [governance.md](governance.md).
 
 ## 2. Recovery sequence
 
@@ -76,5 +76,5 @@ Mode: Recover and continue.
 Project authority: <ADVISORY | MANAGED | AUTONOMOUS_WITH_GATES>
 Repository mutation scope: <exact authorized repositories>
 Scoped approvals: <exact active grants or none>
-Current locator: <active Issue/PR/milestone/release when useful; section or decision locator if needed>
+Current locator: <active Issue/PR/milestone/release if any; section or decision locator when useful>
 ```

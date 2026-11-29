@@ -8,7 +8,7 @@ Prefer one independent review after the candidate is stable enough for acceptanc
 
 ## Dispatch
 
-Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Use this envelope with [relay transport](relay-transport.md). Add material review concerns, scope/access gaps and candidate-bound evidence/provenance locators only where needed beyond the envelope (especially evidence not readily discoverable from the PR/work item):
+Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Use this envelope with [relay transport](relay-transport.md). Add necessary review concerns, scope/access gaps and candidate-bound evidence/provenance locators when the referenced sources do not suffice:
 
 ```text
 # INDEPENDENT REVIEW
@@ -25,7 +25,7 @@ Result contract: <receiver-accessible reference to this Skill revision's indepen
 
 If required Skill guidance, the Result contract, or its dependencies are unavailable to the receiver, inline only the missing review instructions, Result fields/verdict rules, the [Review standard](review-integration.md#2-review-standard)'s finding classifications and evidence standard, and copy-block requirements. For security-sensitive review, prefer authoritative source/diff, existing tests, current CI/log/artifact evidence, and safe read-only inspection. Do not generate or execute novel adversarial probes solely to demonstrate assurance.
 
-For a remediation re-review, include the prior reviewed candidate and current candidate so the reviewer can focus on the exact delta and affected interactions rather than redoing unchanged analysis.
+For a remediation re-review, add the prior reviewed candidate and a reachable locator to its findings (inline necessary inaccessible findings) so the reviewer can focus on the exact delta and affected interactions.
 
 ## Result
 
