@@ -99,8 +99,7 @@ def check_worker(contract: str, protocol: str) -> None:
 
     dispatch = packet(protocol, "WORKER DISPATCH")
     require_fields(dispatch, WORKER_IDENTITY + (
-        "Issue/Work item", "Allowed actions", "Goal / Scope / Acceptance",
-        "Required validation", "Special constraints",
+        "Issue/Work item", "Allowed actions",
     ))
     if "worker-protocol.md#5-handoff" not in dispatch:
         raise AssertionError("Copied dispatch has no receiver handoff contract")
@@ -123,8 +122,7 @@ def check_reviewer(protocol: str) -> None:
     dispatch = packet(protocol, "INDEPENDENT REVIEW")
     require_fields(dispatch, (
         "Skill", "Repository", "Integration Target/Base", "Candidate",
-        "Work item / acceptance", "Risk-specific concerns", "Current validation evidence",
-        "Reviewer authority", "Result contract",
+        "Work item / acceptance", "Reviewer authority", "Result contract",
     ))
     if "independent-review.md#result" not in dispatch:
         raise AssertionError("Copied reviewer dispatch has no receiver result contract")

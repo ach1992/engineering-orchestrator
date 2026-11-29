@@ -18,14 +18,14 @@ Use an isolated worktree when useful, but never persist the worktree path as ass
 
 ## 2. Dispatch
 
-Persist the assignment identity in [task-contract.md](task-contract.md) before dispatch. For dispatch or correction, give the receiver a reachable handoff contract for the Skill revision in use. If the receiver cannot resolve the contract or its dependencies, include the template, status precedence, unavailable-value conventions, and applicable [relay transport](relay-transport.md) requirements inside the copied request.
+Persist the assignment identity in [task-contract.md](task-contract.md) before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction; the reachable current work item supplies scope, acceptance, validation and constraints. Add only necessary context beyond it. Reference the reachable handoff contract for the Skill revision in use. If required guidance is unavailable, inline the missing Worker verification, execution/authority boundaries, handoff template, status precedence, unavailable-value conventions and transport requirements.
 
 ```text
 # WORKER DISPATCH
 
 Worker: <id>
 Repository: <exact repository>
-Issue/Work item: <canonical identity>
+Issue/Work item: <canonical identity and relevant section if needed>
 Assignment ID: <unique generation>
 Contract Revision: <integer>
 Base SHA: <exact assignment/integration basis>
@@ -34,17 +34,10 @@ Start HEAD: <immutable generation-start sha>
 Checkpoint HEAD: <sha for correction/resume, otherwise none>
 Integration Target: <branch>
 Allowed actions: <bounded implementation/branch/PR actions>
-Goal / Scope / Acceptance: <or instruct Worker to read the current work item>
-Required validation: <checks>
-Special constraints: <only task-specific items>
 
 Use github-project-orchestrator as WORKER.
-Verify the assignment before editing. Implement only this scope on the assigned branch.
-Do not integrate/release the Integration Target or start another task.
 Return the handoff using <receiver-accessible URL or installed-Skill reference to this revision's worker-protocol.md#5-handoff, or the inline contract supplied here>.
 ```
-
-Do not repeat the full project history or repository-wide rules when their authoritative sources are reachable.
 
 ## 3. Execute
 

@@ -24,7 +24,7 @@ Follow the assignment before taking on project ownership.
 - **Proportionality:** add Issues, contracts, Workers, independent review, broad validation, docs, or process only when coordination, risk, recovery, policy, or evidence value earns the cost.
 - **Progress:** continue authorized work through commits, PRs, handoffs, and missing READY labels. [Follow pending CI or external jobs](references/pending-jobs.md) into the next authorized step. A status update during active work leaves the task active. Report the blocker and resume condition at a real boundary.
 - **Ownership:** Master owns priority, contract changes, acceptance, integration, release, risk decisions and continuation within Owner gates. A Worker owns only its assignment and never broadens scope or integrates/releases the target.
-- **Recovery:** never leave decision-critical state only in chat. If stronger project evidence cannot recover it, persist it immediately in its natural owner; never wait for rotation or create manager snapshots.
+- **Recovery:** persist decision-critical state missing from authoritative sources at its natural owner as it arises. Replace superseded live state instead of stacking snapshots.
 
 ## Default Master path
 
@@ -50,7 +50,7 @@ Load for the assigned role and current decision, not incidental mentions or sett
 |---|---|
 | substantive execution capability selection/readiness or missing/degraded capability | [execution-evidence.md](references/execution-evidence.md) |
 | any mutation where authority/effect is unclear; integration/production/destructive/access-boundary/external commitment; rejected operation requiring current diagnosis/recovery; ambiguous write outcome | [authority-gates.md](references/authority-gates.md) |
-| first ownership, repository creation/readiness, project structure, spec/README/docs decisions, multi-repository coordination, backlog/Issues/Projects/milestones, or management-system repair | [governance.md](references/governance.md) |
+| first ownership, repository creation/readiness, project structure, substantive Issue/PR/docs maintenance decisions, multi-repository coordination, backlog/Projects/milestones, or management-system repair | [governance.md](references/governance.md) |
 | pending CI or external jobs whose follow-through or evidence your assignment needs | [pending-jobs.md](references/pending-jobs.md) |
 | Master work sequencing/dependency/WIP/delegation or scope/risk/ownership decisions; no executable work; repeated failure; requirement change; resource disposition; unresolved continuation or explicit stop | [master-cycle.md](references/master-cycle.md) |
 | explicit multi-actor/high-coordination contract or Worker assignment | [task-contract.md](references/task-contract.md) |
