@@ -34,7 +34,7 @@ Do not create documentation tasks or handoff archives solely because work occurr
 
 ## Record maintenance
 
-Replace superseded live content in editable records instead of appending checkpoints. Retain still-valid obligations and decisions, material rationale, necessary procedures, consumer links and evidence at their natural owners. Distinguish active from historical decisions; preserve original decision/review and audit history. Link accessible originals; preserve decision-critical facts and provenance before removing the only usable record (e.g. expiring or nonreproducible evidence). Use native Git/PR/check/release records for transient implementation/delivery state; do not copy obsolete snapshots into new comments or archives.
+Update decision-relevant live content in place; replace superseded text rather than appending checkpoints. Retain valid obligations/decisions, material rationale, procedures, consumer links and evidence at their natural owners. Distinguish active from historical decisions; preserve original review, decision and audit history. Link reliably recoverable originals (including acceptance versions needed for active reviews/assignments); otherwise retain necessary facts and provenance before losing the only usable evidence. Use native Git/PR/check/release records for routine progress; do not duplicate obsolete snapshots in comments or archives.
 
 ## Bootstrap only what execution needs
 
@@ -61,7 +61,7 @@ Prefer one coherent work package; apply [meaningful slicing](master-cycle.md#1-c
 
 Keep the Issue body current and actionable: accepted outcome, applicable non-goals, acceptance (keep unmet criteria visible), dependencies, current decisions, unresolved Owner gates and necessary evidence/next-action locators. Reconcile changed directives and checkpoints using [record maintenance](#record-maintenance).
 
-Keep PR descriptions current: purpose, material changes, review/delivery limitations and necessary locators. Link the work item and native checks rather than restating them.
+Keep PR descriptions current: purpose, material changes, review/delivery limitations and necessary locators. Reuse native work-item/check relationships; add links only for relevant sources not readily discoverable.
 
 When Issues overlap, reconcile unique criteria, dependencies, decisions and evidence at the existing canonical work owner and link the relationship. Consolidation neither proves completion nor authorizes dropping obligations.
 

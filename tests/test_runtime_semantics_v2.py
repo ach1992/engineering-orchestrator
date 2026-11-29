@@ -97,15 +97,17 @@ def check_worker(contract: str, protocol: str) -> None:
     identity = section(contract, "## Worker assignment identity")
     correction = section(protocol, "## 6. Correction/resume")
     for field in WORKER_IDENTITY:
-        if field not in identity or field not in correction:
-            raise AssertionError(f"Assignment or correction lost identity: {field}")
+        if field not in identity:
+            raise AssertionError(f"Persisted assignment lost identity: {field}")
+    if "(#2-dispatch)" not in correction or "Checkpoint HEAD" not in correction:
+        raise AssertionError("Correction must reuse the dispatch envelope with a current checkpoint")
 
     dispatch = packet(protocol, "# WORKER DISPATCH")
     require_fields(dispatch, WORKER_IDENTITY + (
         "Issue/Work item", "Allowed actions",
     ), compact_template=True)
-    if "worker-protocol.md#5-handoff" not in dispatch:
-        raise AssertionError("Copied dispatch has no receiver handoff contract")
+    if "worker-protocol.md#5-handoff" not in dispatch or "Use github-project-orchestrator as WORKER." not in dispatch:
+        raise AssertionError("Copied dispatch lost Worker activation or receiver handoff contract")
 
     handoff = packet(section(protocol, "## 5. Handoff"), "# WORKER HANDOFF")
     require_fields(handoff, WORKER_IDENTITY + (
@@ -127,8 +129,8 @@ def check_reviewer(protocol: str) -> None:
         "Skill", "Repository", "Integration Target/Base", "Candidate",
         "Work item / acceptance", "Reviewer authority", "Result contract",
     ), compact_template=True)
-    if "independent-review.md#result" not in dispatch:
-        raise AssertionError("Copied reviewer dispatch has no receiver result contract")
+    if "independent-review.md#result" not in dispatch or not re.search(r"^Reviewer authority: READ_ONLY(?: |$)", dispatch, re.M):
+        raise AssertionError("Copied reviewer dispatch lost read-only default or receiver result contract")
     result = section(protocol, "## Result")
     body = packet(result, "# INDEPENDENT REVIEW RESULT")
     require_fields(body, (

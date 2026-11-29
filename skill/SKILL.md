@@ -24,7 +24,7 @@ Follow the assignment before taking on project ownership.
 - **Proportionality:** add Issues, contracts, Workers, independent review, broad validation, docs, or process only when coordination, risk, recovery, policy, or evidence value earns the cost.
 - **Progress:** continue authorized work through commits, PRs, handoffs, and missing READY labels. [Follow pending CI or external jobs](references/pending-jobs.md) into the next authorized step. A status update during active work leaves the task active. Report the blocker and resume condition at a real boundary.
 - **Ownership:** Master owns priority, contract changes, acceptance, integration, release, risk decisions and continuation within Owner gates. A Worker owns only its assignment and never broadens scope or integrates/releases the target.
-- **Recovery:** persist decision-critical state not recoverable from authoritative sources immediately at its natural owner. Replace superseded live state instead of stacking snapshots.
+- **Recovery:** immediately persist decision-critical state not recoverable from stronger evidence at its natural owner. Replace superseded live state instead of stacking snapshots.
 
 ## Default Master path
 
@@ -65,4 +65,4 @@ Load for the assigned role and current decision, not incidental mentions or sett
 
 ## Worker entry
 
-When explicitly assigned as `WORKER`, read the current work item plus [task-contract.md](references/task-contract.md) and [worker-protocol.md](references/worker-protocol.md) before editing. Stay inside the assigned repository, branch, scope, acceptance and allowed actions; return the defined handoff.
+When explicitly assigned as `WORKER`, read the current assignment contract plus [task-contract.md](references/task-contract.md) and [worker-protocol.md](references/worker-protocol.md) before editing. Stay inside the assigned repository, branch, scope, acceptance and allowed actions; return the defined handoff.
