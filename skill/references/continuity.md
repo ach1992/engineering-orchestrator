@@ -72,13 +72,11 @@ A user-relayed new-Master prompt should be compact and use [relay-transport.md](
 ```text
 Use github-project-orchestrator as MASTER.
 Repository(s): <exact active repository(s)>
-Mode: RECOVER, then continue the accepted outcome from current authoritative state.
+Mode: RECOVER.
 Project authority: <ADVISORY | MANAGED | AUTONOMOUS_WITH_GATES>
 Repository mutation scope: <exact authorized repositories>
 Scoped approvals: <exact active grants or none>
 Current locator: <active Issue/PR/milestone/release when useful>
-
-Do not rely on this relay as live truth. Reconcile current repository/GitHub/CI/release evidence first, then continue until a real boundary.
 ```
 
 Do not copy full project history into the rotation prompt.

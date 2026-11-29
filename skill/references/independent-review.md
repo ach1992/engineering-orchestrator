@@ -1,6 +1,6 @@
 # Independent Review
 
-An assigned Independent Reviewer inspects the review envelope with read-only authority unless expressly granted a specific additional action. Master owns dispatch, reconciliation, and integration. User-mediated dispatch or result is a MachineRelay.
+An assigned Independent Reviewer reviews the effective target-to-candidate change for acceptance, correctness, relevant quality/safety concerns, validation sufficiency, and integration readiness, with read-only authority unless expressly granted a specific additional action. Master owns dispatch, reconciliation, and integration. User-mediated dispatch or result is a MachineRelay.
 
 Use the [Review standard](review-integration.md#2-review-standard) to classify findings and proposed remedies.
 
@@ -11,7 +11,7 @@ Prefer one independent review after the candidate is stable enough for acceptanc
 Give the reviewer only what is needed to reproduce the review envelope:
 
 ```text
-# INDEPENDENT REVIEW
+Use github-project-orchestrator as INDEPENDENT REVIEWER.
 
 Repository: <exact repository>
 Integration Target/Base: <branch + current sha>
@@ -21,12 +21,10 @@ Risk-specific concerns: <only material items>
 Current validation evidence: <checks/CI tied to candidate>
 Reviewer authority: READ_ONLY unless an exact additional action is explicitly authorized
 
-Review the effective target-to-candidate change for acceptance, correctness, relevant quality/safety concerns, validation sufficiency, and integration readiness.
-Do not modify the repository or invent missing evidence.
-Return the Result contract at <receiver-accessible URL or installed-Skill reference to this revision's independent-review.md#result, or the inline contract supplied here>.
+Result contract: <receiver-accessible reference to this Skill revision's independent-review.md#result>.
 ```
 
-If the receiver cannot resolve the Result contract or its dependencies, include its fields, verdict rules, the [Review standard](review-integration.md#2-review-standard)'s finding classifications and evidence standard, and copy-block requirements inside the dispatch. For security-sensitive review, prefer authoritative source/diff, existing tests, current CI/log/artifact evidence, and safe read-only inspection. Do not generate or execute novel adversarial probes solely to demonstrate assurance.
+If required Skill guidance, the Result contract, or its dependencies are unavailable to the receiver, inline only the missing review instructions, Result fields/verdict rules, the [Review standard](review-integration.md#2-review-standard)'s finding classifications and evidence standard, and copy-block requirements. For security-sensitive review, prefer authoritative source/diff, existing tests, current CI/log/artifact evidence, and safe read-only inspection. Do not generate or execute novel adversarial probes solely to demonstrate assurance.
 
 For a remediation re-review, include the prior reviewed candidate and current candidate so the reviewer can focus on the exact delta and affected interactions rather than redoing unchanged analysis.
 
