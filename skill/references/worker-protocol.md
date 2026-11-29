@@ -18,7 +18,7 @@ Use an isolated worktree when useful, but never persist the worktree path as ass
 
 ## 2. Dispatch
 
-Persist [assignment identity](task-contract.md#worker-assignment-identity) in its owning work item before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction. Reference the exact assignment contract (including its section when shared) and a receiver-accessible handoff contract for the Skill revision in use. If required Skill guidance is unavailable, inline the missing verification, execution/authority boundaries, handoff template, status precedence, unavailable-value conventions and transport requirements. Inline fallback does not replace assignment verification.
+Persist [assignment identity](task-contract.md#worker-assignment-identity) in its owning work item before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction. Reference the exact assignment contract (including its section when shared); use the [handoff](#5-handoff) contract. If required Skill guidance is unavailable, inline the missing verification, execution/authority boundaries, handoff template, status precedence, unavailable-value conventions and transport requirements. Inline fallback does not replace assignment verification.
 
 ```text
 # WORKER DISPATCH
@@ -36,7 +36,6 @@ Integration Target: <branch>
 Allowed actions: <bounded implementation/branch/PR actions>
 
 Use github-project-orchestrator as WORKER.
-Return the handoff using <receiver-accessible URL or installed-Skill reference to this revision's worker-protocol.md#5-handoff, or the inline contract supplied here>.
 ```
 
 ## 3. Execute

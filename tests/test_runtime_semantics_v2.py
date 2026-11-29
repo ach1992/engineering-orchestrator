@@ -106,8 +106,8 @@ def check_worker(contract: str, protocol: str) -> None:
     require_fields(dispatch, WORKER_IDENTITY + (
         "Issue/Work item", "Allowed actions",
     ), compact_template=True)
-    if "worker-protocol.md#5-handoff" not in dispatch or "Use github-project-orchestrator as WORKER." not in dispatch:
-        raise AssertionError("Copied dispatch lost Worker activation or receiver handoff contract")
+    if not dispatch.strip().endswith("Use github-project-orchestrator as WORKER.") or "(#5-handoff)" not in section(protocol, "## 2. Dispatch"):
+        raise AssertionError("Worker dispatch must activate the Skill and route to its handoff contract without a default extra payload")
 
     handoff = packet(section(protocol, "## 5. Handoff"), "# WORKER HANDOFF")
     require_fields(handoff, WORKER_IDENTITY + (
@@ -127,10 +127,10 @@ def check_reviewer(protocol: str) -> None:
     dispatch = packet(protocol, "# INDEPENDENT REVIEW")
     require_fields(dispatch, (
         "Skill", "Repository", "Integration Target/Base", "Candidate",
-        "Work item / acceptance", "Reviewer authority", "Result contract",
+        "Work item / acceptance", "Reviewer authority",
     ), compact_template=True)
-    if "independent-review.md#result" not in dispatch or not re.search(r"^Reviewer authority: READ_ONLY(?: |$)", dispatch, re.M):
-        raise AssertionError("Copied reviewer dispatch lost read-only default or receiver result contract")
+    if "Skill: github-project-orchestrator" not in dispatch or "(#result)" not in section(protocol, "## Dispatch") or not re.search(r"^Reviewer authority: READ_ONLY(?: |$)", dispatch, re.M):
+        raise AssertionError("Reviewer dispatch lost Skill activation, Result routing or read-only default")
     result = section(protocol, "## Result")
     body = packet(result, "# INDEPENDENT REVIEW RESULT")
     require_fields(body, (
