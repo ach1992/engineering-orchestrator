@@ -44,6 +44,8 @@ Ask the user only for real authorization, an owner-level decision, or unavailabl
 
 Reuse applicable guidance already available in the current context from the same revision. Read again when it is missing, changed, or a newly relevant section is needed; this does not replace required checks of mutable evidence.
 
+Fit emitted results to observed client limits by selecting relevant sections/fields or splitting presentation before truncation. If presentation is incomplete, recover the missing part from retained data or a bounded continuation instead of repeating the full read.
+
 | Trigger | Load |
 |---|---|
 | substantive execution tool selection/readiness; any mutation where authority/effect is unclear; missing capability; integration/production/destructive/external commitment; ambiguous write outcome | [authority-gates.md](references/authority-gates.md) |
