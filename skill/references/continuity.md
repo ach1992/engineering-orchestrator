@@ -19,13 +19,13 @@ Do not persist transient narration or redundant tool/status history. For substan
 On replacement Master or contradictory/stale context:
 
 1. resolve exact repository/target identity and current user/assignment authority;
-2. locate the current accepted outcome and active work;
-3. inspect only current Git/GitHub/CI/release evidence that can change the next decision;
+2. start at the owning record's current accepted outcome and active work;
+3. inspect the current Git/GitHub/CI/release evidence needed for the next action;
 4. identify blockers/dependencies/material risks and any active Worker assignment;
 5. reject stale chat/handoff claims when fresher authoritative evidence conflicts;
 6. choose the next valid action and continue.
 
-Do not reread the whole repository or reconstruct the full historical plan unless current evidence makes that necessary.
+Open older records only for a material gap or conflict. Follow relevant locators first.
 
 A prior chat/summary is a locator, not authority.
 
@@ -47,7 +47,7 @@ Exactly one Master is active per project outcome. A replacement chat is its sequ
 
 For an uncertain operation, recover its stable identity and inspect existing state/output before deciding to resume, reconcile or retry. Apply [authority-gates.md](authority-gates.md) to any reconciliation effects and ambiguous mutation; do not repeat a non-idempotent action merely because the chat or connection was lost. Distinguish running/readiness observations from verified completion and exit evidence.
 
-Keep verified locators while useful and refresh only facts invalidated by evidence or the next action. If a host is lost or unavailable, recover pushed GitHub truth and state exactly which ephemeral/unpushed work is unverified or unrecoverable. Persist a minimal runtime locator or retention reason in the owning work item only when needed for safe continuation and not recoverable better elsewhere.
+Reuse applicable verified results (including completed jobs) and their locators. Refresh facts when evidence or a gate requires it. If a host is lost or unavailable, recover pushed GitHub truth and state exactly which ephemeral/unpushed work is unverified or unrecoverable. Persist a minimal runtime locator or retention reason in the owning work item only when needed for safe continuation and not recoverable better elsewhere.
 
 ## 4. Recoverability test
 
