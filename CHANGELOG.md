@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.8] - 2026-11-30
+
+### Improved
+
+- Recover from current project records first and follow older evidence for material gaps or conflicts.
+- Identify tested uncommitted inputs in Worker handoffs so Masters can reuse matching results and revalidate affected checks. [PR #176](https://github.com/ach1992/github-project-orchestrator/pull/176)
+
 ## [2.2.7] - 2026-11-30
 
 ### Improved
