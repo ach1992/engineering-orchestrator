@@ -18,7 +18,7 @@ Use an isolated worktree when useful, but never persist the worktree path as ass
 
 ## 2. Dispatch
 
-Persist [assignment identity](task-contract.md#worker-assignment-identity) in its owning work item before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction. Reference the exact assignment contract (including its section when shared); use the [handoff](#5-handoff) contract. If required Skill guidance is unavailable, inline the missing verification, execution/authority boundaries, handoff template, status precedence, unavailable-value conventions and transport requirements. Inline fallback does not replace assignment verification.
+Persist [assignment identity](task-contract.md#worker-assignment-identity) in its owning work item before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction. Reference the exact assignment contract (including its section when shared); use the [handoff](#5-handoff) contract. If required Skill guidance is unavailable, inline the missing verification, execution/authority boundaries, handoff contract, status precedence and transport requirements. Inline fallback does not replace assignment verification.
 
 ```text
 # WORKER DISPATCH
@@ -101,7 +101,7 @@ Blocker/Decision:
 - <none or exact blocker/decision>
 ```
 
-The handoff is a locator and claim, not review proof. Master verifies current Git/GitHub/CI evidence before relying on it.
+In `Validation`, identify any tested uncommitted state (e.g., patch digest or immutable artifact locator) or state the evidence gap. Master verifies the evidence against current inputs and revalidates affected checks before relying on results whose inputs cannot be matched.
 
 ## 6. Correction/resume
 
