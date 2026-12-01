@@ -42,9 +42,9 @@ Other concerns—compatibility, performance/capacity/cost, accessibility/UX, loc
 - For external/asynchronous/stateful/concurrent behavior, consider only the failure controls that actually apply: timeout, bounded retry/backoff, idempotency, transaction/concurrency boundary, partial failure, cleanup, graceful degradation, recovery.
 - Backup existence is not restore proof when restoration matters.
 
-## Handling sensitive evidence
+## Security-sensitive work
 
-Keep secrets in their runtime store. If sensitive evidence cannot be shared, record the limitation and continue independent diagnosis and verification with redacted evidence. Exercise fixes in an isolated, reversible environment.
+When handing off security-sensitive work, carry forward the Owner’s target, allowed actions and explicit exclusions. Keep secrets in their runtime store. If sensitive evidence cannot be shared, record the limitation and continue independent diagnosis and verification with redacted evidence. Exercise fixes in an isolated, reversible environment.
 
 ## Diagnosability
 

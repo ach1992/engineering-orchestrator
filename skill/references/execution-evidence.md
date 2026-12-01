@@ -8,4 +8,4 @@ Distinguish source implementation, published release, installed host, client-exp
 
 Reuse still-valid capability evidence; refresh when the task, connection, environment or observed behavior changes. Simple metadata/docs work needs no exhaustive tool or host sweep. Do not build a capability registry.
 
-If a needed option is unavailable/degraded, inspect suitable alternatives; report the precise remaining limitation. Uncertainty blocks only dependent work. Before creating or repeating execution resources, apply [continuity.md](continuity.md).
+Correct invalid inputs or use a suitable equivalent for an unavailable capability. If a response explicitly rejects the requested effect on a target, record the reason and hold that effect there. Continue independent work and report any remaining limitation. Before creating or repeating execution resources, apply [continuity.md](continuity.md).
