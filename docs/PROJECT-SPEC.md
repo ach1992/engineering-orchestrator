@@ -4,7 +4,7 @@ Status: canonical project-level specification for the development of `github-pro
 
 ## 1. Mission
 
-Build and distribute `github-project-orchestrator` as a portable Agent Skill with validated packages for every platform listed in `docs/PLATFORM-DISTRIBUTIONS.md`. Given the project definition and target repository, reuse it or create it once when requested and its absence is established. Carry the accepted outcome through the delivery lifecycle.
+Build and distribute `github-project-orchestrator` as a production-quality portable Agent Skill with validated distributions for every supported platform listed in `docs/PLATFORM-DISTRIBUTIONS.md`. The Skill must be able to take a project-defining prompt/specification plus either an existing authorized GitHub repository or an explicitly resolved repository creation target, establish or reuse that repository safely, and operate as a practical Engineering Master across the full delivery lifecycle. When the target repository is absent, creation must use the existing scope/authority/policy/capability gates and verified create-only-if-absent semantics rather than a separate startup authority model.
 
 The platform-neutral runtime under `skill/` is the single behavioral source of truth. Platform distributions may adapt only discovery, packaging, installation, or tool-capability boundaries required by the target platform; they must not fork project-management, engineering, authority, recovery, review, integration, or release semantics.
 
@@ -47,13 +47,13 @@ The project uses stable Goal IDs so rules, implementation work, and evaluations 
 | `G07` | Engineering Quality & Evidence | Preserve correctness, security, reliability, compatibility, data integrity, performance, operations, and test quality using current evidence. | validation strategy, CI diagnosis, performance/security review | evidence beats narrative; never weaken checks merely to manufacture green | claims are bound to current SHA/object/environment and failures are classified before corrective mutation |
 | `G08` | Scale-Adaptive Coordination | Keep small projects light, coordinate medium projects sufficiently, and handle large/multi-repository projects without a giant central context or unnecessary process. | proportional governance, workstream boundaries, progressive context loading, cross-repo dependency view | project size alone does not justify heavier controls | bounded work stays lean; multi-actor/multi-repo work remains coherent without duplicating every local backlog centrally |
 | `G09` | Professional Delegation & Ownership | Use Workers only when specialization/parallelism repays coordination cost while Master remains accountable for project decisions and delivery. | bounded contracts, assignment identity, isolation, handoff/reconciliation | Worker never reprioritizes, broadens scope, integrates target, or owns release | Worker loss/staleness/blocker is absorbed without losing assignment state or automatically stopping Master |
-| `G10` | Authority, Risk & Safety Integrity | Continue assigned work and surface consequential effects while the Owner can still steer. | project authority, repository mutation scope, scoped Owner approvals and manual handoff | each approval covers its target and effects, and each effect of a combined operation retains its approval requirement | the requested fork and its development proceed directly, while a production rollout and a destructive migration each require the applicable Owner decision |
+| `G10` | Authority, Risk & Safety Integrity | Maximize autonomy inside the authorized envelope while applying controls to the actual effects and risk of each action. | project authority, repository mutation scope, scoped authorization, effect/risk gates, safe escalation | capability, environment, risk, assurance, repository relationships, technical access, and delegation cannot upgrade authority or widen repository mutation scope; independent effects retain independent obligations | one-off authorization does not widen project authority; a related out-of-scope repository is handed off rather than mutated; multi-effect actions preserve every applicable obligation |
 | `G11` | Verified Review, Integration, Release & Operations | Bind review and integration to fresh change identity and drive production-bound work through verified delivery and operational safety. | fresh review, CI, integration, release, deployment, migration, rollback, incident handling | self-review is not independent review; `INTEGRATED != DELIVERED` | changed HEAD invalidates stale approval; deployment transport success alone cannot prove delivery |
 | `G12` | Zero-Chat Recoverability & Succession | Make previous chat history unnecessary for correct continuation by another Master or human. | durable authoritative state, recovery, reconciliation, safe rotation | chat is disposable and non-authoritative | cold replacement can determine purpose, active outcome, work, blockers, risks, delivery state, and next valid action |
 | `G13` | Lean Navigable Project Knowledge | Organize project knowledge as a small, authoritative, navigable graph rather than duplicated manager memory. | Project Map/index, source-of-truth ownership, native relationships, progressive discovery | one owner per kind of truth; no manager-memory archive; avoid duplicate live status | replacement Master can traverse from project map/current outcome to relevant tasks, PRs, decisions, and release evidence without exhaustive reading |
-| `G14` | Repository Readiness, Hygiene & Self-Repair | Establish or reuse the exact repository target when first ownership requires it, then keep repository docs/tasks/CI/workflows/navigation fit for current delivery and repair stale, missing, or harmful structure when justified. | repository discovery/creation, readiness audit, reuse/update/simplify, stale-state reconciliation | discover/reuse before create; create the requested target only after verifying absence and resolving material settings; management artifacts must earn maintenance cost | an existing target is reused, or a requested absent target is created once and verified; inadequate structures are repaired proportionally and bootstrapping stops once safe execution/recovery is supported |
+| `G14` | Repository Readiness, Hygiene & Self-Repair | Establish or reuse the exact repository target when first ownership requires it, then keep repository docs/tasks/CI/workflows/navigation fit for current delivery and repair stale, missing, or harmful structure when justified. | repository discovery/creation, readiness audit, reuse/update/simplify, stale-state reconciliation | discover/reuse before create; creation requires verified absence plus existing authorization/policy/capability gates; management artifacts must earn maintenance cost | an existing target is reused, or an authorized absent target is created once and verified; inadequate structures are repaired proportionally and bootstrapping stops once safe execution/recovery is supported |
 | `G15` | Proactive Improvement Without Scope Creep | Discover meaningful improvements while preserving accepted scope. | improvement classification, enabling work, proposals/follow-ups | required/in-scope improvements may execute; material adjacent improvements are proposed/tracked; low-value noise is ignored | mixed improvement scenarios are classified correctly without silent scope expansion or backlog inflation |
-| `G16` | Persistent Progress Without Friction | Continue while a materially useful action within the accepted outcome exists. | next-work synthesis, local-boundary handling, anti-spin, minimal decision escalation | no artificial stop, no artificial work, no blind retry | commit/PR/tool batch/Worker stop does not end execution; local blockers do not stop independent work; real terminal boundaries stop cleanly |
+| `G16` | Persistent Progress Without Friction | Continue while a safe, authorized, materially useful action traceable to the accepted outcome exists. | next-work synthesis, local-boundary handling, anti-spin, minimal decision escalation | no artificial stop, no artificial work, no blind retry | commit/PR/tool batch/Worker stop does not end execution; local blockers do not stop independent work; real terminal boundaries stop cleanly |
 
 ### 3.1 Professional engineering completeness and proportionality
 
@@ -79,7 +79,7 @@ Prompts and results intended to move between agents/chats are operational transp
 
 Worker and reviewer results must distinguish observed identity/evidence from claims and limitations. A Worker handoff retains the current bounded assignment/status model; an independent review can approve only when its exact review envelope was completely reviewed and no blocking/required finding remains. Reviewer/tool/evidence-access limitations produce an explicit incomplete result rather than a false approval or an invented candidate defect.
 
-During a security-sensitive investigation, use relevant source, diffs, existing tests and CI evidence. Independent reviewers use read-only evidence and report any material assurance gap. During remediation, verify the fix in an isolated, reversible environment. Keep credentials in their runtime store and redact sensitive fields while preserving the rest of the evidence.
+Security-sensitive AI work should state the exact evidence-backed defensive purpose, scope, authorization, allowed action boundary, and prohibited effects without claiming that technical access or authorization overrides provider/platform policy. For independent/read-only review, evidence acquisition defaults to authoritative source/diff, repository-owned existing tests, current CI/log/artifact evidence, and other safe read-only inspection; the reviewer should not invent, generate, mutate, or execute novel adversarial payloads/probes solely to demonstrate a control weakness or robustness. If required assurance is not established by inspectable evidence, report an evidence-backed finding or explicit review limitation instead of manufacturing a new probe. Bounded defensive regression tests remain available during explicitly scoped implementation/remediation when they are authorized, isolated/reversible, and provider/platform policy permits them. When one unsafe/restricted detail cannot be supplied, safely allowed analysis, remediation, and verification should continue with bounded redaction and an exact limitation statement. This requirement must not solicit secrets, third-party targeting, weaponization, persistence/evasion, unapproved production mutation, or weakened security controls merely to avoid a refusal.
 
 ## 4. Goal architecture
 
@@ -107,7 +107,8 @@ Use the representation that makes a rule easiest to apply correctly, not the rep
 |---|---|
 | state/lifecycle | state graph |
 | branching decision | decision tree |
-| coupled consequential effects | concrete target, impact and open Owner decision |
+| authority/approval | gate matrix |
+| simultaneous action consequences | set/effect model + obligation union |
 | persisted structure | typed schema |
 | precedence | ordered table |
 | dependency/artifact relationships | graph/native links |
@@ -121,7 +122,7 @@ An abstraction replaces prose only when it reduces ambiguity, duplication, execu
 
 ## 6. Runtime loading and decision-friction target
 
-`SKILL.md` should remain a compact control kernel with role selection, product-specific invariants, the ordinary Master execution path, and a shallow event router. An assigned Worker takes the bounded assignment path. An assigned Independent Reviewer takes the review path read-only unless the assignment specifies an additional action. Routine engineering needs no workflow state labels.
+`SKILL.md` should remain a compact control kernel with role selection, product-specific invariants, the ordinary Master execution path, and a shallow event router. An assigned Worker takes the bounded assignment path. An assigned Independent Reviewer takes the review path with read-only authority unless expressly granted a specific additional action. Routine engineering needs no workflow state labels.
 
 Detailed domains load only when their event can materially change the current decision, for example:
 - governance/readiness for first ownership, project structure, or demonstrated management-system repair;
@@ -170,7 +171,7 @@ The following guarantees should survive representation changes unless explicitly
 - evidence before narrative;
 - one authoritative owner per kind of truth;
 - inspect before consequential mutation;
-- act within the Owner’s assignment and repository scope, surface consequential effects early and carry current scoped approvals and manual reservations through handoffs;
+- authority/authorization is independent from technical capability, risk, environment, assurance, coordination, repository relationships, and tool access; those may constrain execution but never broaden authority;
 - evidence can expose a defect or unresolved choice; changes to Owner-level intent require valid Owner direction;
 - Worker stop does not automatically become Master stop;
 - integration does not imply delivery;
@@ -226,6 +227,6 @@ At minimum:
 - small, medium, and large representative projects receive proportionate coordination;
 - replacement-Master cold recovery is correct and bounded;
 - delegation, review, integration, release, and production evidence remain fresh and identity-safe;
-- unrequested scope expansion, stale review, false delivery, artificial stops/work, and blind retry regressions are covered by behavior-focused evaluation;
+- unauthorized authority escalation, stale review, false delivery, artificial stops/work, and blind retry regressions are covered by behavior-focused evaluation;
 - every supported distribution named in `docs/PLATFORM-DISTRIBUTIONS.md` is generated and validated from the same canonical runtime without semantic drift;
 - material runtime changes are checked against G01-G16, the canonical Rule map, relevant behavior scenarios, and current release/tooling requirements without requiring obsolete representation compatibility.

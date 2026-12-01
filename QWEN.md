@@ -12,7 +12,7 @@ Canonical control kernel: @skill/SKILL.md
 2. Use the canonical entrypoint to resolve the role and task from the user's request and current repository/GitHub evidence.
 3. Follow the one-step router in `skill/SKILL.md` and load only the referenced files that the current event requires.
 4. Treat the portable runtime under `skill/` as canonical. Do not invent Qwen-specific orchestration rules or persistent manager-state files.
-5. For missing capabilities or a step the Owner wants to perform, follow the canonical runtime guidance.
+5. Keep platform/tool capability separate from project authority. If a required capability is unavailable, follow the canonical unavailable-capability and human-relay rules from the runtime.
 
 ## Qwen Code
 

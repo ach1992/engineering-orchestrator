@@ -17,11 +17,11 @@ Omit unsupported limits. Use the [control decision](#control-decisions) below wh
 
 Apply this decision before a restriction, extra prerequisite, persistent state, dependency, or compensating subsystem enters acceptance, an assignment, design, or code. A one-line limit or failure-policy change can be material.
 
-Identify the accepted obligation or concrete failure path on the current product surface, the evidence, and the effect on the intended workflow and operational burden. Source/configuration evidence can establish a real defect without an incident or successful exploit; a generic risk label or absence of a customary control cannot establish one by itself.
+Identify the accepted obligation or concrete failure path on the current product surface, the evidence, and the effect on the authorized workflow and operational burden. Source/configuration evidence can establish a real defect without an incident or successful exploit; a generic risk label or absence of a customary control cannot establish one by itself.
 
 | Situation | Action |
 |---|---|
-| Necessary implementation of accepted behavior or a concrete material defect, within the accepted scope | Make the smallest maintainable correction and verify it; choose ordinary technical details autonomously. Enforcing accepted authorization, input safety, and duplicate-effect prevention does not require a new policy decision. |
+| Necessary implementation of accepted behavior or a concrete material defect, within settled policy and authorized scope | Make the smallest maintainable correction and verify it; choose ordinary technical details autonomously. Enforcing accepted authorization, input safety, and duplicate-effect prevention does not require a new policy decision. |
 | The proposed remedy leaves an unresolved trade-off in supported operations, access/lifetime/failure policy, or another [Owner-level anchor](authority-gates.md#4-owner-decisions-and-high-consequence-anchors) | Prepare the smallest concrete options, operational effects, and recommendation; resolve that decision before affected implementation. Reuse current decisions and continue unaffected work. |
 | Worthwhile extra hardening without a required obligation or evidenced material defect | Keep it an optional proposal outside current execution and completion; ignore speculative or low-value additions. |
 
@@ -42,9 +42,11 @@ Other concerns—compatibility, performance/capacity/cost, accessibility/UX, loc
 - For external/asynchronous/stateful/concurrent behavior, consider only the failure controls that actually apply: timeout, bounded retry/backoff, idempotency, transaction/concurrency boundary, partial failure, cleanup, graceful degradation, recovery.
 - Backup existence is not restore proof when restoration matters.
 
-## Security-sensitive work
+## Security-sensitive continuity
 
-When handing off security-sensitive work, carry forward the Owner’s target, allowed actions and explicit exclusions. Keep secrets in their runtime store. If sensitive evidence cannot be shared, record the limitation and continue independent diagnosis and verification with redacted evidence. Exercise fixes in an isolated, reversible environment.
+These rules govern the agent's evidence acquisition and tool use; product-control choices use the decision above.
+
+For security-sensitive work and handoffs, preserve the evidence-backed defensive purpose, agreed target, allowed actions and explicit exclusions. Use approved secret/runtime mechanisms; do not relay raw secret values. If a restricted detail cannot be supplied, retain the limitation and continue safely allowed independent analysis, remediation and verification with redacted evidence. Never weaken controls to avoid a refusal. Use bounded, isolated, reversible defensive tests when needed for scoped, authorized remediation.
 
 ## Diagnosability
 

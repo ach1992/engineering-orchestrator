@@ -30,7 +30,7 @@ Use [development feedback](../SKILL.md#development-feedback) during implementati
 
 ### After a failure
 
-After a failure, capture the actual error and check whether state changed. [Reconcile an uncertain write](authority-gates.md#5-ambiguous-write-outcome) before retrying it. For a technical failure, use the documented operation and inspect the relevant logs, inputs or environment. Continue independent work while a dependency is blocked.
+For an execution failure, follow [execution failures](execution-evidence.md#execution-failures) before repeating the action. Otherwise capture evidence, narrow/reproduce and inspect relevant logs, diff or environment. Continue independent work while a dependency is blocked.
 
 Repeated broad validation/review-remediation cycles with the same controlling cause are a signal to fix the work-package, environment, validation ownership, or review strategy—not to start another identical cycle.
 

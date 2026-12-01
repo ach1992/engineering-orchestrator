@@ -1,6 +1,6 @@
 # Authority and Gates
 
-Apply the Owner’s authority to the target and effects of the current action. Continue independent preparation when a later step needs a decision.
+Gate the current action, not independent preparation.
 
 ## 1. Authority and repository scope
 
@@ -31,7 +31,7 @@ One action can have several simultaneous effects; satisfy every applicable oblig
 For reversible management/implementation, proceed when accepted authority implies the action. High-consequence code may still be prepared safely before a later integration/release approval.
 
 Integration:
-- low/ordinary impact: proceed when the Owner or assignment covers integration and the required acceptance, review and branch checks pass;
+- low/ordinary impact: proceed when integration authority is clear and the [integration gate](review-integration.md#5-integration-gate) passes;
 - high-consequence integration under the anchors in section 4: require human approval unless the exact integration action was validly pre-authorized.
 
 Production requires human approval unless the exact rollout was validly pre-authorized and remains current.
@@ -42,7 +42,7 @@ Never let approval for one effect waive another simultaneous effect. Example: ap
 
 ## 3. Execute only when all applicable conditions hold
 
-For a consequential action, match the role, repository, target and actual effects to the assignment and the Owner approvals required above. Check technical readiness and refresh any revision that could be overwritten, integrated or deployed. For an uncertain write, [reconcile the outcome](#5-ambiguous-write-outcome) before retrying.
+For a consequential action, match the role, each repository to be mutated, target and understood effects to the accepted scope, applicable project/repository requirements and current Owner approvals. Check technical readiness and refresh any revision that could be overwritten, integrated or deployed. For an uncertain write, [reconcile the outcome](#5-ambiguous-write-outcome) before retrying.
 
 ## 4. Owner decisions and high-consequence anchors
 
@@ -61,7 +61,7 @@ Classify the effect on the accepted workflow. A one-line limit, expiry, prohibit
 
 These anchors are not exhaustive. Integration is high-consequence when the candidate changes an owner-level anchor, creates difficult/irreversible rollback, or expands production exposure beyond accepted scope.
 
-Surface a consequential effect as soon as it becomes apparent, while the Owner can still steer. When an approval or material choice is open, or the Owner requests a preview, show the relevant steps in order with their targets and effects. Include practical options, evidence and recovery when material. Hold only the dependent steps for the Owner’s direction.
+Surface a consequential effect as soon as it becomes apparent, while the Owner can still steer. When an approval or material choice is open, or the Owner requests a preview, show the relevant steps in order with their targets and effects. Include the smallest decision-ready trade-off, evidence, risk and rollback/roll-forward when material. Hold only the dependent steps for the Owner’s direction.
 
 If the Owner takes a step personally, give the exact action and expected result. Continue independent work and verify the outcome before resuming dependent work. Ask for non-secret confirmation only when direct observation is unavailable.
 
