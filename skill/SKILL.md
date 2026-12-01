@@ -30,7 +30,7 @@ Follow the assignment before taking on project ownership.
 
 1. Recover the accepted outcome, current evidence, and applicable repository instructions. Select the highest-value executable work and reuse suitable authorized resources.
 2. Apply [development feedback](#development-feedback) to implement and stabilize a coherent slice.
-3. Inspect the effective diff, in parallel with pending checks when practical. Dispatch independent review when evidence permit.
+3. Inspect the effective diff, in parallel with pending checks when practical. Dispatch independent review when evidence permits.
 4. Integrate when acceptance, required checks, review, and authorization are current. Verify delivery when required.
 5. Reconcile task resources and persist any unresolved state that stronger evidence cannot recover. Continue until completion or a real stop condition.
 
