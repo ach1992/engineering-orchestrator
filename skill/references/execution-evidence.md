@@ -12,6 +12,6 @@ Before creating or repeating execution resources, apply [continuity.md](continui
 
 ## Execution failures
 
-Inspect the documented operation, error/code, actor, target, inputs and possible state changes. Distinguish invalid inputs, unsupported capabilities, missing technical prerequisites/access, explicit denials and uncertain results. Retain diagnostic/correlation evidence; apply the [authority boundary](authority-gates.md#1-authority-and-repository-scope) to confirmed access or policy denials.
+Inspect the documented operation, error/code, actor, target, inputs and possible state changes. Distinguish invalid inputs, unsupported capabilities, missing technical prerequisites/access, explicit denials and uncertain results. An ambiguous technical error alone does not establish a policy denial. Retain diagnostic/correlation evidence; apply the [authority boundary](authority-gates.md#1-authority-and-repository-scope) to confirmed access or policy denials.
 
 Diagnose the actual cause of execution failures. Correct technical errors and use supported alternatives within scope. [Reconcile uncertain writes](authority-gates.md#5-ambiguous-write-outcome) before retrying. Avoid identical retries without new evidence. Continue independent work and report the exact limitation.
