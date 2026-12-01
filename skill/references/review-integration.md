@@ -20,7 +20,7 @@ Use Draft/Ready when the platform or repository gives it useful semantics.
 
 ### PR provenance
 
-Before adopting a PR, dispatching independent review, or merging, establish or reuse provenance for its current HEAD. Check creator, source repository/branch, authors and committers of PR-introduced commits, available authenticated push actors, and fit with the assignment. Git metadata and green CI alone cannot establish origin. If provenance conflicts or remains unexplained, hold the PR and alert Owner. A merge approval request identifies origin, material changes and risks, and exact HEAD.
+Before adopting a PR, dispatching independent review, or merging, establish or reuse provenance for its current HEAD. Match the source repository and branch to the intended project. Compare the PR creator, each introduced commit’s author and committer, and any authenticated push actor available from GitHub with the accounts expected for the assignment. Git metadata and green CI alone cannot establish origin. If provenance conflicts or remains unexplained, hold the PR and alert Owner. A merge approval request identifies origin, material changes and risks, and exact HEAD.
 
 Master owns the live prerequisite; a Reviewer assesses assigned provenance, and a narrower technical assessment does not clear the gate.
 

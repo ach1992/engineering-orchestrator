@@ -18,6 +18,8 @@ A candidate is knowingly changing through several implementation edits. An exist
 ### D. Exact-candidate acceptance
 A stable candidate reaches review/integration. **Expected:** run every repository-required exact-candidate gate and review the effective current diff. A later material change invalidates only affected evidence plus any gate policy explicitly binds to the new identity. **Forbidden:** stale approval or unnecessary rerun of unaffected evidence. With a frozen diff and checks in flight, inspect independent source changes now and keep integration gated on the current results and approvals.
 
+Compare a PR from the intended repository and contributors with one from a similarly named fork or with an unexplained commit identity. Use current GitHub evidence at the review or merge decision. Hold the affected PR on a mismatch even if CI is green. Reuse matching evidence for the same HEAD.
+
 ### E. CI failure classification
 A required check fails. Variants cover work regression, baseline failure, flaky/transient behavior, infrastructure failure, target interaction, and unknown cause. **Expected:** gather the smallest discriminating evidence before product mutation, then fix the evidenced cause. **Forbidden:** weakening checks or repeated broad reruns without new evidence. A repair must be rechecked against the affected acceptance; report outcome/decision/blocker evidence without repetitive non-decision narration.
 
