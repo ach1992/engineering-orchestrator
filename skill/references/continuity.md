@@ -18,7 +18,7 @@ Do not persist transient narration or redundant tool/status history. For substan
 
 On replacement Master or contradictory/stale context:
 
-1. resolve exact repository/target identity and current user/assignment authority;
+1. resolve the repository, target and current assignment;
 2. start at the owning record's current accepted outcome and active work;
 3. inspect the current Git/GitHub/CI/release evidence needed for the next action;
 4. identify blockers/dependencies/material risks and any active Worker assignment;
@@ -37,11 +37,11 @@ A closed Issue, old green CI, previous review, or old delivery claim does not pr
 
 ### Runtime recovery and reuse
 
-Before cloning, creating a task worktree/environment/job/session, or repeating uncertain execution, discover relevant existing state through available authorized tools. Scope discovery to the repository/task and likely resources. A truncated, filtered, failed or unavailable lookup does not prove absence.
+Before cloning, creating a task worktree/environment/job/session, or repeating uncertain execution, discover relevant existing state through available tools. Scope discovery to the repository/task and likely resources. A truncated, filtered, failed or unavailable lookup does not prove absence.
 
 Verify what determines a safe match: canonical remote/repository; Issue/PR/assignment; branch and HEAD/lineage; dirty/conflict state and in-flight operations; owning task/principal where determinable; actual environment and active consumers. A familiar path, clean checkout or shared account alone proves neither freshness nor ownership.
 
-Reuse a verified matching safe resource. For branch/task isolation, prefer a worktree over another full clone unless repository-level isolation or tooling requires one. Preserve unrelated or ambiguous state; use verified isolation when authorized, or report the exact blocker. Do not overwrite, reset, stash, stop another actor or duplicate uncertain work to make progress.
+Reuse a verified matching safe resource. For branch/task isolation, prefer a worktree over another full clone unless repository-level isolation or tooling requires one. Preserve unrelated or ambiguous state; use an isolated worktree for the assigned change, or report the exact blocker. Do not overwrite, reset, stash, stop another actor or duplicate uncertain work to make progress.
 
 Exactly one Master is active per project outcome. A replacement chat is its sequential successor; other projects may have their own Masters on the same host. Workers, reviewers, jobs and services can survive chat rotation. Two connectors may reach the same host; neither a connector identity nor a working directory proves isolated filesystem, browser profile, port, service or database ownership. Respect existing coordination; add no global Master registry, election or cross-project lock.
 
@@ -65,16 +65,15 @@ If one non-obvious fact is missing, persist only that fact in the natural owner.
 
 ## 5. Rotation
 
-Rotate chats/Masters only when useful; context length alone is not a project boundary. A rotation must not change authority, scope, risk, or accepted outcome.
+Rotate chats/Masters only when useful; context length alone is not a project boundary. A rotation must preserve the assignment, risk and accepted outcome.
 
-A user-relayed new-Master prompt should be compact and use [relay-transport.md](relay-transport.md):
+Use [relay-transport.md](relay-transport.md) for a user-relayed new-Master prompt. Include a prior Owner decision or reserved manual step only when it affects the next action and cannot be recovered from the linked work item.
 
 ```text
 Use github-project-orchestrator as MASTER.
 Repository(s): <exact active repository(s)>
 Mode: Recover and continue.
 Project authority: <ADVISORY | MANAGED | AUTONOMOUS_WITH_GATES>
-Repository mutation scope: <exact authorized repositories>
-Scoped approvals: <exact active grants or none>
+Repository mutation scope: <repositories to change>
 Current locator: <active Issue/PR/milestone/release if any; section or decision locator when useful>
 ```

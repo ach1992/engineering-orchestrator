@@ -14,19 +14,17 @@ Record delivery state in the natural deployment/release system when possible rat
 
 ## 2. Before production
 
-Use [authority-gates.md](authority-gates.md) for the exact production action and any simultaneous integration/destructive/external effects.
+Include coupled deployment and migration effects in the [Owner decision](authority-gates.md#owner-decisions).
 
 Before a production mutation, establish as applicable:
 
 - exact candidate/artifact/config identity;
 - exact target/environment;
-- current required review/CI/release approvals;
+- current review, CI and rollout decision;
 - rollout and verification method;
 - rollback or roll-forward path;
 - migration/compatibility ordering;
 - operational health evidence needed after the action.
-
-Do safe preparation before an approval gate when it reduces uncertainty without crossing the gate.
 
 ## 3. Release candidate stability
 
@@ -38,7 +36,7 @@ For material schema/data/state transitions, reason about compatibility window, o
 
 Rehearse or stage when risk justifies it. Never assume reversibility merely because a backup exists.
 
-A migration that is destructive/irreversible or materially changes access boundaries keeps its separate human gate even when the deployment itself was pre-authorized.
+If a rollout also introduces a destructive migration or changes who can access production data, surface that effect while the Owner can still choose the rollout or recovery path.
 
 ## 5. Delivery proof
 
@@ -58,6 +56,6 @@ Close release-bound work only after required delivery evidence is satisfied and 
 
 During an active incident, prioritize containment and restoration of safe service over ordinary backlog/ceremony. Preserve enough evidence for root-cause work without delaying urgent containment.
 
-Apply the same authority boundaries: diagnosis/read-only work proceeds; production/destructive actions still need their applicable authorization unless current incident policy already grants it.
+Continue diagnosis and follow the incident plan. Escalate a newly discovered material choice about containment or recovery while it can still change the outcome.
 
 After stabilization, reconcile temporary changes into normal source/review/release state and capture only future-useful remediation.

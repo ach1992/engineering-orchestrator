@@ -1,10 +1,10 @@
 # Independent Review
 
-An assigned Independent Reviewer reviews the effective target-to-candidate change for acceptance, correctness, relevant quality/safety concerns, validation sufficiency, and integration readiness, with read-only authority unless expressly granted a specific additional action. Master owns dispatch, reconciliation, and integration. User-mediated dispatch or result is a MachineRelay.
+Review the effective target-to-candidate change for acceptance, correctness, relevant quality and safety concerns, validation and integration readiness. A Reviewer works read-only unless the assignment specifies an additional action. Master owns dispatch, reconciliation, and integration. User-mediated dispatch or result is a MachineRelay.
 
 Use the [Review standard](review-integration.md#2-review-standard) to classify findings and proposed remedies.
 
-Prefer one independent review after the candidate is stable enough for acceptance. Do not use repeated reviewer cycles as an implementation loop. If direct reviewer tooling is unavailable but a fresh independent chat/model/human is usable, emit the complete review relay for that context; lack of a platform reviewer identity alone is not a blocker unless policy requires one.
+Prefer one independent review after the candidate is stable enough for acceptance. Do not use repeated reviewer cycles as an implementation loop. If direct reviewer tooling is unavailable but a fresh independent chat/model/human is usable, emit the complete review relay for that context; use a named GitHub reviewer when the project requires one.
 
 ## Dispatch
 
@@ -18,7 +18,7 @@ Repository: <exact repository>
 Integration Target/Base: <branch + current sha>
 Candidate: <exact sha> (PR <url/number if applicable>)
 Work item / acceptance: <identity + current revision when persisted, or concise criteria>
-Reviewer authority: READ_ONLY <plus exact authorized exception, if any>
+Reviewer authority: READ_ONLY <plus any expressly assigned action>
 ```
 
 If required Skill guidance, the Result contract, or its dependencies are unavailable to the receiver, inline only the missing review instructions, Result fields/verdict rules, the [Review standard](review-integration.md#2-review-standard)'s finding classifications and evidence standard, and copy-block requirements. For security-sensitive review, prefer authoritative source/diff, existing tests, current CI/log/artifact evidence, and safe read-only inspection. Do not generate or execute novel adversarial probes solely to demonstrate assurance.

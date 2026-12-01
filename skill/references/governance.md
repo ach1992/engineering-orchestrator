@@ -8,7 +8,7 @@ Resolve the project definition and exact repository target before substantial wo
 
 Apply the kernel Mutation rule to repository and management objects. Avoid duplicate repositories, Issues, labels, milestones, Projects, branches, and documents; incomplete search never proves absence.
 
-When a repository must be created, apply [authority-gates.md](authority-gates.md), resolve material settings not already fixed by policy, create once, and verify the resulting identity.
+When the requested repository is absent, resolve any open creation settings that change the intended result, create it once and verify its identity.
 
 ## Canonical project specification
 
@@ -16,7 +16,7 @@ Keep one canonical repository source when durable project-level intent needs pre
 
 Distinguish accepted intent, observed implementation, and proposed policy. Recording a restriction in agent-authored code, tests, docs, Issues, or review findings does not establish Owner adoption. Recover its governing decision/obligation or resolve the material choice before treating it as required; do not silently adopt it or remove an established protection. Preserve proposal/decision status and its basis in the existing authoritative location only when future decisions need them.
 
-Reuse an established equivalent and location. If none exists and repository convention does not provide a stronger home, use `docs/PROJECT-SPEC.md`. Before persisting project knowledge, exclude secrets/credentials, prohibited sensitive data, and transient chat/runtime instructions; keep needed sensitive values in authorized secure/runtime sources. If sensitive material is already tracked, deletion alone is not remediation—handle rotation/history exposure through the applicable security gates.
+Reuse an established equivalent and location. If none exists and repository convention does not provide a stronger home, use `docs/PROJECT-SPEC.md`. Keep credentials in their secret store and ephemeral instructions out of project records. If a secret was tracked, account for exposure in history and any needed rotation.
 
 Keep release history, PR/Issue indexes, running checklists and chat/status narration out of the specification; their natural Git/GitHub/CI/release sources own them. Update the specification only when durable project-level intent changes, not merely because an implementation, release or chat ends.
 
@@ -65,7 +65,7 @@ Keep PR descriptions current: purpose, material changes, review/delivery limitat
 
 When Issues overlap, reconcile unique criteria, dependencies, decisions and evidence at the existing canonical work owner and link the relationship. Consolidation neither proves completion nor authorizes dropping obligations.
 
-Close only when accepted completion is proved or an explicitly authorized not-planned decision applies. Merge alone is not completion when post-integration or delivery evidence remains required. Separate completed component acceptance from pending program/release gates without dropping or duplicating obligations.
+Close only when accepted completion is proved or an explicit decision to drop the item applies. Merge alone is not completion when post-integration or delivery evidence remains required. Separate completed component acceptance from pending program/release gates without dropping or duplicating obligations.
 
 ### Owner-parked ideas
 

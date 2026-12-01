@@ -11,7 +11,7 @@ Before review/integration, establish the current envelope:
 - exact candidate/HEAD;
 - current acceptance/contract when one exists;
 - effective target-to-candidate diff;
-- required checks/approvals/policy;
+- required checks and review decisions;
 - environment when it materially affects evidence.
 
 A review applies only while the effective change and material assumptions it reviewed remain current. For edited acceptance records, establish equivalent governing requirements before reusing a verdict; otherwise refresh affected review and required approvals. If the candidate or target changes, inspect the exact delta and refresh only affected analysis/evidence. Prior reasoning may remain useful; prior approval/verdict never automatically transfers to a different candidate.
@@ -20,7 +20,7 @@ Use Draft/Ready when the platform or repository gives it useful semantics.
 
 ### PR provenance
 
-Before adopting a PR, dispatching independent review, or merging, establish or reuse provenance for its current HEAD. Check creator, source repository/branch, authors and committers of PR-introduced commits, available authenticated push actors, and fit with authorized work. Git metadata and green CI alone cannot establish origin. If provenance conflicts or remains unexplained, hold the PR and alert Owner. A merge approval request identifies origin, material changes and risks, and exact HEAD.
+Before adopting a PR, dispatching independent review, or merging, establish or reuse provenance for its current HEAD. Check creator, source repository/branch, authors and committers of PR-introduced commits, available authenticated push actors, and fit with the assignment. Git metadata and green CI alone cannot establish origin. If provenance conflicts or remains unexplained, hold the PR and alert Owner. A merge approval request identifies origin, material changes and risks, and exact HEAD.
 
 Master owns the live prerequisite; a Reviewer assesses assigned provenance, and a narrower technical assessment does not clear the gate.
 
@@ -36,7 +36,7 @@ Classify findings against accepted obligations and current evidence:
 
 Check effective bounds of touched accepted behavior, including inherited dependency/platform limits, against [adaptability by default](engineering-quality.md#adaptability-by-default); no repository-wide constants audit.
 
-A mandatory finding identifies the obligation or concrete failure path, current evidence, and smallest repair and verification. A label or style preference alone cannot establish that basis. Assess [proposed controls](engineering-quality.md#control-decisions) against the authorized workflow. Record a proven unmet obligation as a finding. If access prevents assessment, record the missing evidence as a limitation.
+A mandatory finding identifies the obligation or concrete failure path, current evidence, and smallest repair and verification. A label or style preference alone cannot establish that basis. Assess [proposed controls](engineering-quality.md#control-decisions) against the intended workflow. Record a proven unmet obligation as a finding. If access prevents assessment, record the missing evidence as a limitation.
 
 Before executing untrusted contributor changes, inspect changed workflows/install/build/deploy hooks and use least privilege.
 
@@ -65,22 +65,20 @@ Avoid unnecessary rebases/force-pushes that destroy useful history or stale evid
 
 ## 5. Integration gate
 
-Use the repository/platform's normal controlled integration path. Technical permission to push directly is not enough to bypass a required PR, queue, protection rule, approval, or policy.
+Use the repository’s configured PR, protection and merge-queue workflow.
 
 Before Master-controlled integration require, as applicable:
 
 - acceptance satisfied and current;
 - exact current effective diff reviewed;
 - no unresolved `BLOCKER`/`REQUIRED`;
-- required tests/CI/approvals complete for the current candidate;
+- required tests, CI and reviews complete for the current candidate;
 - dependencies/target compatibility current;
-- material security/data/migration/operations concerns resolved;
-- repository/platform rules satisfied;
-- every action-level authorization from [authority-gates.md](authority-gates.md) satisfied.
+- material security, data, migration and operational concerns resolved, including any [Owner decision](authority-gates.md#owner-decisions) about coupled release effects.
 
 Immediately before integration, refresh mutable candidate/target/rule/approval state that could invalidate the action. Unexpected drift means reconcile; never integrate through stale assumptions.
 
-If a merge queue creates a distinct merge-group commit, required queue evidence belongs to that identity. Routine regrouping needs no new human decision unless it materially changes the reviewed/authorized effective change, target, risk, or rollout assumptions.
+If a merge queue creates a distinct merge-group commit, required queue evidence belongs to that identity. Routine regrouping needs no new human decision unless it materially changes the reviewed change, target, risk, or rollout assumptions.
 
 ## 6. Self-authored and independent review
 
