@@ -104,7 +104,7 @@ def check_worker(contract: str, protocol: str) -> None:
 
     dispatch = packet(protocol, "# WORKER DISPATCH")
     require_fields(dispatch, WORKER_IDENTITY + (
-        "Issue/Work item", "Assigned actions",
+        "Issue/Work item", "Allowed actions",
     ), compact_template=True)
     if not dispatch.strip().endswith("Use github-project-orchestrator as WORKER.") or "(#5-handoff)" not in section(protocol, "## 2. Dispatch"):
         raise AssertionError("Worker dispatch must activate the Skill and route to its handoff contract without a default extra payload")
@@ -151,7 +151,7 @@ def check_rotation(continuity: str) -> None:
     dispatch = packet(rotation, "Use github-project-orchestrator as MASTER.")
     require_fields(dispatch, (
         "Repository(s)", "Mode", "Project authority", "Repository mutation scope",
-        "Current locator",
+        "Scoped approvals", "Current locator",
     ), compact_template=True)
     if "Mode: Recover and continue." not in dispatch or "(relay-transport.md)" not in rotation:
         raise AssertionError("Master rotation lost recovery or relay routing")

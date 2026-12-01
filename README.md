@@ -72,7 +72,7 @@ You can also point the Master at a specific Issue, PR, milestone, release, or pr
 
 - The Skill favors the smallest safe process that still protects correctness, review freshness, scope and recovery.
 - Engineering favors actual capabilities and justified, operator-adjustable policy over arbitrary hardcoded limits while preserving real protocol and safety constraints.
-- Routine development proceeds directly. The Master surfaces consequential effects while you can still steer. You can request a preview or take a step yourself, and the Master verifies the result before continuing dependent work.
+- A requested fork and routine development proceed directly. The Master asks for required Owner approvals at the affected step. Approval for a rollout covers its named target and effects. A newly discovered destructive migration needs its own decision. You can preview the steps or perform one yourself.
 - A pending CI/check/deployment remains part of the active task: continue useful independent work, then use paced observation or a real runtime-supported resume. Continue from the current applicable result, or identify the concrete blocker and resume condition.
 - Self-review is not relabeled independent review. When independent review is required, use a genuinely separate reviewer context/person/tool unless repository policy requires a native GitHub reviewer identity.
 - Worker, reviewer, and Master-rotation relays are English by default and use one copyable block when human-relayed; structured Worker/reviewer results preserve exact identity, evidence, completeness, and limitations for the receiving Master.

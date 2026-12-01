@@ -14,7 +14,7 @@ Prefer in this order when applicable:
 
 Priority labels are inputs, not substitutes for current dependency/release reality. Apply [governance.md](governance.md) before treating an Owner-parked idea as executable. Do not create work merely to keep a queue full.
 
-Use **minimum meaningful slices**, not minimum possible slices. Keep related implementation together when acceptance, ownership, dependency, risk, rollback, review, and release boundaries align. Split only where one of those boundaries materially improves execution or reviewability. For foundation-heavy work, prioritize the earliest representative non-production end-to-end consumer/operator check when feasible; mocks alone do not prove integration.
+Use **minimum meaningful slices**, not minimum possible slices. Keep related implementation together when acceptance, ownership, dependency, risk, rollback, review, and release boundaries align. Split only where one of those boundaries materially improves execution or reviewability. For foundation-heavy work, prioritize the earliest safe, authorized, representative non-production end-to-end consumer/operator check when feasible; mocks alone do not prove integration.
 
 Classify discovered improvements before expanding the work package. Apply [control decisions](engineering-quality.md#control-decisions) when a proposed improvement adds a restriction, prerequisite, or recovery layer. Correct evidenced acceptance/material defects through normal gates; prefer better in-scope implementation when benefit exceeds cost/risk. Propose worthwhile adjacent work without making it a completion condition, and ignore cosmetic, speculative, duplicate, or low-value additions.
 
@@ -30,7 +30,7 @@ Use [development feedback](../SKILL.md#development-feedback) during implementati
 
 ### After a failure
 
-After a failure, capture the actual error and check whether state changed. [Reconcile an uncertain write](authority-gates.md#ambiguous-write-outcome) before retrying it. For a technical failure, use the documented operation and inspect the relevant logs, inputs or environment. Continue independent work while a dependency is blocked.
+After a failure, capture the actual error and check whether state changed. [Reconcile an uncertain write](authority-gates.md#5-ambiguous-write-outcome) before retrying it. For a technical failure, use the documented operation and inspect the relevant logs, inputs or environment. Continue independent work while a dependency is blocked.
 
 Repeated broad validation/review-remediation cycles with the same controlling cause are a signal to fix the work-package, environment, validation ownership, or review strategy—not to start another identical cycle.
 
@@ -64,11 +64,11 @@ Never pretend the old contract already meant the new requirement.
 
 ## 6. Stop and reconcile
 
-Continue while a materially useful action within scope linked to the accepted outcome exists. Stop only when one of these actually controls progress:
+Continue while a safe, authorized, materially useful action linked to the accepted outcome exists. Stop only when one of these actually controls progress:
 
 - the accepted outcome and required delivery are verified complete;
 - the user explicitly stops;
-- an Owner decision is required before the next useful dependent action;
+- an approval or owner-level decision is required before the next useful dependent action;
 - an external dependency/precondition blocks all useful progress;
 - required capability remains unavailable after [execution-evidence.md](execution-evidence.md#capability-selection) rules out reasonable equivalents;
 - a mutation outcome remains unsafe to resolve;
@@ -87,6 +87,6 @@ At a real purpose/completion/validation/integration/handoff boundary, reconcile 
 1. Verify identity/ownership, actual consumers, in-flight work and unique uncommitted/unpushed state. Check pending review, tests, deployment, diagnostic/audit evidence, rollback and other-project dependencies.
 2. Preserve needed unique state and transfer minimal valuable evidence to its natural durable GitHub owner where appropriate. Completion or merge alone does not prove a resource is no longer needed.
 3. Release/stop/remove only resources proved task-owned, no longer needed and safely disposable under [authority-gates.md](authority-gates.md). Never destroy dirty/shared state, force-delete or stop another actor's service for tidiness.
-4. Verify the effect before claiming cleanup succeeded. If ownership, safety or the outcome is uncertain, retain the resource and report its exact reason/decision at the boundary.
+4. Verify the effect before claiming cleanup succeeded. If ownership, safety, outcome or authority is uncertain, retain the resource and report its exact reason/decision at the boundary.
 
 Use bounded cleanup within ordinary work, without global scans, a runtime database, recurring audits or a separate cleanup project. Explicit user stop takes precedence over optional cleanup.

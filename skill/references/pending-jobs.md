@@ -7,5 +7,5 @@ Pending checks, deployments, and external jobs block only dependent work. Do use
 | Observation | Next action |
 |---|---|
 | Pending | Keep the task active with a supported watch, confirmed event-based resume, or spaced authoritative reads. If an interval expires or a read still shows pending, wait and check again while progress is plausible. Pace reads by expected duration, provider hints, and runtime limits. |
-| Superseded or finished | Follow the replacement run when superseded. On success take the next assigned action. On current failure [diagnose or repair within scope](review-integration.md#3-validation-and-ci). Use the current review and delivery decisions. |
+| Superseded or finished | Follow the replacement run when superseded. On current success take the next authorized action. On current failure [diagnose or repair within scope](review-integration.md#3-validation-and-ci). Respect applicable review, integration, and release approvals. |
 | Stalled, missing, or gated | Diagnose the missing trigger, stall, or approval. Hand back only when human action is necessary or [available alternatives](execution-evidence.md#capability-selection) leave no reasonable continuation. Give the job identity, last state, blocker, and exact resume condition. Claim background follow-up only after runtime confirmation. |

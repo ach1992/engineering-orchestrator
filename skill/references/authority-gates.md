@@ -1,26 +1,71 @@
-# Project scope and Owner decisions
+# Authority and Gates
 
-## Project scope
+Apply the Owner’s authority to the target and effects of the current action. Continue independent preparation when a later step needs a decision.
 
-Use the assignment's project mode and repository targets.
+## 1. Authority and repository scope
 
-- `ADVISORY` covers analysis and recommendations, plus any specific action the Owner requests.
-- `MANAGED` covers the reversible implementation and coordination implied by the request.
-- `AUTONOMOUS_WITH_GATES` covers end-to-end delivery within the agreed scope and Owner decisions.
+Project authority may be:
 
-Keep changes in the assigned repositories. If another project owns a needed change, identify the dependency and continue independent work. In a read-only role, choose operations that leave state untouched, including when inspecting jobs or recovery status.
+- `ADVISORY`: read/analyze/recommend; no project mutation unless an exact action is separately authorized.
+- `MANAGED`: perform reversible management/implementation implied by the accepted request; consequential integration/production actions still follow the gates below.
+- `AUTONOMOUS_WITH_GATES`: execute end-to-end inside the accepted scope until a consequential gate or owner-level decision is reached.
 
-## Owner decisions
+A clear request to develop/manage a named repository authorizes its implied reversible work; do not ask for ceremonial confirmation. A one-off grant authorizes only that exact action/target/effect.
 
-Make routine reversible engineering choices directly. Surface a consequential effect in the plan or progress update as soon as it becomes apparent, while the Owner can still steer the approach. For example, a merge may start a production rollout that also applies an irreversible data migration. Mention the affected target and what will happen before committing to that path.
+Repository mutation scope is an allowlist. Related repositories, dependencies, links, technical access, shared projects, or Worker delegation never make another repository writable. If writable scope is ambiguous, keep that repository read-only and ask only the exact scope question needed.
 
-Reuse an existing Owner decision for the same target and effects. An open choice about agreed behavior, durable architecture, a public contract, security or privacy, production, data loss or recovery, significant cost or an external commitment belongs to the Owner.
+## 2. Classify the actual effects
 
-For such a choice, or when the Owner asks for a preview, show the relevant steps in order with their targets and effects. Give the practical options when a choice is open. Wait for direction on those steps and continue independent work.
+One action can have several simultaneous effects; satisfy every applicable obligation. Classify its documented behavior, not its name: a status/recovery operation may reconcile or persist task/resource state. Under read-only authority, use passive inspection or stop the dependent action when reconciliation requires mutation.
 
-If the Owner takes a step personally, give the exact action, target and expected result. Verify the outcome before resuming dependent work. Ask for non-secret confirmation only when direct observation is unavailable.
+| Effect | Examples / default treatment |
+|---|---|
+| read-only | inspect/analyze; allowed |
+| reversible management | Issue/label/milestone/doc/project updates with straightforward rollback |
+| reversible implementation | isolated edit/test/commit/push or clearly non-production validation mutation with straightforward recovery |
+| integration | update the accepted target branch/release line |
+| production | deploy/publish/promote/enable production, including deterministic auto-deploy caused by another action |
+| destructive/irreversible | difficult-to-recover deletion/overwrite/data/access-boundary change |
+| external commitment | significant cost or legal/compliance/business/public/vendor commitment |
 
-## Ambiguous write outcome
+For reversible management/implementation, proceed when accepted authority implies the action. High-consequence code may still be prepared safely before a later integration/release approval.
+
+Integration:
+- low/ordinary impact: proceed when the Owner or assignment covers integration and the required acceptance, review and branch checks pass;
+- high-consequence integration under the anchors in section 4: require human approval unless the exact integration action was validly pre-authorized.
+
+Production requires human approval unless the exact rollout was validly pre-authorized and remains current.
+
+Destructive/irreversible and external-commitment actions require the applicable human decision/approval. A current explicit instruction directing that exact action may satisfy the gate when target/effect remain unchanged.
+
+Never let approval for one effect waive another simultaneous effect. Example: approval to deploy does not authorize an irreversible data operation hidden inside the same action.
+
+## 3. Execute only when all applicable conditions hold
+
+For a consequential action, match the role, repository, target and actual effects to the assignment and the Owner approvals required above. Check technical readiness and refresh any revision that could be overwritten, integrated or deployed. For an uncertain write, [reconcile the outcome](#5-ambiguous-write-outcome) before retrying.
+
+## 4. Owner decisions and high-consequence anchors
+
+Master makes ordinary reversible technical choices: naming, local refactor shape, test structure, bounded module organization, error handling, and repository-consistent implementation strategy.
+
+Treat an unresolved choice as owner-level when it changes one of these anchors:
+
+- accepted product behavior or business policy;
+- a durable architecture or public/compatibility contract, such as a public API or protocol;
+- security, privacy, or access posture, including authentication/authorization;
+- destructive/stateful migration, data-loss, or recovery semantics;
+- production/release/infrastructure choices that change deployment target/environment, public exposure, availability commitment, or make rollback/recovery difficult or irreversible;
+- significant cost/vendor commitment, legal/compliance posture, or explicit risk acceptance.
+
+Classify the effect on the accepted workflow. A one-line limit, expiry, prohibition, or recovery prerequisite can change an anchor. Reuse still-current Owner decisions and enforce settled policy within scope. When a material choice remains open, resolve it before affected design, delegation, or implementation. Continue unaffected work.
+
+These anchors are not exhaustive. Integration is high-consequence when the candidate changes an owner-level anchor, creates difficult/irreversible rollback, or expands production exposure beyond accepted scope.
+
+Surface a consequential effect as soon as it becomes apparent, while the Owner can still steer. When an approval or material choice is open, or the Owner requests a preview, show the relevant steps in order with their targets and effects. Include practical options, evidence and recovery when material. Hold only the dependent steps for the Owner’s direction.
+
+If the Owner takes a step personally, give the exact action and expected result. Continue independent work and verify the outcome before resuming dependent work. Ask for non-secret confirmation only when direct observation is unavailable.
+
+## 5. Ambiguous write outcome
 
 When a non-idempotent mutation returns an ambiguous transport/API result:
 
@@ -33,10 +78,10 @@ When a non-idempotent mutation returns an ambiguous transport/API result:
 
 Apply this to Issue/PR creation, comments, pushes, releases, deployment triggers, and similar writes.
 
-## Optimistic concurrency
+## 6. Optimistic concurrency
 
 Before overwrite-sensitive/integration/release writes, refresh the identity/revision that protects against stale overwrite. Use an enforced expected SHA/revision precondition when the available API genuinely supports it.
 
 If state drifted or a precondition rejects the write, inspect the delta, preserve concurrent work, recompute the intended mutation, and act only if still correct. Never remove the guard just to force the write.
 
-Without an atomic precondition, narrow the write, re-read the object and verify the result.
+Absence of an atomic precondition is not a reason to invent one or create a new approval ceremony; use read/reconcile/verify and narrow the write where possible.

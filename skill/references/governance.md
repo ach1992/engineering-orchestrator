@@ -65,7 +65,7 @@ Keep PR descriptions current: purpose, material changes, review/delivery limitat
 
 When Issues overlap, reconcile unique criteria, dependencies, decisions and evidence at the existing canonical work owner and link the relationship. Consolidation neither proves completion nor authorizes dropping obligations.
 
-Close only when accepted completion is proved or an explicit decision to drop the item applies. Merge alone is not completion when post-integration or delivery evidence remains required. Separate completed component acceptance from pending program/release gates without dropping or duplicating obligations.
+Close only when accepted completion is proved or an explicitly authorized not-planned decision applies. Merge alone is not completion when post-integration or delivery evidence remains required. Separate completed component acceptance from pending program/release gates without dropping or duplicating obligations.
 
 ### Owner-parked ideas
 

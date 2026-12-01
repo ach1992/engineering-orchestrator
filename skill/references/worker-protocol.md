@@ -18,7 +18,7 @@ Use an isolated worktree when useful, but never persist the worktree path as ass
 
 ## 2. Dispatch
 
-Persist [assignment identity](task-contract.md#worker-assignment-identity) in its owning work item before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction. Reference the exact assignment contract (including its section when shared); use the [handoff](#5-handoff) contract. If required Skill guidance is unavailable, inline the missing verification, assignment boundaries, handoff contract, status precedence and transport requirements. Inline fallback does not replace assignment verification.
+Persist [assignment identity](task-contract.md#worker-assignment-identity) in its owning work item before dispatch. Apply [relay transport](relay-transport.md) to dispatch/correction. Reference the exact assignment contract (including its section when shared); use the [handoff](#5-handoff) contract. If required Skill guidance is unavailable, inline the missing verification, execution/authority boundaries, handoff contract, status precedence and transport requirements. Inline fallback does not replace assignment verification.
 
 ```text
 # WORKER DISPATCH
@@ -33,7 +33,7 @@ Assigned Branch: <branch>
 Start HEAD: <immutable generation-start sha>
 Checkpoint HEAD: <sha for correction/resume, otherwise none>
 Integration Target: <branch>
-Assigned actions: <implementation, branch or PR work for this assignment>
+Allowed actions: <bounded implementation/branch/PR actions>
 
 Use github-project-orchestrator as WORKER.
 ```
@@ -55,7 +55,7 @@ Ordinary reversible implementation choices stay with the Worker; do not bounce t
 
 Return `STALE_ASSIGNMENT` when Assignment ID/Worker/revision/repository/Base SHA/assigned branch/Integration Target/checkpoint no longer matches, or when upstream/contract drift invalidates implementation assumptions.
 
-Worker commits on the assigned branch preserve the validity of `Start HEAD`.
+Authorized commits on the assigned branch preserve the validity of `Start HEAD`.
 
 Use the first applicable controlling status in this order:
 
@@ -105,6 +105,6 @@ In `Validation`, identify any tested uncommitted state (e.g., patch digest or im
 
 ## 6. Correction/resume
 
-Reuse the same assignment generation only while the same Worker/branch/contract remains valid. Use the complete [dispatch envelope](#2-dispatch), retaining its identity, stating the assigned actions and supplying the reviewed current `Checkpoint HEAD`. Add only changed findings/constraints/required validation not recoverable from that contract. Worker verifies the checkpoint before editing.
+Reuse the same assignment generation only while the same Worker/branch/contract remains valid. Use the complete [dispatch envelope](#2-dispatch), retaining its identity, stating current allowed actions and supplying the reviewed current `Checkpoint HEAD`. Add only changed findings/constraints/required validation not recoverable from that contract. Worker verifies the checkpoint before editing.
 
 If responsibility, branch, or generation identity changes, or contract assumptions become invalid, Master issues a fresh Assignment ID.

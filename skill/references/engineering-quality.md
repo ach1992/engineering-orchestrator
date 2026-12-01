@@ -22,7 +22,7 @@ Identify the accepted obligation or concrete failure path on the current product
 | Situation | Action |
 |---|---|
 | Necessary implementation of accepted behavior or a concrete material defect, within the accepted scope | Make the smallest maintainable correction and verify it; choose ordinary technical details autonomously. Enforcing accepted authorization, input safety, and duplicate-effect prevention does not require a new policy decision. |
-| The proposed remedy leaves an unresolved trade-off in supported operations, access/lifetime/failure policy, or another [Owner-level anchor](authority-gates.md#owner-decisions) | Prepare the smallest concrete options, operational effects, and recommendation; resolve that decision before affected implementation. Reuse current decisions and continue unaffected work. |
+| The proposed remedy leaves an unresolved trade-off in supported operations, access/lifetime/failure policy, or another [Owner-level anchor](authority-gates.md#4-owner-decisions-and-high-consequence-anchors) | Prepare the smallest concrete options, operational effects, and recommendation; resolve that decision before affected implementation. Reuse current decisions and continue unaffected work. |
 | Worthwhile extra hardening without a required obligation or evidenced material defect | Keep it an optional proposal outside current execution and completion; ignore speculative or low-value additions. |
 
 Investigate material uncertainty with the narrowest useful source check or reproduction. Missing evidence blocks only actions whose accepted requirement or safe execution depends on it; do not convert every unknown into a defect or an all-project stop.
