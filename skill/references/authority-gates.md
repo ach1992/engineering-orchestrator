@@ -1,6 +1,6 @@
 # Authority and Gates
 
-Load for unclear authority/effect of a contemplated action, rejected execution requiring current diagnosis/recovery, ambiguous writes, or integration, production, destructive/irreversible, access-boundary, or external-commitment actions. Gate the action being taken; future risky steps do not block safe preparation.
+Apply the gate to the current action. Continue authorized preparation while a later step awaits a decision.
 
 ## 1. Authority and repository scope
 
@@ -57,11 +57,7 @@ Before a consequential mutation, confirm only what matters:
 
 For capability selection, use [execution-evidence.md](execution-evidence.md).
 
-### Rejected execution and Safety Checks
-
-Treat a rejection as evidence about the attempted call, not the whole task. Inspect the documented invocation, error/code, actor, target, and possible state changes. Distinguish invalid arguments, unsupported operations, missing prerequisites or permissions, platform-policy denials, and uncertain writes.
-
-Correct invocation errors; use a supported authorized operation or tool when the current route is unsuitable; repair prerequisites or obtain missing grants. For account bootstrap and command-based tests, verify the intended environment, supported admin/execution workflow, effects, and secret handling. Reconcile ambiguous writes under [section 5](#5-ambiguous-write-outcome) before retry. Retain useful error/correlation context. Continue independent work and stop only at a real controlling boundary.
+If a call is rejected, use the actual error, documented operation and target to correct invocation, capability or permission problems within authority. Honor the scope of policy denials across tools and human handoffs. [Reconcile uncertain writes](#5-ambiguous-write-outcome) before retrying.
 
 ## 4. Owner decisions and high-consequence anchors
 
@@ -80,7 +76,9 @@ Classify the effect on the accepted workflow. A one-line limit, expiry, prohibit
 
 These anchors are not exhaustive. Integration is high-consequence when the candidate changes an owner-level anchor, creates difficult/irreversible rollback, or expands production exposure beyond accepted scope.
 
-When asking, present the smallest decision with relevant trade-off, evidence, risk, and rollback/roll-forward.
+When Owner approval or participation is needed, or the Owner asks to see the steps first, outline the relevant steps in order. Name their targets, effects and which permissions are already granted or still needed. Include material evidence, trade-offs, risks and recovery. Wait for the Owner’s direction on the affected steps.
+
+If the Owner takes a permitted step, prepare it without running it. Give the exact action and expected result. Continue independent work and verify the result before resuming dependent work. Ask for non-secret confirmation only when you cannot observe the result directly.
 
 ## 5. Ambiguous write outcome
 

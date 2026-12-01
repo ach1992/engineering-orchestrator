@@ -49,7 +49,7 @@ Load for the assigned role and current decision, not incidental mentions or sett
 | Trigger | Load |
 |---|---|
 | substantive execution capability selection/readiness or missing/degraded capability | [execution-evidence.md](references/execution-evidence.md) |
-| any mutation where authority/effect is unclear; integration/production/destructive/access-boundary/external commitment; rejected operation requiring current diagnosis/recovery; ambiguous write outcome | [authority-gates.md](references/authority-gates.md) |
+| unclear mutation authority/effects, Owner approval or participation, requested step preview, integration/production/destructive/access-boundary/external commitment, rejected call needing diagnosis, or uncertain write | [authority-gates.md](references/authority-gates.md) |
 | first ownership, repository creation/readiness, project structure, substantive Issue/PR/docs creation or maintenance decisions, multi-repository coordination, backlog/Projects/milestones, or management-system repair | [governance.md](references/governance.md) |
 | pending CI or external jobs whose follow-through or evidence your assignment needs | [pending-jobs.md](references/pending-jobs.md) |
 | Master work sequencing/dependency/WIP/delegation or scope/risk/ownership decisions; no executable work; repeated failure; requirement change; resource disposition; unresolved continuation or explicit stop | [master-cycle.md](references/master-cycle.md) |
