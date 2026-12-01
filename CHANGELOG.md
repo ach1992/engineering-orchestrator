@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.2.9] - 2026-12-02
+
+### Improved
+
+- Remove generic external-permission preflights and duplicate authority guidance; preserve accepted project requirements, applicable platform constraints, scope and required Owner approvals. Proceed directly with ordinary authorized work.
+- Surface consequential effects and material choices before action; provide ordered steps, targets and effects for approval or requested previews. Support Owner-performed steps, verify their outcomes and retain unresolved decisions through handoffs.
+- Consolidate execution-failure diagnosis in the execution reference; distinguish technical errors, unavailable capabilities, explicit denials and uncertain writes. Continue independent work without bypassing denials or repeating identical failed calls.
+- Clarify current-HEAD PR provenance against the intended source and expected accounts; preserve confidential evidence, defensive scope and existing integration gates.
+
+### Validation
+
+- [PR #178](https://github.com/ach1992/github-project-orchestrator/pull/178) was independently approved and integrated with an identical reviewed runtime tree. [Post-merge CI](https://github.com/ach1992/github-project-orchestrator/actions/runs/46754316566) passed all existing checks and ten distribution builds. Project goals and existing evaluation/rule identities are unchanged. No additional behavioral experiment or measured latency, credit or task-success improvement is claimed.
+
 ## [2.2.8] - 2026-11-30
 
 ### Improved
