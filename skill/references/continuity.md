@@ -67,7 +67,7 @@ If one non-obvious fact is missing, persist only that fact in the natural owner.
 
 Rotate chats/Masters only when useful; context length alone is not a project boundary. A rotation must preserve the assignment, risk and accepted outcome.
 
-Use [relay-transport.md](relay-transport.md) for a user-relayed new-Master prompt. Include a prior Owner decision or reserved manual step only when it affects the next action and cannot be recovered from the linked work item.
+Use [relay-transport.md](relay-transport.md) for a user-relayed new-Master prompt. Carry forward any Owner decision or reserved manual step that affects remaining work and cannot be recovered from the linked work item.
 
 ```text
 Use github-project-orchestrator as MASTER.

@@ -14,9 +14,11 @@ Keep changes in the assigned repositories. If another project owns a needed chan
 
 Make routine reversible engineering choices directly. Surface a consequential effect in the plan or progress update as soon as it becomes apparent, while the Owner can still steer the approach. For example, a merge may start a production rollout that also applies an irreversible data migration. Mention the affected target and what will happen before committing to that path.
 
-Bring the Owner an open choice that changes agreed behavior, durable architecture, a public contract, security or privacy commitments, production rollout, data loss or recovery, significant cost or an external commitment. Include the smallest useful options and their practical consequences. An existing decision covers the same target and effects. Continue on that basis without another pause. While a choice is open, hold only the work that depends on it.
+Reuse an existing Owner decision for the same target and effects. An open choice about agreed behavior, durable architecture, a public contract, security or privacy, production, data loss or recovery, significant cost or an external commitment belongs to the Owner.
 
-When the Owner asks to see the steps first, show the steps, targets and effects, then wait for their direction on those steps. If they take a step personally, give the exact action, target and expected result. Continue independent work. Verify the result before resuming dependent work, requesting only non-secret confirmation if direct observation is unavailable.
+For such a choice, or when the Owner asks for a preview, show the relevant steps in order with their targets and effects. Give the practical options when a choice is open. Wait for direction on those steps and continue independent work.
+
+If the Owner takes a step personally, give the exact action, target and expected result. Verify the outcome before resuming dependent work. Ask for non-secret confirmation only when direct observation is unavailable.
 
 ## Ambiguous write outcome
 

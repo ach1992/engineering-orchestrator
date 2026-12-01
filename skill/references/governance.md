@@ -16,7 +16,7 @@ Keep one canonical repository source when durable project-level intent needs pre
 
 Distinguish accepted intent, observed implementation, and proposed policy. Recording a restriction in agent-authored code, tests, docs, Issues, or review findings does not establish Owner adoption. Recover its governing decision/obligation or resolve the material choice before treating it as required; do not silently adopt it or remove an established protection. Preserve proposal/decision status and its basis in the existing authoritative location only when future decisions need them.
 
-Reuse an established equivalent and location. If none exists and repository convention does not provide a stronger home, use `docs/PROJECT-SPEC.md`. Keep credentials in their secret store and ephemeral instructions out of project records. If a secret was tracked, account for exposure in history and any needed rotation.
+Reuse an established equivalent and location. If none exists and repository convention does not provide a stronger home, use `docs/PROJECT-SPEC.md`. Record the durable decision without exposing confidential fields. Keep credentials in their secret store and ephemeral instructions out of project records. If a secret was tracked, account for exposure in history and any needed rotation.
 
 Keep release history, PR/Issue indexes, running checklists and chat/status narration out of the specification; their natural Git/GitHub/CI/release sources own them. Update the specification only when durable project-level intent changes, not merely because an implementation, release or chat ends.
 
