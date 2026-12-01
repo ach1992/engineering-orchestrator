@@ -46,7 +46,7 @@ Other concerns—compatibility, performance/capacity/cost, accessibility/UX, loc
 
 These rules govern the agent's evidence acquisition and tool use; product-control choices use the decision above.
 
-For security-sensitive work and handoffs, preserve the evidence-backed defensive purpose, agreed target, allowed actions and explicit exclusions. Use approved secret/runtime mechanisms; do not relay raw secret values. If a restricted detail cannot be supplied, retain the limitation and continue safely allowed independent analysis, remediation and verification with redacted evidence. Never weaken controls to avoid a refusal. Use bounded, isolated, reversible defensive tests when needed for scoped, authorized remediation.
+For security-sensitive work and handoffs, preserve the evidence-backed defensive purpose, agreed target, allowed actions and explicit exclusions. Technical access and Owner approval do not override applicable platform constraints. Use approved secret/runtime mechanisms; do not relay raw secret values. If a restricted detail cannot be supplied, retain the limitation and continue safely allowed independent analysis, remediation and verification with redacted evidence. Never weaken controls to avoid a refusal. Use bounded, isolated, reversible defensive tests when needed for scoped, authorized remediation.
 
 ## Diagnosability
 
