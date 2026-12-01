@@ -37,7 +37,7 @@ A closed Issue, old green CI, previous review, or old delivery claim does not pr
 
 ### Runtime recovery and reuse
 
-Before cloning, creating a task worktree/environment/job/session, or repeating uncertain execution, discover relevant existing state through available authorized tools. Scope discovery to the repository/task and likely resources. A truncated, filtered, failed or unavailable lookup does not prove absence.
+Before cloning, creating a task worktree/environment/job/session, or repeating uncertain execution, discover relevant existing state through available tools. Scope discovery to the repository/task and likely resources. A truncated, filtered, failed or unavailable lookup does not prove absence.
 
 Verify what determines a safe match: canonical remote/repository; Issue/PR/assignment; branch and HEAD/lineage; dirty/conflict state and in-flight operations; owning task/principal where determinable; actual environment and active consumers. A familiar path, clean checkout or shared account alone proves neither freshness nor ownership.
 
@@ -67,7 +67,7 @@ If one non-obvious fact is missing, persist only that fact in the natural owner.
 
 Rotate chats/Masters only when useful; context length alone is not a project boundary. A rotation must not change authority, scope, risk, or accepted outcome.
 
-A user-relayed new-Master prompt should be compact and use [relay-transport.md](relay-transport.md):
+Use [relay-transport.md](relay-transport.md) for a user-relayed new-Master prompt. Carry forward any Owner decision or reserved manual step that affects remaining work and cannot be recovered from the linked work item.
 
 ```text
 Use github-project-orchestrator as MASTER.

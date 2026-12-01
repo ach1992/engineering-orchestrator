@@ -541,7 +541,7 @@ def collect(
             "Does not contain authoritative GitHub Issue/PR/Project/CI state.",
             "Does not contain deployment/production state.",
             "High-cardinality status/branch lists may be bounded; use totals/truncation flags and targeted Git inspection when needed.",
-            "Does not perform implicit promisor/lazy fetches; incomplete local-object evidence must be refreshed explicitly when needed and authorized.",
+            "Does not perform implicit promisor/lazy fetches; refresh incomplete local-object evidence explicitly when needed.",
             "Refresh remote refs and query authoritative systems separately when needed.",
         ]
         if not data["status_complete"]:
@@ -550,7 +550,7 @@ def collect(
             )
         if not recent_commits_complete or not recent_tags_complete:
             limitations.append(
-                "Some recovery history/tag evidence is incomplete from local objects under no-lazy-fetch mode; use an explicit authorized fetch or targeted authoritative inspection if that evidence matters."
+                "Some recovery history/tag evidence is incomplete from local objects under no-lazy-fetch mode; use an explicit fetch or targeted inspection if that evidence matters."
             )
         if history["history_semantics_altered"]:
             limitations.append(

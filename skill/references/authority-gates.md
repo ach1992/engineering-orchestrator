@@ -1,6 +1,6 @@
 # Authority and Gates
 
-Load for unclear authority/effect of a contemplated action, rejected execution requiring current diagnosis/recovery, ambiguous writes, or integration, production, destructive/irreversible, access-boundary, or external-commitment actions. Gate the action being taken; future risky steps do not block safe preparation.
+Gate the current action, not independent preparation.
 
 ## 1. Authority and repository scope
 
@@ -13,8 +13,6 @@ Project authority may be:
 A clear request to develop/manage a named repository authorizes its implied reversible work; do not ask for ceremonial confirmation. A one-off grant authorizes only that exact action/target/effect.
 
 Repository mutation scope is an allowlist. Related repositories, dependencies, links, technical access, shared projects, or Worker delegation never make another repository writable. If writable scope is ambiguous, keep that repository read-only and ask only the exact scope question needed.
-
-Repository/platform permissions and policy can always be stricter than this Skill.
 
 ## 2. Classify the actual effects
 
@@ -33,7 +31,7 @@ One action can have several simultaneous effects; satisfy every applicable oblig
 For reversible management/implementation, proceed when accepted authority implies the action. High-consequence code may still be prepared safely before a later integration/release approval.
 
 Integration:
-- low/ordinary impact: proceed when integration authority is clear, repository policy passes, and all current acceptance/review gates pass;
+- low/ordinary impact: proceed when integration authority is clear and the [integration gate](review-integration.md#5-integration-gate) passes;
 - high-consequence integration under the anchors in section 4: require human approval unless the exact integration action was validly pre-authorized.
 
 Production requires human approval unless the exact rollout was validly pre-authorized and remains current.
@@ -44,24 +42,7 @@ Never let approval for one effect waive another simultaneous effect. Example: ap
 
 ## 3. Execute only when all applicable conditions hold
 
-Before a consequential mutation, confirm only what matters:
-
-- accepted scope allows it;
-- every repository it will mutate is authorized;
-- current role allows it;
-- project/repository/platform policy allows it;
-- actual/deterministic effects are understood;
-- required approvals or exact scoped authorizations are current;
-- required capability exists;
-- mutable identity that could be overwritten/integrated/deployed is fresh enough.
-
-For capability selection, use [execution-evidence.md](execution-evidence.md).
-
-### Rejected execution and Safety Checks
-
-Treat a rejection as evidence about the attempted call, not the whole task. Inspect the documented invocation, error/code, actor, target, and possible state changes. Distinguish invalid arguments, unsupported operations, missing prerequisites or permissions, platform-policy denials, and uncertain writes.
-
-Correct invocation errors; use a supported authorized operation or tool when the current route is unsuitable; repair prerequisites or obtain missing grants. For account bootstrap and command-based tests, verify the intended environment, supported admin/execution workflow, effects, and secret handling. Reconcile ambiguous writes under [section 5](#5-ambiguous-write-outcome) before retry. Retain useful error/correlation context. Continue independent work and stop only at a real controlling boundary.
+For a consequential action, match the role, each repository to be mutated, target and understood effects to the accepted scope, applicable project/repository requirements and current Owner approvals. Check technical readiness and refresh any revision that could be overwritten, integrated or deployed. For an uncertain write, [reconcile the outcome](#5-ambiguous-write-outcome) before retrying.
 
 ## 4. Owner decisions and high-consequence anchors
 
@@ -80,7 +61,9 @@ Classify the effect on the accepted workflow. A one-line limit, expiry, prohibit
 
 These anchors are not exhaustive. Integration is high-consequence when the candidate changes an owner-level anchor, creates difficult/irreversible rollback, or expands production exposure beyond accepted scope.
 
-When asking, present the smallest decision with relevant trade-off, evidence, risk, and rollback/roll-forward.
+Surface a consequential effect as soon as it becomes apparent, while the Owner can still steer. When an approval or material choice is open, or the Owner requests a preview, show the relevant steps in order with their targets and effects. Include the smallest decision-ready trade-off, evidence, risk and rollback/roll-forward when material. Hold only the dependent steps for the Owner’s direction.
+
+If the Owner takes a step personally, give the exact action and expected result. Continue independent work and verify the outcome before resuming dependent work. Ask for non-secret confirmation only when direct observation is unavailable.
 
 ## 5. Ambiguous write outcome
 

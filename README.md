@@ -70,14 +70,13 @@ You can also point the Master at a specific Issue, PR, milestone, release, or pr
 
 ## Operating expectations
 
-- The target GitHub repository identity must be exact. It may already exist, or an absent target may be created only when the normal scope/authority/policy/capability gates permit it and material creation settings are resolved.
 - The Skill favors the smallest safe process that still protects correctness, review freshness, authorization, and recovery.
 - Engineering favors actual capabilities and justified, operator-adjustable policy over arbitrary hardcoded limits while preserving real protocol and safety constraints.
-- Ordinary reversible implementation can proceed autonomously when authorized; material approval, production, destructive, or other applicable gates remain explicit.
+- Ordinary reversible implementation can proceed autonomously within scope; material Owner decisions, production and destructive gates remain explicit. You can request a preview or reserve a step to perform yourself.
 - A pending CI/check/deployment remains part of the active task: continue useful independent work, then use paced observation or a real runtime-supported resume. Continue from the current applicable result, or identify the concrete blocker and resume condition.
 - Self-review is not relabeled independent review. When independent review is required, use a genuinely separate reviewer context/person/tool unless repository policy requires a native GitHub reviewer identity.
 - Worker, reviewer, and Master-rotation relays are English by default and use one copyable block when human-relayed; structured Worker/reviewer results preserve exact identity, evidence, completeness, and limitations for the receiving Master.
-- Security-sensitive AI relays state evidence-backed defensive scope and continue safely allowed analysis/remediation/testing when one detail is restricted, without claiming policy bypass or broadening authorization.
+- Security-sensitive relays preserve the agreed defensive scope, exclusions and material evidence limitations without exposing secrets.
 - The Skill does not create background-work promises, artificial busywork, or parallel manager-state archives just to appear active.
 
 ## Version and license
