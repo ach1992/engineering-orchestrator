@@ -70,7 +70,7 @@ Continue while a safe, authorized, materially useful action linked to the accept
 - the user explicitly stops;
 - an approval or owner-level decision is required before the next useful dependent action;
 - an external dependency/precondition blocks all useful progress;
-- required capability remains unavailable after [execution-evidence.md](execution-evidence.md#capability-selection) rules out reasonable equivalents;
+- a required capability remains unavailable after [execution-evidence.md](execution-evidence.md) rules out reasonable permitted alternatives;
 - a mutation outcome remains unsafe to resolve;
 - new risk requires human containment/decision before further useful work.
 

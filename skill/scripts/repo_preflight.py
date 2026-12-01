@@ -135,7 +135,7 @@ def fsmonitor_safe_overrides(repo: Path) -> tuple[tuple[str, str], ...]:
     if git_config_present(repo, "core.fsmonitor"):
         raise RuntimeError(
             "Safe preflight with configured core.fsmonitor requires Git 2.36 or newer; "
-            "upgrade Git or disable fsmonitor outside this helper before retrying."
+            "this helper did not establish worktree status. Use other safe evidence or verified isolation if suitable."
         )
     return ()
 

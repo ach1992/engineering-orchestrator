@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,16 +81,21 @@ def assert_fsmonitor_not_invoked(root: Path) -> None:
             raise AssertionError("configured core.fsmonitor executable was invoked")
         if result["dirty"] or not result["dirty_complete"] or not result["status_complete"]:
             raise AssertionError(f"fsmonitor-safe status should remain complete for a simple clean repository: {result}")
-    else:
+    # Exercise the legacy capability branch even on current Git.
+    with patch.object(repo_preflight, "git_supports_boolean_fsmonitor", return_value=False):
         try:
             repo_preflight.collect(repo)
         except RuntimeError as exc:
             if "core.fsmonitor requires Git 2.36 or newer" not in str(exc):
                 raise
+            if "did not establish worktree status" not in str(exc):
+                raise AssertionError("helper limitation must not imply proven worktree status") from exc
         else:
             raise AssertionError("preflight should fail closed when configured fsmonitor cannot be safely suppressed")
         if marker.exists():
             raise AssertionError("configured core.fsmonitor executable was invoked before fail-closed exit")
+    if git(repo, "config", "--get", "core.fsmonitor") != str(sentinel):
+        raise AssertionError("read-only preflight must not change the configured fsmonitor")
     print("PASS preflight-fsmonitor-sentinel")
 
 
