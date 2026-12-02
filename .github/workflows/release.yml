@@ -55,17 +55,7 @@ jobs:
           python3 tests/test_publish_release.py
 
       - name: Build and validate exact candidate packages
-        run: |
-          python3 tools/package_skill.py skill skill.zip skill.zip.sha256
-          python3 tools/package_platform_skills.py skill manus github-project-orchestrator-manus.zip github-project-orchestrator-manus.zip.sha256
-          python3 tools/package_platform_skills.py skill qwen github-project-orchestrator-qwen.zip github-project-orchestrator-qwen.zip.sha256
-          python3 tools/package_platform_skills.py skill claude github-project-orchestrator-claude.zip github-project-orchestrator-claude.zip.sha256
-          python3 tools/package_platform_skills.py skill zcode github-project-orchestrator-zcode.zip github-project-orchestrator-zcode.zip.sha256
-          python3 tools/package_platform_skills.py skill grok github-project-orchestrator-grok.zip github-project-orchestrator-grok.zip.sha256
-          python3 tools/package_platform_skills.py skill kimi github-project-orchestrator-kimi.zip github-project-orchestrator-kimi.zip.sha256
-          python3 tools/package_platform_skills.py skill gemini github-project-orchestrator-gemini.zip github-project-orchestrator-gemini.zip.sha256
-          python3 tools/package_platform_skills.py skill deepseek github-project-orchestrator-deepseek.zip github-project-orchestrator-deepseek.zip.sha256
-          python3 tools/package_platform_skills.py skill copilot github-project-orchestrator-copilot.zip github-project-orchestrator-copilot.zip.sha256
+        run: python3 tools/package_platform_skills.py skill --all .
 
       - name: Verify clean runtime source
         shell: bash
@@ -94,17 +84,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build release assets
-        run: |
-          python3 tools/package_skill.py skill skill.zip skill.zip.sha256
-          python3 tools/package_platform_skills.py skill manus github-project-orchestrator-manus.zip github-project-orchestrator-manus.zip.sha256
-          python3 tools/package_platform_skills.py skill qwen github-project-orchestrator-qwen.zip github-project-orchestrator-qwen.zip.sha256
-          python3 tools/package_platform_skills.py skill claude github-project-orchestrator-claude.zip github-project-orchestrator-claude.zip.sha256
-          python3 tools/package_platform_skills.py skill zcode github-project-orchestrator-zcode.zip github-project-orchestrator-zcode.zip.sha256
-          python3 tools/package_platform_skills.py skill grok github-project-orchestrator-grok.zip github-project-orchestrator-grok.zip.sha256
-          python3 tools/package_platform_skills.py skill kimi github-project-orchestrator-kimi.zip github-project-orchestrator-kimi.zip.sha256
-          python3 tools/package_platform_skills.py skill gemini github-project-orchestrator-gemini.zip github-project-orchestrator-gemini.zip.sha256
-          python3 tools/package_platform_skills.py skill deepseek github-project-orchestrator-deepseek.zip github-project-orchestrator-deepseek.zip.sha256
-          python3 tools/package_platform_skills.py skill copilot github-project-orchestrator-copilot.zip github-project-orchestrator-copilot.zip.sha256
+        run: python3 tools/package_platform_skills.py skill --all .
 
       - name: Publish exact version
         env:

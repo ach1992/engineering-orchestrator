@@ -3,8 +3,10 @@
 
 from __future__ import annotations
 
-import importlib.util
+import hashlib
 import os
+import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -16,11 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGER = ROOT / "tools" / "package_platform_skills.py"
 LICENSE_TEXT = "MIT fixture license\n"
 
-spec = importlib.util.spec_from_file_location("package_platform_skills", PACKAGER)
-if spec is None or spec.loader is None:
-    raise RuntimeError(f"Unable to load {PACKAGER}")
-package_platform_skills = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(package_platform_skills)
+sys.path.insert(0, str(ROOT / "tools"))
+import package_platform_skills
+import package_skill
+import publish_release
 
 
 EXPECTED_PLATFORMS = {
@@ -126,6 +127,46 @@ with tempfile.TemporaryDirectory() as tmp:
                     raise AssertionError(f"{platform} directory package escaped its wrapper")
 
         print(f"PASS platform-package-{platform}")
+
+    # Check the actual CI entrypoint against the established asset contract.
+    batch = root / "batch"
+    subprocess.run([sys.executable, str(PACKAGER), str(skill), "--all", str(batch)], check=True)
+    expected_archives = {"skill.zip", *(f"github-project-orchestrator-{p}.zip" for p in EXPECTED_PLATFORMS)}
+    expected_assets = expected_archives | {f"{name}.sha256" for name in expected_archives}
+    if {path.name for path in batch.iterdir()} != expected_assets:
+        raise AssertionError("batch release asset contract drifted")
+    publisher_assets = publish_release.RELEASE_ASSET_NAMES
+    if set(publisher_assets) != expected_assets or len(publisher_assets) != len(expected_assets):
+        raise AssertionError("publisher inventory drifted from the supported asset contract")
+    docs = (ROOT / "docs" / "PLATFORM-DISTRIBUTIONS.md").read_text(encoding="utf-8")
+    documented = re.findall(r"^\s*\|[^|\n]+\|[ \t]*`([^`]+\.zip)`[ \t]*\|", docs, re.M)
+    if set(documented) != expected_archives or len(documented) != len(expected_archives):
+        raise AssertionError("documented distribution inventory drifted")
+
+    single_chatgpt = root / "chatgpt-single.zip"
+    package_skill.build(skill, single_chatgpt)
+    package_skill.validate_archive(skill, batch / "skill.zip")
+    if (batch / "skill.zip").read_bytes() != single_chatgpt.read_bytes():
+        raise AssertionError("batch ChatGPT archive differs from the single packager")
+    for platform in EXPECTED_PLATFORMS:
+        archive = batch / f"github-project-orchestrator-{platform}.zip"
+        if archive.read_bytes() != (root / f"{platform}-a.zip").read_bytes():
+            raise AssertionError(f"batch {platform} archive differs from the single packager")
+    for name in expected_archives:
+        digest = hashlib.sha256((batch / name).read_bytes()).hexdigest()
+        if (batch / f"{name}.sha256").read_text() != f"{digest}  {name}\n":
+            raise AssertionError(f"batch checksum drifted: {name}")
+    print("PASS batch-release-asset-contract")
+
+    # Retain the existing individual CLI for consumers of documented commands.
+    single = root / "manus-single.zip"
+    checksum = root / "manus-single.zip.sha256"
+    subprocess.run([sys.executable, str(PACKAGER), str(skill), "manus", str(single), str(checksum)], check=True)
+    if single.read_bytes() != (root / "manus-a.zip").read_bytes():
+        raise AssertionError("single-platform CLI archive drifted")
+    if checksum.read_text() != f"{hashlib.sha256(single.read_bytes()).hexdigest()}  {single.name}\n":
+        raise AssertionError("single-platform CLI checksum drifted")
+    print("PASS single-platform-cli")
 
     try:
         package_platform_skills.package_entries(skill, "unknown")

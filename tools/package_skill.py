@@ -59,8 +59,8 @@ def package_entries(skill_dir: Path) -> list[tuple[str, Path]]:
     return sorted(entries, key=lambda entry: entry[0])
 
 
-def build(skill_dir: Path, output_zip: Path) -> str:
-    skill_dir = skill_dir.resolve()
+def write_archive(entries: list[tuple[str, bytes]], output_zip: Path) -> str:
+    """Write the shared deterministic ZIP format and return its SHA-256."""
     output_zip = output_zip.resolve()
     output_zip.parent.mkdir(parents=True, exist_ok=True)
     if output_zip.exists():
@@ -69,16 +69,20 @@ def build(skill_dir: Path, output_zip: Path) -> str:
     # ZIP_STORED deliberately avoids compressor-version variance. The Skill is
     # small, and byte reproducibility is more useful here than compression.
     with zipfile.ZipFile(output_zip, "w", compression=zipfile.ZIP_STORED) as archive:
-        for name, path in package_entries(skill_dir):
+        for name, data in entries:
             info = zipfile.ZipInfo(name, date_time=FIXED_ZIP_TIME)
             info.compress_type = zipfile.ZIP_STORED
             info.create_system = 3
             info.external_attr = (stat.S_IFREG | 0o644) << 16
             info.flag_bits |= 0x800
-            archive.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_STORED)
+            archive.writestr(info, data, compress_type=zipfile.ZIP_STORED)
 
-    digest = hashlib.sha256(output_zip.read_bytes()).hexdigest()
-    return digest
+    return hashlib.sha256(output_zip.read_bytes()).hexdigest()
+
+
+def build(skill_dir: Path, output_zip: Path) -> str:
+    entries = [(name, path.read_bytes()) for name, path in package_entries(skill_dir)]
+    return write_archive(entries, output_zip)
 
 
 def write_checksum(output_zip: Path, checksum_path: Path, digest: str) -> None:

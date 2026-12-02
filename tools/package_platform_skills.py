@@ -4,12 +4,9 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
-import stat
 import sys
-import zipfile
 from pathlib import Path, PurePosixPath
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -19,10 +16,30 @@ if str(TOOLS_DIR) not in sys.path:
 import package_skill
 
 ARCHIVE_ROOT = package_skill.ARCHIVE_ROOT
-FIXED_ZIP_TIME = package_skill.FIXED_ZIP_TIME
 PORTABLE_EXCLUDED_TOP_LEVEL = {"agents", "assets"}
-PLATFORMS = {"manus", "qwen", "claude", "zcode", "grok", "kimi", "gemini", "deepseek", "copilot"}
-ROOT_LAYOUT_PLATFORMS = {"gemini", "copilot"}
+# Executable distribution inventory; each portable platform has one layout.
+PLATFORM_LAYOUTS = {
+    "manus": "wrapped",
+    "qwen": "wrapped",
+    "claude": "claude",
+    "zcode": "wrapped",
+    "grok": "wrapped",
+    "kimi": "wrapped",
+    "gemini": "root",
+    "deepseek": "wrapped",
+    "copilot": "root",
+}
+PLATFORMS = frozenset(PLATFORM_LAYOUTS)
+ROOT_LAYOUT_PLATFORMS = frozenset(
+    platform for platform, layout in PLATFORM_LAYOUTS.items() if layout == "root"
+)
+RELEASE_ARCHIVES = (
+    (None, "skill.zip"),
+    *((platform, f"{ARCHIVE_ROOT}-{platform}.zip") for platform in PLATFORM_LAYOUTS),
+)
+RELEASE_ASSET_NAMES = tuple(
+    name for _, archive in RELEASE_ARCHIVES for name in (archive, f"{archive}.sha256")
+)
 CLAUDE_DESCRIPTION = (
     "Own GitHub delivery through release. Use for active work, Worker assignments, or independent reviews. "
     "Do not activate for standalone status lookups, PR/Issue explanations, or one-off code questions."
@@ -73,7 +90,7 @@ def claude_entrypoint(source: bytes) -> bytes:
 
 
 def archive_relative_path(platform: str, relative: PurePosixPath) -> PurePosixPath:
-    if platform == "claude" and relative == PurePosixPath("SKILL.md"):
+    if PLATFORM_LAYOUTS[platform] == "claude" and relative == PurePosixPath("SKILL.md"):
         return PurePosixPath("skill.md")
     return relative
 
@@ -86,7 +103,7 @@ def archive_path(platform: str, relative: PurePosixPath) -> str:
 
 def entry_bytes(platform: str, relative: PurePosixPath, path: Path) -> bytes:
     data = path.read_bytes()
-    if platform == "claude" and relative == PurePosixPath("SKILL.md"):
+    if PLATFORM_LAYOUTS[platform] == "claude" and relative == PurePosixPath("SKILL.md"):
         return claude_entrypoint(data)
     return data
 
@@ -106,40 +123,49 @@ def package_entries(skill_dir: Path, platform: str) -> list[tuple[str, bytes]]:
 
 
 def build(skill_dir: Path, platform: str, output_zip: Path) -> str:
-    entries = package_entries(skill_dir, platform)
-    output_zip = output_zip.resolve()
-    output_zip.parent.mkdir(parents=True, exist_ok=True)
-    if output_zip.exists():
-        output_zip.unlink()
-
-    with zipfile.ZipFile(output_zip, "w", compression=zipfile.ZIP_STORED) as archive:
-        for name, data in entries:
-            info = zipfile.ZipInfo(name, date_time=FIXED_ZIP_TIME)
-            info.compress_type = zipfile.ZIP_STORED
-            info.create_system = 3
-            info.external_attr = (stat.S_IFREG | 0o644) << 16
-            info.flag_bits |= 0x800
-            archive.writestr(info, data, compress_type=zipfile.ZIP_STORED)
-
-    return hashlib.sha256(output_zip.read_bytes()).hexdigest()
+    return package_skill.write_archive(package_entries(skill_dir, platform), output_zip)
 
 
 def validate_archive(skill_dir: Path, platform: str, output_zip: Path) -> None:
     package_skill.validate_archive_entries(package_entries(skill_dir, platform), output_zip)
 
 
+def build_distribution(
+    skill_dir: Path, platform: str | None, output_zip: Path, checksum: Path
+) -> None:
+    if platform is None:
+        digest = package_skill.build(skill_dir, output_zip)
+        package_skill.validate_archive(skill_dir, output_zip)
+    else:
+        digest = build(skill_dir, platform, output_zip)
+        validate_archive(skill_dir, platform, output_zip)
+    package_skill.write_checksum(output_zip, checksum, digest)
+    print(f"Built {output_zip} for {platform or 'chatgpt'}: sha256={digest}")
+
+
+def build_all(skill_dir: Path, output_dir: Path) -> None:
+    for platform, archive in RELEASE_ARCHIVES:
+        build_distribution(skill_dir, platform, output_dir / archive, output_dir / f"{archive}.sha256")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("skill_dir", type=Path)
-    parser.add_argument("platform", choices=sorted(PLATFORMS))
-    parser.add_argument("output_zip", type=Path)
-    parser.add_argument("checksum", type=Path)
+    parser.add_argument("platform", nargs="?", choices=sorted(PLATFORMS))
+    parser.add_argument("output_zip", nargs="?", type=Path)
+    parser.add_argument("checksum", nargs="?", type=Path)
+    parser.add_argument("--all", metavar="OUTPUT_DIR", type=Path, help="build and validate all release assets")
     args = parser.parse_args()
 
-    digest = build(args.skill_dir, args.platform, args.output_zip)
-    validate_archive(args.skill_dir, args.platform, args.output_zip)
-    package_skill.write_checksum(args.output_zip, args.checksum, digest)
-    print(f"Built {args.output_zip} for {args.platform}: sha256={digest}")
+    single = (args.platform, args.output_zip, args.checksum)
+    if args.all is not None:
+        if any(value is not None for value in single):
+            parser.error("--all cannot be combined with single-platform arguments")
+        build_all(args.skill_dir, args.all)
+    else:
+        if any(value is None for value in single):
+            parser.error("specify platform, output_zip and checksum, or --all OUTPUT_DIR")
+        build_distribution(args.skill_dir, args.platform, args.output_zip, args.checksum)
     return 0
 
 

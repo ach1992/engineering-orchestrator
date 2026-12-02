@@ -61,8 +61,6 @@ The project uses stable Goal IDs so rules, implementation work, and evaluations 
 
 Quality work must preserve accepted user/operator capability as well as correctness. **Avoid unnecessary hardcoding by default:** do not invent fixed version/provider gates, capacity ceilings, or environment restrictions where observed capabilities or suitable configuration allow legitimate use. Keep intrinsic constants and evidenced correctness/safety bounds. Controls must serve accepted obligations or concrete current failure paths; unresolved material product-policy trade-offs are decided with the Owner before design, delegation, or implementation. Assurance requests do not expand scope, and agent-authored artifacts do not establish Owner adoption. Evaluation must demonstrate timely decisions on unnecessary restrictions and real defects while preserving authorization, integrity, review, and delivery guarantees.
 
-Address material engineering concerns across the delivery lifecycle, rather than applying a universal checklist.
-
 Professional engineering includes proportionate **diagnosability** for material production or support failure modes before release. Preserve useful diagnostic evidence without leaking confidential information, and consider privacy, retention, access and operational cost. Diagnostic and security/audit logging serve distinct needs.
 
 Reliability engineering starts during implementation rather than being deferred to review. Preserve correct failure and recovery behavior where material; backup existence is not evidence of credible restoration.
@@ -183,7 +181,7 @@ Do not accept changes solely because they are shorter, more abstract, more elega
 - Runtime releases are versioned, validated, tied to immutable commits, and publish every supported platform artifact plus SHA-256 checksums from the same canonical source and commit. `skill.zip` remains the ChatGPT-compatible artifact name; `docs/PLATFORM-DISTRIBUTIONS.md` owns the current platform/asset inventory.
 - Platform-specific distribution adapters must remain minimal and may not become independently maintained runtime forks.
 - Refactoring must remain coherent, reviewable, and behavior-mapped. Do not split a semantically coupled simplification merely to preserve historical implementation stages, but do not use bulk representation cleanup to bypass staged validation/review or current product guarantees.
-- Compare changes against the current canonical goals, current accepted runtime behavior, and current release/tooling requirements. Use historical releases only as optional regression evidence when they answer a real question.
+- Use historical releases as optional regression evidence only when they answer a real question.
 
 ## 12. Non-goals
 

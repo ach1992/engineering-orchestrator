@@ -8,7 +8,7 @@ Canonical control kernel: @skill/SKILL.md
 
 ## Activate the orchestrator
 
-1. Read `skill/SKILL.md` as the control kernel. Qwen Code's `@skill/SKILL.md` context reference above loads the canonical entrypoint when this repository is opened as a project.
+1. Use the canonical kernel already loaded by the `@skill/SKILL.md` context reference. If the environment did not resolve that import, read `skill/SKILL.md` directly.
 2. Use the canonical entrypoint to resolve the role and task from the user's request and current repository/GitHub evidence.
 3. Follow the one-step router in `skill/SKILL.md` and load only the referenced files that the current event requires.
 4. Treat the portable runtime under `skill/` as canonical. Do not invent Qwen-specific orchestration rules or persistent manager-state files.
@@ -16,7 +16,7 @@ Canonical control kernel: @skill/SKILL.md
 
 ## Qwen Code
 
-Qwen Code supports Agent Skills with `SKILL.md`. Release packages include `github-project-orchestrator-qwen.zip`, generated from the same canonical runtime. Extract its `github-project-orchestrator/` folder into a configured Qwen Skill directory such as `~/.qwen/skills/` or a project `.qwen/skills/` directory.
+For installed Skills, see the [Qwen Code distribution and installation](docs/PLATFORM-DISTRIBUTIONS.md#supported-distributions).
 
 ## Repository-link environments
 
