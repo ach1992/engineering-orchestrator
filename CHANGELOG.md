@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.2.11] - 2026-12-02
+
+### Changed
+
+- Apply the Owner's exact wording for execution-failure diagnosis and Worker boundaries after a blocker. No other Skill runtime changes.
+
+### Validation
+
+- Owner explicitly authorized integration and release of these two replacements without a new independent review. Existing binding platform/tool restrictions, project scope and applicable requirements remain in force. Previous review history is preserved; no new independent approval or behavioral improvement is claimed.
+
 ## [2.2.10] - 2026-12-02
 
 ### Improved
