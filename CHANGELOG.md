@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.2.10] - 2026-12-02
+
+### Improved
+
+- Clarify scoped execution, reuse decision-relevant capability evidence, and continue independent work through action-local blockers. Preserve accepted project goals and Owner wording; applicable binding restrictions remain in force.
+- Keep the project specification strategic; consolidate deterministic ZIP writing, distribution inventory, installation documentation and batch build commands without changing the supported archive contract.
+- Select validation from effective Git changes, avoid unrelated checks for documentation and ordinary comments, retain conservative full validation for unknown inputs, and build release assets once before publication.
+- Reduce repeated packaging fixture work and temporary outputs while preserving meaningful layout, checksum, determinism and publication checks.
+
+### Validation
+
+- [PR #180](https://github.com/ach1992/github-project-orchestrator/pull/180) contains the complete audit, exact CI evidence and the Owner's explicit acceptance of the sole remaining source-level review finding (F1). The reviewed tree was integrated unchanged; the original independent verdict is retained. No empirical agent-behavior or controlled hosted CI speedup is claimed.
+
 ## [2.2.9] - 2026-12-02
 
 ### Improved
