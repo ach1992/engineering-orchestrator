@@ -68,7 +68,7 @@ Use the first applicable controlling status in this order:
 | `BLOCKED` | an external prerequisite prevents progress |
 | `READY_FOR_REVIEW` | implementation is complete enough for Master review and required Worker validation is reported |
 
-A local blocker does not end independent executable work within the same still-valid assignment. Do not start work outside it without a revised assignment.
+Do not solve adjacent work after a blocker without a revised assignment.
 
 ## 5. Handoff
 
