@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks for deterministic Phase 8 release packaging."""
+"""Regression checks for deterministic release packaging."""
 
 from __future__ import annotations
 

@@ -9,29 +9,9 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
+from package_platform_skills import RELEASE_ASSET_NAMES
+
 VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(?:[.-][0-9A-Za-z.-]+)?$")
-RELEASE_ASSET_NAMES = (
-    "skill.zip",
-    "skill.zip.sha256",
-    "github-project-orchestrator-manus.zip",
-    "github-project-orchestrator-manus.zip.sha256",
-    "github-project-orchestrator-qwen.zip",
-    "github-project-orchestrator-qwen.zip.sha256",
-    "github-project-orchestrator-claude.zip",
-    "github-project-orchestrator-claude.zip.sha256",
-    "github-project-orchestrator-zcode.zip",
-    "github-project-orchestrator-zcode.zip.sha256",
-    "github-project-orchestrator-grok.zip",
-    "github-project-orchestrator-grok.zip.sha256",
-    "github-project-orchestrator-kimi.zip",
-    "github-project-orchestrator-kimi.zip.sha256",
-    "github-project-orchestrator-gemini.zip",
-    "github-project-orchestrator-gemini.zip.sha256",
-    "github-project-orchestrator-deepseek.zip",
-    "github-project-orchestrator-deepseek.zip.sha256",
-    "github-project-orchestrator-copilot.zip",
-    "github-project-orchestrator-copilot.zip.sha256",
-)
 GRAPHQL_RELEASE_QUERY = """
 query($owner:String!,$name:String!,$tag:String!) {
   repository(owner:$owner,name:$name) {

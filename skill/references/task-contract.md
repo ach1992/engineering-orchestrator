@@ -72,6 +72,6 @@ The assigned branch must differ from the Integration Target. `Base SHA` remains 
 
 ## Ready to execute
 
-Before Worker dispatch or other coordination-heavy implementation, ensure scope is implementable, acceptance is observable, required validation is known, dependencies are satisfied or intentionally sequenced, and owner-level decisions are resolved.
+Before Worker dispatch or other coordination-heavy implementation, ensure scope is implementable, acceptance is observable, required validation is known, dependencies are satisfied or intentionally sequenced, and owner-level decisions governing the current slice are resolved.
 
 This is a decision condition, not documentation ceremony. Discover safely knowable facts yourself instead of asking the user, and do not create an extra artifact when the facts are already authoritative elsewhere.

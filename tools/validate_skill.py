@@ -273,10 +273,28 @@ def validate_traceability(repo_root: Path) -> None:
         fail(f"Evaluation scenarios not anchored by Rule/Goal maps: {unanchored_evals}")
 
 
+def validate_distribution_docs(repo_root: Path) -> None:
+    from package_platform_skills import RELEASE_ARCHIVES
+    from publish_release import RELEASE_ASSET_NAMES
+
+    docs = (repo_root / "docs" / "PLATFORM-DISTRIBUTIONS.md").read_text(encoding="utf-8")
+    documented = re.findall(r"^\s*\|[^|\n]+\|[ \t]*`([^`]+\.zip)`[ \t]*\|", docs, re.M)
+    expected = {archive for _, archive in RELEASE_ARCHIVES}
+    if set(documented) != expected or len(documented) != len(expected):
+        fail("Documented distribution inventory drifted from the release inventory")
+    assets = expected | {f"{name}.sha256" for name in expected}
+    if set(RELEASE_ASSET_NAMES) != assets or len(RELEASE_ASSET_NAMES) != len(assets):
+        fail("Publisher assets drifted from the documented release inventory")
+
+
 def main() -> int:
+    if sys.argv[1:] == ["--distribution-docs"]:
+        validate_distribution_docs(ROOT)
+        print("Valid distribution documentation inventory")
+        return 0
     skill_dir = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else DEFAULT_SKILL.resolve()
     if len(sys.argv) > 2:
-        fail("Usage: validate_skill.py [skill_dir]")
+        fail("Usage: validate_skill.py [skill_dir] | --distribution-docs")
     validate_paths(skill_dir)
     frontmatter = parse_frontmatter(skill_dir / "SKILL.md")
     validate_links(skill_dir)

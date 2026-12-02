@@ -3,8 +3,9 @@
 
 from __future__ import annotations
 
-import importlib.util
+import hashlib
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -16,11 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGER = ROOT / "tools" / "package_platform_skills.py"
 LICENSE_TEXT = "MIT fixture license\n"
 
-spec = importlib.util.spec_from_file_location("package_platform_skills", PACKAGER)
-if spec is None or spec.loader is None:
-    raise RuntimeError(f"Unable to load {PACKAGER}")
-package_platform_skills = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(package_platform_skills)
+sys.path.insert(0, str(ROOT / "tools"))
+import package_platform_skills
+import package_skill
 
 
 EXPECTED_PLATFORMS = {
@@ -70,24 +69,24 @@ with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     skill = build_fixture(root)
 
-    for platform in sorted(package_platform_skills.PLATFORMS):
-        output_a = root / f"{platform}-a.zip"
-        output_b = root / f"{platform}-b.zip"
-        digest_a = package_platform_skills.build(skill, platform, output_a)
-        package_platform_skills.validate_archive(skill, platform, output_a)
+    # One batch run exercises the actual CI entrypoint and all asset contracts.
+    batch = root / "batch"
+    subprocess.run([sys.executable, str(PACKAGER), str(skill), "--all", str(batch)], check=True, stdout=subprocess.DEVNULL)
+    expected_archives = {"skill.zip", *(f"github-project-orchestrator-{p}.zip" for p in EXPECTED_PLATFORMS)}
+    expected_assets = expected_archives | {f"{name}.sha256" for name in expected_archives}
+    if {path.name for path in batch.iterdir()} != expected_assets:
+        raise AssertionError("batch release asset contract drifted")
+    for name in expected_archives:
+        digest = hashlib.sha256((batch / name).read_bytes()).hexdigest()
+        if (batch / f"{name}.sha256").read_text() != f"{digest}  {name}\n":
+            raise AssertionError(f"batch checksum drifted: {name}")
+    print("PASS batch-release-asset-contract")
 
-        now = time.time() + 3600
-        for path in [*skill.rglob("*"), root / "LICENSE"]:
-            if path.is_file():
-                os.utime(path, (now, now))
-        digest_b = package_platform_skills.build(skill, platform, output_b)
-        package_platform_skills.validate_archive(skill, platform, output_b)
-        if digest_a != digest_b or output_a.read_bytes() != output_b.read_bytes():
-            raise AssertionError(f"{platform} package is not deterministic")
-
+    for platform in sorted(EXPECTED_PLATFORMS):
+        output_a = batch / f"github-project-orchestrator-{platform}.zip"
         with zipfile.ZipFile(output_a) as archive:
             names = archive.namelist()
-            prefix = "" if platform in package_platform_skills.ROOT_LAYOUT_PLATFORMS else "github-project-orchestrator/"
+            prefix = "" if platform in {"gemini", "copilot"} else "github-project-orchestrator/"
             openai_metadata = f"{prefix}agents/openai.yaml"
             openai_asset = f"{prefix}assets/icon.svg"
             future_runtime = f"{prefix}templates/future.txt"
@@ -119,13 +118,45 @@ with tempfile.TemporaryDirectory() as tmp:
                     raise AssertionError(f"{platform} package is missing SKILL.md")
                 if archive.read(entry_name) != (skill / "SKILL.md").read_bytes():
                     raise AssertionError(f"{platform} package changed canonical SKILL.md bytes")
-                if platform in package_platform_skills.ROOT_LAYOUT_PLATFORMS:
+                if platform in {"gemini", "copilot"}:
                     if any(name.startswith("github-project-orchestrator/") for name in names):
                         raise AssertionError(f"{platform} upload package retained a wrapper directory")
                 elif not all(name.startswith("github-project-orchestrator/") for name in names):
                     raise AssertionError(f"{platform} directory package escaped its wrapper")
 
         print(f"PASS platform-package-{platform}")
+
+    # The portable layouts share one writer and transform only the entrypoint
+    # for Claude. Prove every member of an equivalent layout has identical
+    # bytes, then exercise the individual builders (and portable CLI) after one mtime change.
+    wrapped = EXPECTED_PLATFORMS - {"gemini", "copilot", "claude"}
+    for platforms, representative in ((wrapped, "manus"), ({"gemini", "copilot"}, "gemini")):
+        reference = (batch / f"github-project-orchestrator-{representative}.zip").read_bytes()
+        for platform in platforms:
+            if (batch / f"github-project-orchestrator-{platform}.zip").read_bytes() != reference:
+                raise AssertionError(f"equivalent layout diverged: {platform}")
+
+    now = time.time() + 3600
+    for path in [*skill.rglob("*"), root / "LICENSE"]:
+        if path.is_file():
+            os.utime(path, (now, now))
+    for platform in (None, "manus", "gemini", "claude"):
+        name = "skill.zip" if platform is None else f"github-project-orchestrator-{platform}.zip"
+        output = root / name
+        checksum = root / f"{name}.sha256"
+        if platform is None:
+            digest = package_skill.build(skill, output)
+            package_skill.validate_archive(skill, output)
+            package_skill.write_checksum(output, checksum, digest)
+        elif platform == "manus":
+            subprocess.run([sys.executable, str(PACKAGER), str(skill), platform, str(output), str(checksum)], check=True, stdout=subprocess.DEVNULL)
+        else:
+            digest = package_platform_skills.build(skill, platform, output)
+            package_platform_skills.validate_archive(skill, platform, output)
+            package_skill.write_checksum(output, checksum, digest)
+        if output.read_bytes() != (batch / name).read_bytes() or checksum.read_bytes() != (batch / checksum.name).read_bytes():
+            raise AssertionError(f"single CLI or mtime determinism drifted: {name}")
+    print("PASS individual builder/CLI and deterministic layout equivalence")
 
     try:
         package_platform_skills.package_entries(skill, "unknown")
