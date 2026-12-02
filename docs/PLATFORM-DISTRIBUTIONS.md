@@ -63,4 +63,6 @@ Do not commit generated package copies as alternate runtime sources.
 
 ## Release discipline
 
+Automatic publication on `main` requires an observed `VERSION` change or introduction, or initial branch creation. An unreadable previous revision fails release-intent detection; it does not authorize publication. `workflow_dispatch` on `main` explicitly requests a release. The separate publication job builds and validates the exact release packages once, before publishing.
+
 A release is valid only when the canonical ChatGPT artifact and every supported platform artifact are generated from the same commit and the publisher verifies the exact release asset bytes for that tag. The publisher fails closed when any required ZIP or checksum is missing or differs from the candidate.
