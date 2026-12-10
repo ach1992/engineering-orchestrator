@@ -27,6 +27,8 @@ For a remediation re-review, add the prior reviewed candidate and a reachable lo
 
 ## Result
 
+Before emitting a result, [follow pending checks](pending-jobs.md) needed for this review until current terminal evidence is available or a real blocker prevents continuation.
+
 Emit `INDEPENDENT REVIEW RESULT` as a MachineRelay; load [relay-transport.md](relay-transport.md) before rendering:
 
 ```text
