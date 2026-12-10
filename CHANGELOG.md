@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.12] - 2026-12-11
+
+### Changed
+
+- Check planned additions against accepted scope and assess completion against the full accepted outcome.
+- Remove superseded in-scope implementation and retain transition code for evidenced current obligations.
+- Let a completed independent review report while integration-only checks run. Follow verdict-dependent checks through the shared pending-job guidance.
+
 ## [2.2.11] - 2026-12-02
 
 ### Changed
