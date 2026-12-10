@@ -38,7 +38,7 @@ Other concerns—compatibility, performance/capacity/cost, accessibility/UX, loc
 - Fix the evidenced root cause with the smallest maintainable change that fits current architecture.
 - Reuse a fit structure; make structural changes only when current work needs them or evidence shows clear net benefit.
 - Verify version-sensitive APIs/dependencies/platform behavior against current primary documentation when material.
-- Preserve required compatibility and data semantics; avoid unrelated cleanup/abstraction.
+- Remove rejected or superseded in-scope implementation and its obsolete references. Preserve required data semantics. Retain compatibility or transition code only for a current, evidenced obligation. Test use alone establishes no compatibility obligation. Avoid unrelated cleanup or abstraction.
 - For external/asynchronous/stateful/concurrent behavior, consider only the failure controls that actually apply: timeout, bounded retry/backoff, idempotency, transaction/concurrency boundary, partial failure, cleanup, graceful degradation, recovery.
 - Backup existence is not restore proof when restoration matters.
 
