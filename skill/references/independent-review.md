@@ -27,6 +27,8 @@ For a remediation re-review, add the prior reviewed candidate and a reachable lo
 
 ## Result
 
+Once the review is complete, emit the result even if integration-only checks are pending. If the verdict depends on pending checks, [follow them](pending-jobs.md) to current terminal evidence or a real blocker.
+
 Emit `INDEPENDENT REVIEW RESULT` as a MachineRelay; load [relay-transport.md](relay-transport.md) before rendering:
 
 ```text
