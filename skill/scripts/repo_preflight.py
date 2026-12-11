@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Conservative read-only Git repository preflight for github-project-orchestrator."""
+"""Conservative read-only Git repository preflight for engineering-orchestrator."""
 
 from __future__ import annotations
 

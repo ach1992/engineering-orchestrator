@@ -9,7 +9,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from package_platform_skills import RELEASE_ASSET_NAMES
+from package_skill import RELEASE_ASSET_NAMES
 
 VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(?:[.-][0-9A-Za-z.-]+)?$")
 GRAPHQL_RELEASE_QUERY = """
@@ -138,6 +138,15 @@ def local_release_assets() -> tuple[Path, ...]:
 
 
 def verify_release_assets(tag: str, local_assets: tuple[Path, ...]) -> None:
+    published = run_checked(
+        ["gh", "release", "view", tag, "--json", "assets", "--jq", ".assets[].name"]
+    ).stdout.splitlines()
+    expected = sorted(asset.name for asset in local_assets)
+    if sorted(published) != expected:
+        raise RuntimeError(
+            f"Release {tag} asset inventory mismatch: expected {expected}, got {sorted(published)}"
+        )
+
     with tempfile.TemporaryDirectory(prefix="release-verify-") as tmp:
         destination = Path(tmp)
         command = ["gh", "release", "download", tag]
@@ -237,9 +246,9 @@ def publish_release() -> None:
         [
             "--verify-tag",
             "--title",
-            f"GPO {tag}",
+            f"Engineering Orchestrator {tag}",
             "--notes",
-            f"Release {tag} of GitHub Project Orchestrator. See CHANGELOG.md for release details.",
+            f"Release {tag} of Engineering Orchestrator. See CHANGELOG.md for release details.",
         ]
     )
     if expected_prerelease:

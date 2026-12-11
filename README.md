@@ -1,10 +1,10 @@
-# GitHub Project Orchestrator
+# Engineering Orchestrator
 
-A portable Agent Skill for end-to-end GitHub software delivery, distributed across multiple first-party Agent Skill surfaces from one canonical runtime. It combines an engineering project manager and senior developer workflow: recover current project state from Git/GitHub, choose the highest-value next action, implement or delegate bounded work, review and integrate safely, and drive release work to verified completion without unnecessary process or manual `continue` nudges.
+An Agent Skill for end-to-end software engineering and delivery, using GitHub as the project source of truth. It combines an engineering project manager and senior developer workflow: recover current project state from Git/GitHub, choose the highest-value next action, implement or delegate bounded work, review and integrate safely, and drive release work to verified completion without unnecessary process or manual `continue` nudges.
 
 ## Why use it
 
-GitHub Project Orchestrator is intended for developers and technical owners who want an AI agent to take sustained ownership of a software outcome rather than answer one isolated coding question at a time.
+Engineering Orchestrator is intended for developers and technical owners who want an AI agent to take sustained ownership of a software outcome rather than answer one isolated coding question at a time.
 
 Typical uses include:
 
@@ -16,14 +16,14 @@ Typical uses include:
 
 ## Install or update
 
-Open [Releases](https://github.com/ach1992/github-project-orchestrator/releases) and download the package for your platform. For ChatGPT, upload `skill.zip` as a custom Skill. See [Platform distributions and installation](docs/PLATFORM-DISTRIBUTIONS.md#supported-distributions) for all supported platforms, exact asset names, installation steps, checksums, and official platform references.
+Download `skill.zip` from [Releases](https://github.com/ach1992/engineering-orchestrator/releases) and upload it as a custom Skill in ChatGPT. Each release includes the ZIP and its SHA-256 checksum. From v3.0.0, use the new Skill ID `engineering-orchestrator` instead of the former ID. Other agents may use the canonical source directly; no separate platform packages are published. See [release and installation](docs/RELEASE.md) for details.
 
 ## Start using it
 
 For an existing repository, a compact Master prompt is usually enough:
 
 ```text
-Use github-project-orchestrator as MASTER for:
+Use engineering-orchestrator as MASTER for:
 https://github.com/OWNER/REPOSITORY
 
 Mode: RECOVER, then continue end-to-end.
@@ -49,9 +49,9 @@ You can also point the Master at a specific Issue, PR, milestone, release, or pr
 
 ## Version and license
 
-Published versions and packages: [Releases](https://github.com/ach1992/github-project-orchestrator/releases).
+Published versions and packages: [Releases](https://github.com/ach1992/engineering-orchestrator/releases).
 
-Licensed under the [MIT License](LICENSE). Every released platform archive includes the same canonical `LICENSE` notice at its package root.
+Licensed under the [MIT License](LICENSE). The released Skill includes the canonical `LICENSE` notice at its package root.
 
 Copyright (c) 2026 [ACh](https://github.com/ach1992).
 
@@ -62,9 +62,9 @@ The public README is intentionally not a second runtime specification. Deeper au
 - project mission, goals, constraints, and definition of done: [`docs/PROJECT-SPEC.md`](docs/PROJECT-SPEC.md);
 - Goal/rule/evaluation traceability: [`design/GOAL-MAP.md`](design/GOAL-MAP.md), [`design/RULE-MAP.md`](design/RULE-MAP.md), and [`design/EVAL-SCENARIOS.md`](design/EVAL-SCENARIOS.md);
 - runtime entrypoint and progressively loaded references: [`skill/SKILL.md`](skill/SKILL.md) and [`skill/references/`](skill/references/);
-- platform distribution policy: [`docs/PLATFORM-DISTRIBUTIONS.md`](docs/PLATFORM-DISTRIBUTIONS.md);
+- release and installation: [`docs/RELEASE.md`](docs/RELEASE.md);
 - release history: [`CHANGELOG.md`](CHANGELOG.md).
 
-For maintainers, run `python3 tools/validate_changes.py` for full local validation, without publishing. Use `--event push --before "$BASE_SHA" --plan` to inspect the checks for a committed change range. The [CI workflow](.github/workflows/release.yml) skips README, CHANGELOG and Qwen-bootstrap-only events; bootstrap behavior remains a source-review concern, not an automated Qwen harness check. Runtime instructions are functional inputs. Machine-read design and distribution docs receive their relevant structural checks.
+For maintainers, run `python3 tools/validate_changes.py` for full local validation, without publishing. Use `--event push --before "$BASE_SHA" --plan` to inspect the checks for a committed change range. The [CI workflow](.github/workflows/release.yml) skips README, CHANGELOG and Qwen-bootstrap-only events; bootstrap behavior remains a source-review concern, not an automated Qwen harness check. Runtime instructions are functional inputs. Machine-read design and release docs receive their relevant structural checks.
 
-The [executable dependency map](tools/validate_changes.py) selects checks against the effective PR merge tree or exact push-before revision. Register new checks and their inputs there. Unknown changes or unavailable comparisons select full validation; manual validation/release uses the full suite. See [release discipline](docs/PLATFORM-DISTRIBUTIONS.md#release-discipline) for publication. If a required status check is configured in future, reconcile path filters with that gate first so skipped documentation events do not leave required checks pending.
+The [executable dependency map](tools/validate_changes.py) selects checks against the effective PR merge tree or exact push-before revision. Register new checks and their inputs there. Unknown changes or unavailable comparisons select full validation; manual validation/release uses the full suite. See [release discipline](docs/RELEASE.md#release-discipline) for publication. If a required status check is configured in future, reconcile path filters with that gate first so skipped documentation events do not leave required checks pending.

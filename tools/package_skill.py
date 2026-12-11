@@ -9,7 +9,8 @@ import stat
 import zipfile
 from pathlib import Path, PurePosixPath
 
-ARCHIVE_ROOT = "github-project-orchestrator"
+ARCHIVE_ROOT = "engineering-orchestrator"
+RELEASE_ASSET_NAMES = ("skill.zip", "skill.zip.sha256")
 LICENSE_NAME = "LICENSE"
 FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 EXCLUDED_SUFFIXES = {".pyc", ".pyo"}

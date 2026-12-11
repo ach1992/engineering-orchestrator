@@ -1,6 +1,6 @@
 # Qwen Bootstrap
 
-This repository contains the canonical GitHub Project Orchestrator runtime under [`skill/`](skill/).
+This repository contains the canonical Engineering Orchestrator runtime under [`skill/`](skill/).
 
 When this repository is provided to a Qwen environment as the instruction source, use this file only as a bootstrap. Do not treat `QWEN.md`, `README.md`, or platform documentation as a second runtime specification.
 
@@ -16,7 +16,7 @@ Canonical control kernel: @skill/SKILL.md
 
 ## Qwen Code
 
-For installed Skills, see the [Qwen Code distribution and installation](docs/PLATFORM-DISTRIBUTIONS.md#supported-distributions).
+Use the canonical runtime directly if the environment supports local Skill sources. The project no longer publishes a separate Qwen ZIP.
 
 ## Repository-link environments
 

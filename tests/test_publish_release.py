@@ -34,8 +34,50 @@ class PublishReleaseTests(unittest.TestCase):
     def metadata(self) -> publish_release.ReleaseMetadata:
         return publish_release.ReleaseMetadata("R1", "v1.1.0-rc.1", False, True, SHA)
 
+    def test_canonical_release_inventory(self) -> None:
+        self.assertEqual(publish_release.RELEASE_ASSET_NAMES, ("skill.zip", "skill.zip.sha256"))
+
+    def test_extra_release_asset_rejected(self) -> None:
+        result = subprocess.CompletedProcess([], 0, "skill.zip\nskill.zip.sha256\nextra.zip\n", "")
+        with mock.patch.object(publish_release, "run_checked", return_value=result) as run_checked:
+            with self.assertRaisesRegex(RuntimeError, "asset inventory mismatch"):
+                publish_release.verify_release_assets("v1.1.0-rc.1", publish_release.local_release_assets())
+        run_checked.assert_called_once()
+
+    def test_missing_release_asset_rejected(self) -> None:
+        result = subprocess.CompletedProcess([], 0, "skill.zip\n", "")
+        with mock.patch.object(publish_release, "run_checked", return_value=result):
+            with self.assertRaisesRegex(RuntimeError, "asset inventory mismatch"):
+                publish_release.verify_release_assets("v1.1.0-rc.1", publish_release.local_release_assets())
+
+    def test_exact_release_asset_bytes(self) -> None:
+        assets = publish_release.local_release_assets()
+
+        def fake_run(args, **kwargs):
+            if args[:3] == ["gh", "release", "view"]:
+                return subprocess.CompletedProcess(args, 0, "skill.zip.sha256\nskill.zip\n", "")
+            self.assertEqual(args[:3], ["gh", "release", "download"])
+            destination = Path(args[args.index("--dir") + 1])
+            for asset in assets:
+                (destination / asset.name).write_bytes(asset.read_bytes())
+            return subprocess.CompletedProcess(args, 0, "", "")
+
+        with mock.patch.object(publish_release, "run_checked", side_effect=fake_run):
+            publish_release.verify_release_assets("v1.1.0-rc.1", assets)
+
+        def wrong_download(args, **kwargs):
+            result = fake_run(args, **kwargs)
+            if args[:3] == ["gh", "release", "download"]:
+                destination = Path(args[args.index("--dir") + 1])
+                (destination / "skill.zip").write_bytes(b"not the candidate")
+            return result
+
+        with mock.patch.object(publish_release, "run_checked", side_effect=wrong_download):
+            with self.assertRaisesRegex(RuntimeError, "does not match this candidate"):
+                publish_release.verify_release_assets("v1.1.0-rc.1", assets)
+
     def test_missing_required_asset_fails_before_remote_mutation(self) -> None:
-        Path("github-project-orchestrator-gemini.zip").unlink()
+        Path("skill.zip.sha256").unlink()
         with mock.patch.object(publish_release, "resolve_remote_tag_commit") as resolve_tag:
             with self.assertRaisesRegex(RuntimeError, "Required release asset missing"):
                 publish_release.publish_release()
@@ -98,7 +140,7 @@ class PublishReleaseTests(unittest.TestCase):
         self.assertEqual(len(release_commands), 1)
         command = release_commands[0]
         self.assertIn("--verify-tag", command)
-        self.assertEqual(command[command.index("--title") + 1], "GPO v1.1.0-rc.1")
+        self.assertEqual(command[command.index("--title") + 1], "Engineering Orchestrator v1.1.0-rc.1")
         self.assertIn("--prerelease", command)
         self.assertNotIn("--target", command)
         for asset_name in publish_release.RELEASE_ASSET_NAMES:

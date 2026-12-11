@@ -35,7 +35,7 @@ Checkpoint HEAD: <sha for correction/resume, otherwise none>
 Integration Target: <branch>
 Allowed actions: <bounded implementation/branch/PR actions>
 
-Use github-project-orchestrator as WORKER.
+Use engineering-orchestrator as WORKER.
 ```
 
 ## 3. Execute
