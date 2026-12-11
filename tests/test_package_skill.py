@@ -61,12 +61,12 @@ with tempfile.TemporaryDirectory() as tmp:
 
     with zipfile.ZipFile(zip_a) as archive:
         names = archive.namelist()
-        packaged_license = archive.read("github-project-orchestrator/LICENSE")
+        packaged_license = archive.read("engineering-orchestrator/LICENSE")
     if names != sorted(names):
         raise AssertionError(f"archive entries are not sorted: {names}")
     if any("__pycache__" in name or name.endswith((".pyc", ".pyo")) for name in names):
         raise AssertionError(f"generated Python artifact leaked into archive: {names}")
-    if not all(name.startswith("github-project-orchestrator/") for name in names):
+    if not all(name.startswith("engineering-orchestrator/") for name in names):
         raise AssertionError(f"unexpected archive root: {names}")
     if packaged_license != LICENSE_TEXT.encode("utf-8"):
         raise AssertionError("packaged LICENSE does not match canonical repository LICENSE")
@@ -97,7 +97,7 @@ with tempfile.TemporaryDirectory() as tmp:
             duplicate.writestr(info, source.read(info))
         # A duplicate member is intentional in this negative fixture.
         with warnings.catch_warnings(record=True):
-            duplicate.writestr("github-project-orchestrator/SKILL.md", (skill / "SKILL.md").read_bytes())
+            duplicate.writestr("engineering-orchestrator/SKILL.md", (skill / "SKILL.md").read_bytes())
     try:
         package_skill.validate_archive(skill, duplicate_zip)
     except ValueError as exc:

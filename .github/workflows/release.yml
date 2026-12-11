@@ -68,7 +68,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build release assets
-        run: python3 tools/package_platform_skills.py skill --all .
+        run: python3 tools/package_skill.py skill skill.zip skill.zip.sha256
 
       - name: Publish exact version
         env:

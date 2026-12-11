@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.0] - 2026-12-12
+
+### Changed
+
+- Rename the project, repository, Skill ID, display name, and generated role relays to Engineering Orchestrator (`engineering-orchestrator`).
+- Publish only the canonical `skill.zip` and its SHA-256 checksum. Remove retired platform archive adapters and their tests; preserve canonical runtime behavior and the source-based bootstrap.
+- Update installation and release documentation. Existing users should replace the installed Skill and use its new ID. Historical releases remain intact.
+
 ## [2.2.13] - 2026-12-12
 
 ### Changed

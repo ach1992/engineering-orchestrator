@@ -1,6 +1,6 @@
 interface:
-  display_name: GitHub Project Orchestrator
-  short_description: Plan, implement, review, recover, and release GitHub projects with durable continuity
+  display_name: Engineering Orchestrator
+  short_description: Own software engineering, review, release, and GitHub-based project continuity
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

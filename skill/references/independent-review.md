@@ -12,7 +12,7 @@ Before dispatch, establish [current PR provenance](review-integration.md#pr-prov
 
 ```text
 # INDEPENDENT REVIEW
-Skill: github-project-orchestrator
+Skill: engineering-orchestrator
 
 Repository: <exact repository>
 Integration Target/Base: <branch + current sha>

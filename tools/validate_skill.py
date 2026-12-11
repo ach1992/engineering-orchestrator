@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural and goal-traceability validator for GitHub Project Orchestrator."""
+"""Structural and goal-traceability validator for Engineering Orchestrator."""
 
 from __future__ import annotations
 
@@ -274,17 +274,12 @@ def validate_traceability(repo_root: Path) -> None:
 
 
 def validate_distribution_docs(repo_root: Path) -> None:
-    from package_platform_skills import RELEASE_ARCHIVES
-    from publish_release import RELEASE_ASSET_NAMES
+    from package_skill import RELEASE_ASSET_NAMES
 
-    docs = (repo_root / "docs" / "PLATFORM-DISTRIBUTIONS.md").read_text(encoding="utf-8")
-    documented = re.findall(r"^\s*\|[^|\n]+\|[ \t]*`([^`]+\.zip)`[ \t]*\|", docs, re.M)
-    expected = {archive for _, archive in RELEASE_ARCHIVES}
-    if set(documented) != expected or len(documented) != len(expected):
-        fail("Documented distribution inventory drifted from the release inventory")
-    assets = expected | {f"{name}.sha256" for name in expected}
-    if set(RELEASE_ASSET_NAMES) != assets or len(RELEASE_ASSET_NAMES) != len(assets):
-        fail("Publisher assets drifted from the documented release inventory")
+    docs = (repo_root / "docs" / "RELEASE.md").read_text(encoding="utf-8")
+    documented = re.findall(r"^\s*\|[ \t]*`([^`]+)`[ \t]*\|", docs, re.M)
+    if sorted(documented) != sorted(RELEASE_ASSET_NAMES):
+        fail("Documented release assets drifted from the canonical inventory")
 
 
 def main() -> int:

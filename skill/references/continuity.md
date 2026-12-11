@@ -70,7 +70,7 @@ Rotate chats/Masters only when useful; context length alone is not a project bou
 Use [relay-transport.md](relay-transport.md) for a user-relayed new-Master prompt. Carry forward any Owner decision or reserved manual step that affects remaining work and cannot be recovered from the linked work item.
 
 ```text
-Use github-project-orchestrator as MASTER.
+Use engineering-orchestrator as MASTER.
 Repository(s): <exact active repository(s)>
 Mode: Recover and continue.
 Project authority: <ADVISORY | MANAGED | AUTONOMOUS_WITH_GATES>

@@ -20,11 +20,10 @@ CHECKS = {
     "helper": ("tests/test_repo_preflight.py",),
     "release-intent": ("tests/test_release_intent.py",),
     "package": ("tests/test_package_skill.py",),
-    "platform": ("tests/test_package_platform_skills.py",),
     "publisher": ("tests/test_publish_release.py",),
     "selection": ("tests/test_validation_selection.py",),
     "fixture": ("-c", "import json; from pathlib import Path; json.loads(Path('design/fixtures/evidence-relay.json').read_text(encoding='utf-8'))"),
-    "build": ("tools/package_platform_skills.py", "skill", "--all"),
+    "build": ("tools/package_skill.py", "skill"),
 }
 FULL = frozenset(CHECKS)
 # These files do not feed a build or automated check. Qwen bootstrap behavior
@@ -37,13 +36,12 @@ PATH_CHECKS = {
     "design/RULE-MAP.md": {"structure", "runtime"},
     "design/EVAL-SCENARIOS.md": {"structure"},
     "design/fixtures/evidence-relay.json": {"fixture"},
-    "docs/PLATFORM-DISTRIBUTIONS.md": {"distribution"},
+    "docs/RELEASE.md": {"distribution"},
     "LICENSE": {"build"},
     "tools/validate_skill.py": {"structure", "distribution", "runtime"},
     "tools/validate_changes.py": FULL,
     "tools/release_intent.py": {"release-intent"},
-    "tools/package_skill.py": {"package", "platform", "publisher", "distribution", "build"},
-    "tools/package_platform_skills.py": {"platform", "publisher", "distribution", "build"},
+    "tools/package_skill.py": {"package", "publisher", "distribution", "build"},
     "tools/publish_release.py": {"publisher", "distribution"},
     **{command[0]: {name} for name, command in CHECKS.items() if command[0].startswith("tests/")},
 }
@@ -158,8 +156,13 @@ def run_checks(repo: Path, selected: frozenset[str]) -> None:
             continue
         print(f"--- {name} ---", flush=True)
         if name == "build":
-            with tempfile.TemporaryDirectory(prefix="gpo-validation-") as output:
-                subprocess.run([sys.executable, *command, output], cwd=repo, env=env, check=True)
+            with tempfile.TemporaryDirectory(prefix="engineering-validation-") as output:
+                subprocess.run(
+                    [sys.executable, *command,
+                     str(Path(output) / "skill.zip"),
+                     str(Path(output) / "skill.zip.sha256")],
+                    cwd=repo, env=env, check=True,
+                )
         else:
             subprocess.run([sys.executable, *command], cwd=repo, env=env, check=True)
     if selected:

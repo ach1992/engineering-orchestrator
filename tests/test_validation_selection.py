@@ -19,7 +19,7 @@ from validate_changes import CHECKS, FULL, changed_paths, checks_for, comparison
 CASES = (
     ("readme", {"README.md": False}, set()),
     ("human docs", {"CHANGELOG.md": False, "QWEN.md": False}, set()),
-    ("distribution prose/inventory", {"docs/PLATFORM-DISTRIBUTIONS.md": False}, {"distribution"}),
+    ("distribution prose/inventory", {"docs/RELEASE.md": False}, {"distribution"}),
     ("project spec", {"docs/PROJECT-SPEC.md": False}, {"structure"}),
     ("goal map", {"design/GOAL-MAP.md": False}, {"structure"}),
     ("rule map", {"design/RULE-MAP.md": False}, {"structure", "runtime"}),
@@ -30,8 +30,7 @@ CASES = (
     ("helper", {"skill/scripts/repo_preflight.py": False}, {"structure", "helper", "build"}),
     ("packaged comment", {"skill/scripts/repo_preflight.py": True}, {"structure", "build"}),
     ("tool comment", {"tools/package_skill.py": True}, set()),
-    ("shared packager", {"tools/package_skill.py": False}, {"package", "platform", "publisher", "distribution", "build"}),
-    ("platform adapter", {"tools/package_platform_skills.py": False}, {"platform", "publisher", "distribution", "build"}),
+    ("canonical packager", {"tools/package_skill.py": False}, {"package", "publisher", "distribution", "build"}),
     ("publisher", {"tools/publish_release.py": False}, {"publisher", "distribution"}),
     ("release intent", {"tools/release_intent.py": False}, {"release-intent"}),
     ("validator dependency", {"tools/validate_skill.py": False}, {"structure", "distribution", "runtime"}),
@@ -90,7 +89,7 @@ with tempfile.TemporaryDirectory() as temporary:
     tool.write_text("#!/usr/bin/env python3\nx = '# changed literal'\n", encoding="utf-8")
     functional = commit(repo, "changed string")
     assert changed_paths(repo, comment) == {"tools/package_skill.py": False}
-    assert select_event(repo, "push", baseline) == {"package", "platform", "publisher", "distribution", "build"}
+    assert select_event(repo, "push", baseline) == {"package", "publisher", "distribution", "build"}
     tool.write_text("#!/usr/bin/env python3\nx = '# changed literal'  # type: str\n", encoding="utf-8")
     directive = commit(repo, "type comment")
     assert changed_paths(repo, functional) == {"tools/package_skill.py": False}
@@ -121,7 +120,7 @@ with tempfile.TemporaryDirectory() as temporary:
     target = commit(repo, "target advances")
     git(repo, "merge", "--no-ff", "--no-edit", "topic")
     assert comparison_base(repo, "pull_request", "", topic) == target
-    expected = {"package", "platform", "publisher", "distribution", "build"}
+    expected = {"package", "publisher", "distribution", "build"}
     assert select_event(repo, "pull_request", pr_head=topic) == expected
     with contextlib.redirect_stdout(io.StringIO()):
         assert select_event(repo, "pull_request", pr_head=baseline) == FULL
@@ -133,7 +132,7 @@ with tempfile.TemporaryDirectory() as temporary:
 with contextlib.redirect_stdout(io.StringIO()), mock.patch("validate_changes.subprocess.run") as run:
     run_checks(ROOT, checks_for({"README.md": False}))
     run.assert_not_called()
-    run_checks(ROOT, checks_for({"docs/PLATFORM-DISTRIBUTIONS.md": False}))
+    run_checks(ROOT, checks_for({"docs/RELEASE.md": False}))
     assert run.call_count == 1
     assert run.call_args.args[0] == [sys.executable, "tools/validate_skill.py", "--distribution-docs"]
 # A selected failing check cannot turn into a successful partial run.

@@ -1,12 +1,12 @@
 # Project Specification
 
-Status: canonical project-level specification for the development of `github-project-orchestrator`.
+Status: canonical project-level specification for the development of `engineering-orchestrator`.
 
 ## 1. Mission
 
-Build and distribute `github-project-orchestrator` as a production-quality portable Agent Skill with validated distributions for every supported platform listed in `docs/PLATFORM-DISTRIBUTIONS.md`. The Skill must be able to take a project-defining prompt/specification plus either an existing authorized GitHub repository or an explicitly resolved repository creation target, establish or reuse that repository safely, and operate as a practical Engineering Master across the full delivery lifecycle.
+Build and distribute `engineering-orchestrator` as a production-quality Agent Skill with one validated canonical release package as defined in `docs/RELEASE.md`. The Skill must be able to take a project-defining prompt/specification plus either an existing authorized GitHub repository or an explicitly resolved repository creation target, establish or reuse that repository safely, and operate as a practical Engineering Master across the full delivery lifecycle.
 
-The platform-neutral runtime under `skill/` is the single behavioral source of truth. Platform distributions may adapt only discovery, packaging, installation, or tool-capability boundaries required by the target platform; they must not fork project-management, engineering, authority, recovery, review, integration, or release semantics.
+The platform-neutral runtime under `skill/` is the single behavioral source of truth. Keep the runtime platform-neutral; other environments may consume the canonical source without separate release adapters or forks of its orchestration behavior.
 
 The Skill should behave like a capable combination of Engineering Project Manager, Technical Lead, Senior Developer, integration owner, and release owner. It must frame and preserve the accepted outcome, establish only the project structure that earns its cost, plan and sequence work, implement directly or delegate bounded Worker tasks, validate and review changes, integrate safely, drive required release/delivery, and keep authoritative project state recoverable by a replacement Master or human without prior chat history.
 
@@ -176,10 +176,9 @@ Do not accept changes solely because they are shorter, more abstract, more elega
 ## 11. Runtime and release strategy
 
 - Current canonical goals, accepted runtime behavior, and current repository/platform requirements are the authority for Skill evolution. Historical releases/tags are evidence, not design or compatibility authority, unless a current requirement explicitly requires compatibility with one.
-- Runtime source lives under `skill/` and remains the single behavioral source for every supported platform.
+- Runtime source lives under `skill/` and remains the single behavioral source.
 - Development-only project/design/validation artifacts live outside `skill/` unless intentionally required at runtime.
-- Runtime releases are versioned, validated, tied to immutable commits, and publish every supported platform artifact plus SHA-256 checksums from the same canonical source and commit. `skill.zip` remains the ChatGPT-compatible artifact name; `docs/PLATFORM-DISTRIBUTIONS.md` owns the current platform/asset inventory.
-- Platform-specific distribution adapters must remain minimal and may not become independently maintained runtime forks.
+- Runtime releases are versioned, validated, tied to immutable commits, and publish only the canonical `skill.zip` and `skill.zip.sha256` from the same immutable commit. `docs/RELEASE.md` describes the release contract.
 - Refactoring must remain coherent, reviewable, and behavior-mapped. Do not split a semantically coupled simplification merely to preserve historical implementation stages, but do not use bulk representation cleanup to bypass staged validation/review or current product guarantees.
 - Use historical releases as optional regression evidence only when they answer a real question.
 
@@ -189,7 +188,7 @@ Do not accept changes solely because they are shorter, more abstract, more elega
 - Do not require Workers, GitHub Projects, Issues, ADRs, dashboards, reports, or additional documents when they do not materially help current delivery or recovery.
 - Do not create periodic optimization workstreams merely because a better tool/process could exist.
 - Do not centralize or duplicate state that is already authoritative and discoverable in Git/GitHub/CI/release/deployment systems.
-- Do not maintain platform-specific forks of canonical orchestration behavior when a packaging/discovery adapter is sufficient.
+- Do not maintain platform-specific forks or separate platform release adapters.
 - Do not sacrifice correctness, security, maintainability, review freshness, rollback safety, authority boundaries, or recoverability for apparent speed.
 - Do not trade agent usability for theoretical formalism.
 
@@ -205,5 +204,5 @@ At minimum:
 - replacement-Master cold recovery is correct and bounded;
 - delegation, review, integration, release, and production evidence remain fresh and identity-safe;
 - unauthorized authority escalation, stale review, false delivery, artificial stops/work, and blind retry regressions are covered by behavior-focused evaluation;
-- every supported distribution named in `docs/PLATFORM-DISTRIBUTIONS.md` is generated and validated from the same canonical runtime without semantic drift;
+- the canonical package and checksum named in `docs/RELEASE.md` are generated and validated from the same immutable runtime without semantic drift;
 - material runtime changes are checked against G01-G16, the canonical Rule map, relevant behavior scenarios, and current release/tooling requirements without requiring obsolete representation compatibility.
