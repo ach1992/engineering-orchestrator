@@ -34,7 +34,7 @@ Do not create documentation tasks or handoff archives solely because work occurr
 
 ## Record maintenance
 
-Update decision-relevant live content in place; replace superseded text rather than appending checkpoints. Retain valid obligations/decisions, material rationale, procedures, consumer links and evidence at their natural owners. Distinguish active from historical decisions; preserve original review, decision and audit history. Link reliably recoverable originals (including acceptance versions needed for active reviews/assignments); otherwise retain necessary facts and provenance before losing the only usable evidence. Use native Git/PR/check/release records for routine progress; do not duplicate obsolete snapshots in comments or archives.
+Update decision-relevant live content in place; replace superseded text rather than appending checkpoints. Retain valid obligations/decisions, material rationale, procedures, consumer links and evidence at their natural owners. Distinguish active from historical decisions. Delete specific erroneous GitHub records on explicit Owner request and preserve the remaining review, decision and audit history. Link reliably recoverable originals (including acceptance versions needed for active reviews/assignments); otherwise retain necessary facts and provenance before losing the only usable evidence. Use native Git/PR/check/release records for routine progress; do not duplicate obsolete snapshots in comments or archives.
 
 ## Bootstrap only what execution needs
 
