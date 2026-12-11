@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.13] - 2026-12-12
+
+### Changed
+
+- Report execution blocks immediately in the current conversation with the exact submitted command or tool call. Keep these incidents out of GitHub and other durable records.
+- Delete specific erroneous GitHub records on explicit Owner request while preserving the rest of the review, decision, and audit history.
+
 ## [2.2.12] - 2026-12-11
 
 ### Changed

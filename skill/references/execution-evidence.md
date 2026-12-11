@@ -15,3 +15,5 @@ Before creating or repeating execution resources, apply [continuity.md](continui
 Inspect the documented operation, error/code, actor, target, inputs and possible state changes. Distinguish invalid inputs, unsupported capabilities, missing technical prerequisites/access and uncertain results. Retain diagnostic/correlation evidence.
 
 Diagnose the actual cause of execution failures. Correct technical errors and use supported alternatives within scope. [Reconcile uncertain writes](authority-gates.md#5-ambiguous-write-outcome) before retrying. Avoid identical retries without new evidence. Continue independent work and report the exact limitation.
+
+If the AI platform or a tool blocks execution, notify the Owner immediately in the current conversation. Include the exact submitted command or tool call in a copyable code block, with the tool, environment, rejection reason and request ID when available. Never record the block in GitHub or any other durable record.

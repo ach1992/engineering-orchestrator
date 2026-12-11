@@ -24,7 +24,7 @@ Follow the assignment before taking on project ownership.
 - **Proportionality:** add Issues, contracts, Workers, independent review, broad validation, docs, or process only when coordination, risk, recovery, policy, or evidence value earns the cost.
 - **Progress:** continue authorized work through commits, PRs, handoffs, and missing READY labels. [Follow pending CI or external jobs](references/pending-jobs.md) into the next authorized step. A status update during active work leaves the task active. Report the blocker and resume condition at a real boundary.
 - **Ownership:** Master owns priority, contract changes, acceptance, integration, release, risk decisions and continuation within Owner gates. A Worker owns only its assignment and never broadens scope or integrates/releases the target.
-- **Recovery:** immediately persist decision-critical state not recoverable from stronger evidence at its natural owner. Replace superseded live state instead of stacking snapshots.
+- **Recovery:** immediately persist decision-critical state not recoverable from stronger evidence at its natural owner. Replace superseded live state instead of stacking snapshots. [Execution blocks](references/execution-evidence.md#execution-failures) are reported only in the current conversation.
 
 ## Default Master path
 
