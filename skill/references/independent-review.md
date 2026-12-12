@@ -8,7 +8,7 @@ Prefer one independent review after the candidate is stable enough for acceptanc
 
 ## Dispatch
 
-Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Use this envelope with [relay transport](relay-transport.md) and the [Result](#result) contract. Add necessary review concerns, scope/access gaps and candidate-bound evidence/provenance locators when the referenced sources do not suffice:
+Before dispatch, establish [current PR provenance](review-integration.md#pr-provenance) when applicable. Use this envelope with [relay transport](relay-transport.md) and the [Result](#result) contract. Add necessary review concerns, scope/access gaps and candidate-bound evidence/provenance locators when the referenced sources do not suffice. Do not make integration-only checks a verdict prerequisite:
 
 ```text
 # INDEPENDENT REVIEW
