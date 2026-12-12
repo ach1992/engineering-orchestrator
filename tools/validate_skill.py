@@ -20,12 +20,12 @@ RUNTIME_REFERENCES = (
     "execution-evidence.md",
     "governance.md",
     "independent-review.md",
-    "interface-specialist.md",
     "master-cycle.md",
     "pending-jobs.md",
     "relay-transport.md",
     "release.md",
     "review-integration.md",
+    "specialist-composition.md",
     "task-contract.md",
     "worker-protocol.md",
 )
