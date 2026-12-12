@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.1] - 2026-12-12
+
+### Improved
+
+- Generalize specialist composition by available capabilities and native contracts. Honor compatible explicit selections; otherwise consult only for material benefit. Reuse valid results, preserve established ownership and authority, and continue supported work when a specialist is unavailable.
+- Consolidate specialist routing without adding a fixed dependency, parallel workflow or protocol. Keep interface-specific decisions and approved implementation latitude with their established owners.
+- Do not make integration-only checks a prerequisite for an independent review verdict; preserve verdict-dependent evidence and all integration gates.
+
+### Validation
+
+- [PR #186](https://github.com/ach1992/engineering-orchestrator/pull/186) was independently approved and integrated with successful [main validation](https://github.com/ach1992/engineering-orchestrator/actions/runs/48906758622). Structural and scenario evidence do not establish observed comparative model performance, which remains open under [Koinon #60](https://github.com/AChWorks/koinon/issues/60).
+
 ## [3.0.0] - 2026-12-12
 
 ### Changed
