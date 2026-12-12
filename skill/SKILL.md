@@ -60,7 +60,7 @@ Load for the assigned role and current decision, not incidental mentions or sett
 | release, deployment, migration, rollback, incident/hotfix, or delivery proof | [release.md](references/release.md) |
 | replacement Master, contradictory/stale context, rotation, or selecting/recovering execution resources | [continuity.md](references/continuity.md) |
 | deciding whether to retain superseded implementation; before encoding a fixed compatibility/operational assumption or limit, or selecting a control, prerequisite, failure policy, or recovery layer; another material engineering concern changes implementation or evidence | [engineering-quality.md](references/engineering-quality.md) |
-| unresolved user-interface judgment could change intended user-visible behavior or interaction | [interface-specialist.md](references/interface-specialist.md) |
+| explicit specialist selection within the assignment, or a material decision, implementation or verification gap that could benefit from specialist expertise (including unresolved interface intent) | [specialist-composition.md](references/specialist-composition.md) |
 | a prompt/result is intended for another agent/chat | [relay-transport.md](references/relay-transport.md) |
 
 ## Worker entry
