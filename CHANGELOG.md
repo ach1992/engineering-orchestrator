@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.2] - 2026-12-18
+
+### Improved
+
+- Resume a specific outcome in a fresh chat while keeping the remaining acceptance criteria, permissions and review requirements in scope.
+- Check existing worktrees, active jobs and shared resources before continuing. Compare the working branch and integration base separately.
+- Select tools by their current behavior and side effects. Reconcile each uncertain write before retrying and check the actual job result when logs are incomplete.
+
+### Validation
+
+- [PR #187](https://github.com/ach1992/engineering-orchestrator/pull/187) passed independent review and [main validation](https://github.com/ach1992/engineering-orchestrator/actions/runs/50260339465).
+
 ## [3.0.1] - 2026-12-12
 
 ### Improved
