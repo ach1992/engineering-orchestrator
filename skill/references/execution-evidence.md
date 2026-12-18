@@ -16,4 +16,6 @@ Inspect the documented operation, error/code, actor, target, inputs and possible
 
 Diagnose the actual cause of execution failures. Correct technical errors and use supported alternatives within scope. [Reconcile uncertain writes](authority-gates.md#5-ambiguous-write-outcome) before retrying. Avoid identical retries without new evidence. Continue independent work and report the exact limitation.
 
-If an AI platform or tool policy explicitly blocks execution, notify the Owner immediately in the current conversation. Supply the tool, environment, rejection reason and request ID when available. Include the submitted call with secrets and sensitive fields redacted. Never record the block in GitHub or any other durable record.
+If the AI platform or a tool blocks execution, notify the Owner immediately in the current conversation. Include the exact submitted command or tool call in a copyable code block, with the tool, environment, rejection reason and request ID when available. Never record the block in GitHub or any other durable record.
+
+Mask only secrets and sensitive fields in that report. Preserve quoting, line breaks and other inputs. A process that ran and failed needs diagnosis. Its nonzero exit alone does not show the tool blocked execution.
