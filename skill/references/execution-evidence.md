@@ -2,7 +2,7 @@
 
 ## Capability selection
 
-For substantive execution, compare the relevant capabilities exposed in this environment. Check the target, identity, readiness and side effects. Discard options that cannot provide the required evidence. Among suitable options prefer the least privilege and lowest total work, including verification. Keep GitHub collaboration on its native route.
+When the choice matters, compare available workflows by target, identity, readiness and side effects. A single tool or a combination may supply the required evidence. Prefer the least privilege and lowest total work, including verification. Keep GitHub collaboration on its native route.
 
 A familiar name or clipped preview can hide a changed contract. Inspect just the missing details that could change the choice. For example, a diagnostic may require literal arguments and separate error output. A shell command with merged output loses that evidence. Never fill gaps with field names or defaults remembered from another tool.
 

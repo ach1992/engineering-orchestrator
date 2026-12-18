@@ -8,15 +8,15 @@ Preserve the minimum active Worker assignment identity before its first push, PR
 
 1. Resolve the exact repository, target, task, role and current authority. A prior chat or handoff is a pointer.
 2. Read the current outcome, constraints, open criterion and unresolved decisions. Inspect relevant changes or exceptions since the handoff.
-3. Compare the checkout with its intended remote branch. Check the integration base separately. Bind checks, environment and release evidence to the relevant revision. Identify blockers, dependencies, risks and active assignments.
+3. Match relevant evidence to the current revision and environment. When the work depends on a checkout, compare it with the intended remote branch and check the integration base separately. Identify blockers, dependencies, risks and active assignments.
 4. Resolve conflicts by checking object, revision, environment and time. Newer authoritative facts supersede stale chat claims. A closed item, previous approval or old green result alone proves little about changed work.
-5. Trace the next valid action to its code, consumer and check. Continue. Expand into older material for gaps or conflicting evidence.
+5. Continue with the next action supported by current evidence. Expand into older material only to resolve gaps or conflicts.
 
 ## 3. Reconciliation
 
 ### Runtime recovery and reuse
 
-Before cloning, provisioning, starting a task or repeating uncertain work, discover the relevant worktrees, installed environments, jobs and sessions. Scope discovery to the project and plausible resources. A partial, filtered, failed or truncated lookup cannot establish absence.
+Before creating or reusing resources, or repeating uncertain work, locate the relevant worktrees, environments, jobs or sessions. Scope discovery to the project and plausible resources. A partial, filtered, failed or truncated lookup cannot establish absence.
 
 Check the canonical remote, task or PR, branch and lineage, dirty or conflicting state, active operations, owner or principal where determinable, environment and consumers. Shared accounts, familiar paths and clean checkouts alone prove neither freshness nor ownership. Two connectors can reach the same filesystem, profile, port, service or database.
 

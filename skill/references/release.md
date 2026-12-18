@@ -12,12 +12,6 @@ Transport success, a green deploy job, or a release record is not enough when ar
 
 Record delivery state in the natural deployment/release system when possible rather than duplicating it in a manager document.
 
-### Custom skill releases
-
-Compare installation drift with the last published package. Preserve useful changes on an authorized source branch. Check whether merging publishes automatically. Review the effective change and verify the package before seeking the [required approvals](../SKILL.md#core-rules).
-
-For an authorized installation, match the release tag to the approved source and verify the asset checksum. After installing that package, compare the active instructions and references with it. Report platform transformations separately.
-
 ## 2. Before production
 
 Use [authority-gates.md](authority-gates.md) for the exact production action and any simultaneous integration/destructive/external effects.
