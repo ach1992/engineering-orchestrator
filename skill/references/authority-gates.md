@@ -76,7 +76,9 @@ When a non-idempotent mutation returns an ambiguous transport/API result:
 5. if lookup is incomplete or absence is not proven, freeze only dependent mutation and continue independent work;
 6. stop only when the unresolved write is the controlling blocker and report the exact object/action/evidence needed.
 
-Apply this to Issue/PR creation, comments, pushes, releases, deployment triggers, and similar writes.
+Apply this to Issue/PR creation, comments, pushes, releases, job launches, deployment triggers and similar writes. For a partial batch verify each effect separately. Preserve confirmed changes, resolve conflicts against current state and isolate unknown outcomes.
+
+A retry key protects only requests within its documented scope and retention window. Verify the original target, principal, request and retained record where applicable. A different account or an expired record can allow a second execution even with the same key.
 
 ## 6. Optimistic concurrency
 

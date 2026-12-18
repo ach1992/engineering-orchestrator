@@ -16,7 +16,7 @@ Typical uses include:
 
 ## Install or update
 
-Download `skill.zip` from [Releases](https://github.com/ach1992/engineering-orchestrator/releases) and upload it as a custom Skill in ChatGPT. Each release includes the ZIP and its SHA-256 checksum. From v3.0.0, use the new Skill ID `engineering-orchestrator` instead of the former ID. Other agents may use the canonical source directly; no separate platform packages are published. See [release and installation](docs/RELEASE.md) for details.
+For ChatGPT, use the published [release package](https://github.com/ach1992/engineering-orchestrator/releases). Follow [installation and verification](docs/RELEASE.md) for checksum checks, updates and other environments.
 
 ## Start using it
 
@@ -34,7 +34,15 @@ Recover current truth from the repository and GitHub, then continue the next val
 
 For a new project whose target repository does not yet exist, provide the project-defining prompt/specification plus the exact intended `OWNER/REPOSITORY`. When creation is authorized and material creation settings are resolved, the Master may create and verify that repository through the same normal gates before continuing.
 
-You can also point the Master at a specific Issue, PR, milestone, release, or project outcome. Durable repository/GitHub evidence remains authoritative when chat history is absent or stale.
+To resume a specific Issue, PR, milestone or release, state the intended outcome and authority. The same review and delivery gates apply.
+
+```text
+Resume Issue #123 in OWNER/REPOSITORY in read-only mode.
+Verify how the chart distinguishes missing data from zero.
+Start with the first unverified case and cite the relevant code and tests.
+```
+
+When chat history is missing or stale, rely on current repository and GitHub evidence.
 
 ## Operating expectations
 

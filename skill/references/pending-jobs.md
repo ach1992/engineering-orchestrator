@@ -4,6 +4,8 @@ Follow jobs within your assignment. Master owns delivery continuation; a read-on
 
 Pending checks, deployments, and external jobs block only dependent work. Do useful independent work first. Reuse the run identity while it progresses. On drift, a stall, or before relying on a terminal result, confirm the target's current revision, required checks, and run attempt. Reuse an observation that already proves this binding.
 
+Keep the exact job ID, including leading zeros. A successful status read or the end of available logs can coexist with running or failed work. Check the underlying run, required stages and exit evidence. For missing output, follow the returned continuation for the same attempt, stage and stream. Identify gaps caused by truncation or expiry.
+
 | Observation | Next action |
 |---|---|
 | Pending | Keep the task active with a supported watch, confirmed event-based resume, or spaced authoritative reads. If an interval expires or a read still shows pending, wait and check again while progress is plausible. Pace reads by expected duration, provider hints, and runtime limits. |
