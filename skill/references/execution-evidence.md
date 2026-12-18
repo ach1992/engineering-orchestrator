@@ -2,13 +2,11 @@
 
 ## Capability selection
 
-Choose the smallest available route that can prove the requested outcome. Compare safety, readiness, data returned and total work. Check the live tool description, inputs and continuation fields when they affect the choice. General server hints may be clipped. Resolve close alternatives by their effects and evidence. Keep GitHub collaboration on its native route.
+For substantive execution, compare the relevant capabilities exposed in this environment. Check the target, identity, readiness and side effects. Discard options that cannot provide the required evidence. Among suitable options prefer the least privilege and lowest total work, including verification. Keep GitHub collaboration on its native route.
 
-Separate source, release, deployed version, exposed capabilities and verified use. Reuse valid observations. Check only decision-relevant gaps. A simple lookup needs no inventory. For a missing reference, use the current schema and native errors. Never infer missing tools from a partial list.
+A familiar name or clipped preview can hide a changed contract. Inspect just the missing details that could change the choice. For example, a diagnostic may require literal arguments and separate error output. A shell command with merged output loses that evidence. Never fill gaps with field names or defaults remembered from another tool.
 
-For unfamiliar tools or ambiguous choices, see [task examples](tool-routes.md). Before creating or repeating resources, reconcile [existing work](continuity.md#runtime-recovery-and-reuse).
-
-For large results, read selected ranges with the matching revision. Select the fields needed for the decision before presenting tool output. Preserve omitted data paths and original error codes. If a client returns an entire Issue, extract active criteria, material decisions, constraints and evidence locators together. Verify relevant updates and exceptions outside that section.
+Distinguish implementation, release, installation, client visibility and actual success. If discovery returns an empty page with a continuation, follow it while a needed capability remains unresolved. Before creating or repeating resources, reconcile [existing work](continuity.md#runtime-recovery-and-reuse).
 
 ## Execution failures
 

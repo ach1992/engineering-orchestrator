@@ -14,7 +14,9 @@ Record delivery state in the natural deployment/release system when possible rat
 
 ### Custom skill releases
 
-Use the canonical GitHub source and compare any installation drift with the last published package. Preserve authorized changes on a reviewable branch. Verify the package and review the effective change before requesting final Owner approval, including any automatic publication on merge. Keep unapproved candidates out of active installations. After publication, match the tag and source, verify the release asset and checksum, install that package on the authorized target, and verify the installed instructions and references. Report any platform transformations separately.
+Compare installation drift with the last published package. Preserve useful changes on an authorized source branch. Check whether merging publishes automatically. Review the effective change and verify the package before seeking the [required approvals](../SKILL.md#core-rules).
+
+For an authorized installation, match the release tag to the approved source and verify the asset checksum. After installing that package, compare the active instructions and references with it. Report platform transformations separately.
 
 ## 2. Before production
 

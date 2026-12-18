@@ -9,23 +9,23 @@ The canonical runtime is under `skill/`. Each new release publishes one installa
 | `skill.zip` | Canonical ChatGPT Skill package with the `engineering-orchestrator/` root, runtime, OpenAI metadata, icon, and repository license. |
 | `skill.zip.sha256` | SHA-256 checksum for the exact ZIP. |
 
-Download the ZIP from [Releases](https://github.com/ach1992/engineering-orchestrator/releases) and upload it as a custom Skill in ChatGPT. The new Skill ID is `engineering-orchestrator`. Replace the previously installed Skill and update prompts to the new ID. Other agents can use the canonical source directly when their environment supports it; separate platform-specific archives are no longer published.
-
-Verify the checksum after downloading both files:
+Download both files from the same [release](https://github.com/ach1992/engineering-orchestrator/releases) and verify the checksum before installation.
 
 ```bash
 sha256sum -c skill.zip.sha256
 ```
 
+For an approved update, first compare the current installation with its original release and preserve any unrecorded work. In ChatGPT, install the verified ZIP as `engineering-orchestrator`. Replace the previous copy and update any prompts that still refer to the former ID. Compare installed instructions and references with the package. Report platform-specific presentation changes separately. Other environments may consume the canonical source directly when supported.
+
 ## Build and validate
 
-Run the full local checks without publishing:
+Run the full local checks without publishing.
 
 ```bash
 python3 tools/validate_changes.py
 ```
 
-Build the deterministic canonical package and checksum:
+Build the deterministic canonical package and checksum.
 
 ```bash
 python3 tools/package_skill.py skill skill.zip skill.zip.sha256
@@ -35,7 +35,7 @@ The build verifies archive membership and file contents against the canonical ru
 
 ## Release discipline
 
-Propose changes in the canonical GitHub repository. Require final Owner approval before publication or installation, including a merge that triggers publication. In ChatGPT, install only the verified release package. Check the installed instructions and references against that package. Keep any platform-specific presentation differences separate from source changes.
+Propose changes in GitHub. Obtain final Owner approval before merge, publication or installation. Account for publication triggered by a merge when confirming the approved effects.
 
 Automatic publication on `main` requires an observed `VERSION` change or introduction, or initial branch creation. An unreadable previous revision fails release-intent detection; it does not authorize publication. `workflow_dispatch` on `main` explicitly requests a release. The separate publication job builds and validates the exact package once before publishing.
 

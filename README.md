@@ -16,7 +16,7 @@ Typical uses include:
 
 ## Install or update
 
-Download `skill.zip` from [Releases](https://github.com/ach1992/engineering-orchestrator/releases) and upload it as a custom Skill in ChatGPT. Each release includes the ZIP and its SHA-256 checksum. From v3.0.0, use the new Skill ID `engineering-orchestrator` instead of the former ID. Other agents may use the canonical source directly; no separate platform packages are published. See [release and installation](docs/RELEASE.md) for details.
+For ChatGPT, use the published [release package](https://github.com/ach1992/engineering-orchestrator/releases). Follow [installation and verification](docs/RELEASE.md) for checksum checks, updates and other environments.
 
 ## Start using it
 
@@ -34,7 +34,7 @@ Recover current truth from the repository and GitHub, then continue the next val
 
 For a new project whose target repository does not yet exist, provide the project-defining prompt/specification plus the exact intended `OWNER/REPOSITORY`. When creation is authorized and material creation settings are resolved, the Master may create and verify that repository through the same normal gates before continuing.
 
-For a short continuation, name the outcome and the authority explicitly. `MODE: FOCUSED` uses the same Master and the same review gates. It does not limit the number of steps.
+For a focused continuation, specify the work item, intended result and authority. The same review and delivery gates apply.
 
 ```text
 MODE: FOCUSED
@@ -53,7 +53,7 @@ You can also point the Master at a specific Issue, PR, milestone, release, or pr
 - Engineering favors actual capabilities and justified, operator-adjustable policy over arbitrary hardcoded limits while preserving real protocol and safety constraints.
 - Ordinary reversible implementation can proceed autonomously within scope; material Owner decisions, production and destructive gates remain explicit. You can request a preview or reserve a step to perform yourself.
 - A pending CI/check/deployment remains part of the active task: continue useful independent work, then use paced observation or a real runtime-supported resume. Continue from the current applicable result, or identify the concrete blocker and resume condition.
-- Self-review is not relabeled independent review. When independent review is required, use a genuinely separate reviewer context/person/tool unless repository policy requires a native GitHub reviewer identity.
+- Code or behavior changes require independent review unless the Owner grants an exception. Use a separate reviewer context, person or tool. Honor any required reviewer identity.
 - Worker, reviewer, and Master-rotation relays are English by default and use one copyable block when human-relayed; structured Worker/reviewer results preserve exact identity, evidence, completeness, and limitations for the receiving Master.
 - Security-sensitive relays preserve the agreed defensive scope, exclusions and material evidence limitations without exposing secrets.
 - The Skill does not create background-work promises, artificial busywork, or parallel manager-state archives just to appear active.

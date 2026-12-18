@@ -6,7 +6,7 @@ Load for first ownership, repository readiness, project structure, substantive I
 
 Resolve the project definition and exact repository target before substantial work. Recover and reuse suitable execution state through [continuity.md](continuity.md).
 
-Apply the kernel Mutation rule to repository and management objects. Avoid duplicate repositories, Issues, labels, milestones, Projects, branches, and documents; incomplete search never proves absence.
+Apply the [Mutation rule](../SKILL.md#core-rules) to repositories, Issues, labels, milestones, Projects, branches and documents.
 
 When the requested repository is absent, resolve material creation settings not already fixed by project policy, create it once within the assigned scope and verify its identity.
 
@@ -34,7 +34,9 @@ Do not create documentation tasks or handoff archives solely because work occurr
 
 ## Record maintenance
 
-Update decision-relevant live content in place; replace superseded text rather than appending checkpoints. Retain valid obligations/decisions, material rationale, procedures, consumer links and evidence at their natural owners. Distinguish active from historical decisions. Delete specific erroneous GitHub records on explicit Owner request and preserve the remaining review, decision and audit history. Link reliably recoverable originals (including acceptance versions needed for active reviews/assignments); otherwise retain necessary facts and provenance before losing the only usable evidence. Use native Git/PR/check/release records for routine progress; do not duplicate obsolete snapshots in comments or archives.
+Update live records in place. Distinguish active decisions from historical ones. Preserve rationale, procedures, consumer links, parked intent and the acceptance revisions needed for active reviews or assignments. Delete a specific erroneous GitHub record only on explicit Owner request. Preserve the remaining review, decision and audit history.
+
+Before shortening a record, locate each open obligation, material decision and unique piece of evidence. Verify any destination links, refresh the original and retain anything that cannot be reliably recovered. Keep reusable guidance in the relevant docs and outcome-specific proof with the PR, check or release. Collapsing sections does not reduce the size of a full-body read.
 
 ## Bootstrap only what execution needs
 
@@ -59,17 +61,13 @@ A new work item must carry a meaningful unresolved outcome, acceptance, dependen
 
 Prefer one coherent work package; apply [meaningful slicing](master-cycle.md#1-choose-work-by-finished-value) rather than implementation-layer boundaries. Use [task-contract.md](task-contract.md) only when its coordination value justifies it, not as a template for every Issue.
 
-Keep the Issue body usable by a fresh chat. Lead with the outcome, material exclusions and next unmet acceptance criterion. Include remaining dependencies, Owner decisions and gates. Link the current PR or proof where needed. Use a short checklist when criteria can be verified separately. Update the live text in place under [record maintenance](#record-maintenance).
+Keep the Issue body usable by a fresh chat. Lead with the outcome, material exclusions and next unmet acceptance criterion. Include remaining dependencies, Owner decisions and gates. Link the current PR or proof where needed. Use a short checklist when criteria can be verified separately. Follow [record maintenance](#record-maintenance) when editing.
 
-When a long-running item mixes independently closable outcomes, keep shared goals and release gates on the parent. Reuse linked work for each result with its own acceptance or blocker. Use a sub-issue only when it adds real coordination value and the project allows it. Keep cross-cutting integration acceptance visible. Separate unrelated additions from the current definition of done.
-
-For example, a release tracks installed acceptance. A linked task can own the behavior of a traffic chart with missing and zero samples. Data lookup, rendering and regression tests normally belong together in that task.
-
-Before shortening an existing record, map every live obligation, material decision and unique evidence item to its retained location. Verify those destinations and refresh the original before editing. Preserve any unverified material. Collapsing headings cannot reduce a full-body API read. Keep reusable technical detail in selectively readable docs and outcome-specific evidence with its PR, check or existing proof.
+When a long-running item mixes independently closable outcomes, keep shared goals, integration acceptance and release gates on the parent. Reuse linked tasks for individual outcomes. Add a sub-issue only when it improves coordination and the project allows it. Keep unrelated additions separate.
 
 Keep PR descriptions current: purpose, material changes, review/delivery limitations and necessary locators. Reuse native work-item/check relationships; add links only for relevant sources not readily discoverable.
 
-When Issues overlap, reconcile unique criteria, dependencies, decisions and evidence at the existing canonical work owner and link the relationship. Consolidation neither proves completion nor authorizes dropping obligations.
+When Issues overlap, consolidate at the existing owner under [record maintenance](#record-maintenance) and link related items. Consolidation alone never proves completion.
 
 Close only when accepted completion is proved or an explicitly authorized not-planned decision applies. Merge alone is not completion when post-integration or delivery evidence remains required. Separate completed component acceptance from pending program/release gates without dropping or duplicating obligations.
 

@@ -2,13 +2,13 @@
 
 ## 1. Persist only what cannot be recovered better elsewhere
 
-Keep durable constraints with the applicable specification, dependency or blocker with the owning work item, and actual changes and checks with Git, PR and CI. Preserve the minimum active Worker assignment identity before its first push, PR or handoff. Capture unfinished intent only when stronger sources leave it ambiguous. Use [governance.md](governance.md) for record maintenance. Avoid chat narration and duplicate snapshots.
+Preserve the minimum active Worker assignment identity before its first push, PR or handoff. Capture unfinished intent only when stronger sources leave it ambiguous. Follow [record maintenance](governance.md#record-maintenance) when updating durable state.
 
 ## 2. Recovery sequence
 
 1. Resolve the exact repository, target, task, role and current authority. A prior chat or handoff is a pointer.
 2. Read the current outcome, constraints, open criterion and unresolved decisions. Inspect relevant changes or exceptions since the handoff.
-3. Match branch and HEAD, base, checks, environment and any release evidence to that criterion. Identify blockers, dependencies, risks and active assignments.
+3. Compare the checkout with its intended remote branch. Check the integration base separately. Bind checks, environment and release evidence to the relevant revision. Identify blockers, dependencies, risks and active assignments.
 4. Resolve conflicts by checking object, revision, environment and time. Newer authoritative facts supersede stale chat claims. A closed item, previous approval or old green result alone proves little about changed work.
 5. Trace the next valid action to its code, consumer and check. Continue. Expand into older material for gaps or conflicting evidence.
 
@@ -20,11 +20,11 @@ Before cloning, provisioning, starting a task or repeating uncertain work, disco
 
 Check the canonical remote, task or PR, branch and lineage, dirty or conflicting state, active operations, owner or principal where determinable, environment and consumers. Shared accounts, familiar paths and clean checkouts alone prove neither freshness nor ownership. Two connectors can reach the same filesystem, profile, port, service or database.
 
-Reuse verified matches. Prefer isolated worktrees for separate branches. Preserve ambiguous work and unrelated services. Avoid reset, overwrites, stashing, duplicate execution and cleanup of uncertain state. When safe isolation is unavailable, report the blocker.
+Reuse verified matches. Prefer isolated worktrees for separate branches. Protect unrelated services. If ownership is uncertain and safe isolation is unavailable, report the blocker.
 
-Keep one active Master per outcome. A fresh chat is a sequential successor. Check for surviving Workers, reviewers and jobs. Resolve overlapping ownership before writing. Other projects can proceed on the same host. Reuse existing coordination without a registry or global lock.
+For a handoff, check for active Workers and reviewers. Resolve overlapping ownership before writing. Other projects can share the host. Reuse existing coordination without a registry or global lock.
 
-Recover an uncertain operation by its stable identity and inspect state and output. Follow [authority-gates.md](authority-gates.md) for reconciliation effects. Launch, readiness and verified completion are distinct. Reuse valid results. If a host disappears, recover pushed work and identify any unverified or lost local changes. Persist runtime locators or retention reasons only when essential and unavailable from stronger evidence.
+Locate surviving jobs and sessions by their original identity and follow [pending work](pending-jobs.md) when needed. Check the [effects of reconciliation](authority-gates.md#2-classify-the-actual-effects) before resuming. Reuse valid results. If a host disappears, recover pushed work and identify unverified or lost local changes. Save essential runtime locators and retention reasons only when unavailable elsewhere.
 
 ## 4. Recoverability test
 

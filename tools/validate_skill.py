@@ -27,7 +27,6 @@ RUNTIME_REFERENCES = (
     "review-integration.md",
     "specialist-composition.md",
     "task-contract.md",
-    "tool-routes.md",
     "worker-protocol.md",
 )
 REQUIRED_PATHS = (
