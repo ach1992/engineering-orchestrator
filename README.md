@@ -34,6 +34,17 @@ Recover current truth from the repository and GitHub, then continue the next val
 
 For a new project whose target repository does not yet exist, provide the project-defining prompt/specification plus the exact intended `OWNER/REPOSITORY`. When creation is authorized and material creation settings are resolved, the Master may create and verify that repository through the same normal gates before continuing.
 
+For a short continuation, name the outcome and the authority explicitly. `MODE: FOCUSED` uses the same Master and the same review gates. It does not limit the number of steps.
+
+```text
+MODE: FOCUSED
+Repository: OWNER/REPOSITORY
+Work item: Issue #123
+Outcome: Verify how the chart distinguishes missing data from zero.
+Authority: READ_ONLY
+Resume from the first unverified case and cite the code and tests.
+```
+
 You can also point the Master at a specific Issue, PR, milestone, release, or project outcome. Durable repository/GitHub evidence remains authoritative when chat history is absent or stale.
 
 ## Operating expectations

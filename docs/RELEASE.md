@@ -35,6 +35,8 @@ The build verifies archive membership and file contents against the canonical ru
 
 ## Release discipline
 
+Propose changes in the canonical GitHub repository. Require final Owner approval before publication or installation, including a merge that triggers publication. In ChatGPT, install only the verified release package. Check the installed instructions and references against that package. Keep any platform-specific presentation differences separate from source changes.
+
 Automatic publication on `main` requires an observed `VERSION` change or introduction, or initial branch creation. An unreadable previous revision fails release-intent detection; it does not authorize publication. `workflow_dispatch` on `main` explicitly requests a release. The separate publication job builds and validates the exact package once before publishing.
 
 Publication requires the exact immutable tag/commit, the correct draft/prerelease state, exactly the two canonical release assets and matching bytes. An existing release is a successful no-op only if these checks pass. Historical releases and their original assets remain unchanged.

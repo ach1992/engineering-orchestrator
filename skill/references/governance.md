@@ -59,7 +59,13 @@ A new work item must carry a meaningful unresolved outcome, acceptance, dependen
 
 Prefer one coherent work package; apply [meaningful slicing](master-cycle.md#1-choose-work-by-finished-value) rather than implementation-layer boundaries. Use [task-contract.md](task-contract.md) only when its coordination value justifies it, not as a template for every Issue.
 
-Keep the Issue body current and actionable: accepted outcome, applicable non-goals, acceptance (keep unmet criteria visible), dependencies, current decisions, unresolved Owner gates and necessary evidence/next-action locators. Reconcile changed directives and checkpoints using [record maintenance](#record-maintenance).
+Keep the Issue body usable by a fresh chat. Lead with the outcome, material exclusions and next unmet acceptance criterion. Include remaining dependencies, Owner decisions and gates. Link the current PR or proof where needed. Use a short checklist when criteria can be verified separately. Update the live text in place under [record maintenance](#record-maintenance).
+
+When a long-running item mixes independently closable outcomes, keep shared goals and release gates on the parent. Reuse linked work for each result with its own acceptance or blocker. Use a sub-issue only when it adds real coordination value and the project allows it. Keep cross-cutting integration acceptance visible. Separate unrelated additions from the current definition of done.
+
+For example, a release tracks installed acceptance. A linked task can own the behavior of a traffic chart with missing and zero samples. Data lookup, rendering and regression tests normally belong together in that task.
+
+Before shortening an existing record, map every live obligation, material decision and unique evidence item to its retained location. Verify those destinations and refresh the original before editing. Preserve any unverified material. Collapsing headings cannot reduce a full-body API read. Keep reusable technical detail in selectively readable docs and outcome-specific evidence with its PR, check or existing proof.
 
 Keep PR descriptions current: purpose, material changes, review/delivery limitations and necessary locators. Reuse native work-item/check relationships; add links only for relevant sources not readily discoverable.
 

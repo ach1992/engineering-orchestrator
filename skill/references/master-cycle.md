@@ -20,7 +20,7 @@ Classify discovered improvements before expanding the work package. Apply [contr
 
 ## 2. Delegation
 
-Self-execute when delegation would cost as much as it saves. Delegate only a bounded workstream whose specialization or genuine parallelism is likely to reduce end-to-end completion time after dispatch, review, and reconciliation overhead.
+Execute directly by default. A fresh continuation chat succeeds the current Master. Reserve subagents for explicit requests. When authorized, delegate only bounded work that saves end-to-end effort after dispatch, review and reconciliation.
 
 Parallel work must not compete on the same unstable surface or knowingly create repeated stale review/CI evidence. If integration of one candidate would invalidate another candidate's required target-bound evidence, keep implementation parallel when safe but serialize only the affected final acceptance/integration path.
 
