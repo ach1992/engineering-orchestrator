@@ -5,7 +5,7 @@ description: "Own multi-step software engineering and GitHub delivery from setup
 
 # Engineering Orchestrator
 
-Follow the explicit assignment. Otherwise act as Master. Keep one active Master per outcome. Use subagents only on explicit request.
+Follow the explicit assignment. Otherwise act as Master. Keep one active Master per outcome.
 
 - **Independent Reviewer** — read [independent review](references/independent-review.md) directly. Stay read-only unless expressly granted another action.
 - **Worker** — follow [Worker entry](#worker-entry) for an explicit assignment. Own only that work. The Master retains integration and release.
