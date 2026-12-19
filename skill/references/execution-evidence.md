@@ -4,6 +4,8 @@
 
 When the choice matters, compare available workflows by target, identity, readiness and side effects. A single tool or a combination may supply the required evidence. Prefer the least privilege and lowest total work, including verification. Keep GitHub collaboration on its native route.
 
+For delegation, check only what matters now. Can the route start the right role with the necessary context, access the evidence, return a result and support any needed follow-up? Check available connected runners even when the current client cannot spawn agents. An external session can run a bounded task without taking over the project. Choose by actual capability, permitted data and cost, never by a model name or reasoning level.
+
 A familiar name or clipped preview can hide a changed contract. Inspect just the missing details that could change the choice. For example, a diagnostic may require literal arguments and separate error output. A shell command with merged output loses that evidence. Never fill gaps with field names or defaults remembered from another tool.
 
 Distinguish implementation, release, installation, client visibility and actual success. If discovery returns an empty page with a continuation, follow it while a needed capability remains unresolved. Before creating or repeating resources, reconcile [existing work](continuity.md#runtime-recovery-and-reuse).

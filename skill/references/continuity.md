@@ -2,7 +2,7 @@
 
 ## 1. Persist only what cannot be recovered better elsewhere
 
-Preserve the minimum active Worker assignment identity before its first push, PR or handoff. Capture unfinished intent only when stronger sources leave it ambiguous. Follow [record maintenance](governance.md#record-maintenance) when updating durable state.
+Follow [Worker assignment identity](task-contract.md#worker-assignment-identity) before dispatch. Capture unfinished intent only when stronger sources leave it ambiguous. Follow [record maintenance](governance.md#record-maintenance) when updating durable state.
 
 ## 2. Recovery sequence
 
@@ -16,15 +16,15 @@ Preserve the minimum active Worker assignment identity before its first push, PR
 
 ### Runtime recovery and reuse
 
-Before creating or reusing resources, or repeating uncertain work, locate the relevant worktrees, environments, jobs or sessions. Scope discovery to the project and plausible resources. A partial, filtered, failed or truncated lookup cannot establish absence.
+Before creating or reusing resources, or repeating uncertain work, locate the relevant worktrees, environments, jobs or sessions. Scope discovery to the project and plausible resources. A partial, filtered, failed or truncated lookup cannot establish absence. An inventory identifies paths. Verify cleanliness in each relevant worktree itself.
 
 Check the canonical remote, task or PR, branch and lineage, dirty or conflicting state, active operations, owner or principal where determinable, environment and consumers. Shared accounts, familiar paths and clean checkouts alone prove neither freshness nor ownership. Two connectors can reach the same filesystem, profile, port, service or database.
 
 Reuse verified matches. Prefer isolated worktrees for separate branches. Protect unrelated services. If ownership is uncertain and safe isolation is unavailable, report the blocker.
 
-For a handoff, check for active Workers and reviewers. Resolve overlapping ownership before writing. Other projects can share the host. Reuse existing coordination without a registry or global lock.
+For a handoff, identify the current Master, Workers and reviewers. Verify the old writer has stopped or transferred control before overlapping writes. Other projects can share the host. Reuse existing coordination without a registry or global lock.
 
-Locate surviving jobs and sessions by their original identity and follow [pending work](pending-jobs.md) when needed. Check the [effects of reconciliation](authority-gates.md#2-classify-the-actual-effects) before resuming. Reuse valid results. If a host disappears, recover pushed work and identify unverified or lost local changes. Save essential runtime locators and retention reasons only when unavailable elsewhere.
+Match surviving jobs and sessions to the original task, parent and attempt. Verify the intended session actually resumed instead of trusting a recent session or a supplied ID. Recheck pending effects and follow [pending work](pending-jobs.md) when needed. Check the [effects of reconciliation](authority-gates.md#2-classify-the-actual-effects) before resuming. Reuse valid results. If a host disappears, recover pushed work and identify unverified or lost local changes. Save essential runtime locators and retention reasons only when unavailable elsewhere.
 
 ## 4. Recoverability test
 
@@ -32,9 +32,9 @@ At a real boundary, can a successor recover the intended result, next unmet crit
 
 ## 5. Rotation
 
-Rotate chats/Masters only when useful; context length alone is not a project boundary. A rotation must not change authority, scope, risk, or accepted outcome.
+After context compression, keep the same role and continue from the first unmet criterion. Recover lost facts after interruption. Replace the Master only on request or when a new context would materially help. Length alone does not require a handoff. Preserve authority, scope, risk and accepted outcome.
 
-Use [relay-transport.md](relay-transport.md) for a user-relayed new-Master prompt. Include any relevant Owner decision or reserved manual step missing at the source. For a focused successor point to the specific result and first missing observation when the locator alone is ambiguous.
+Give a successor direct access to current records when possible. Use [relay-transport.md](relay-transport.md) for a user-relayed new-Master prompt. Include any relevant Owner decision or reserved manual step missing at the source. For a focused successor point to the specific result and first missing observation when the locator alone is ambiguous.
 
 ```text
 Use engineering-orchestrator as MASTER.

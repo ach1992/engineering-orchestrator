@@ -4,7 +4,7 @@ Use an explicit Task Contract only when it materially improves coordination, del
 
 ## When a contract is useful
 
-Persist a contract for Worker assignments and when multi-actor or cross-session coordination, dependencies/decisions another actor or future session must know, high-consequence work, or repository policy needs durable identity. Otherwise keep the work implicit or transient. Reuse an existing suitable Issue/work item rather than creating a parallel contract.
+A read-only question alone needs no Worker assignment. Persist a contract for Worker assignments and when multi-actor or cross-session coordination, dependencies/decisions another actor or future session must know, high-consequence work, or repository policy needs durable identity. Otherwise keep the work implicit or transient. Reuse an existing suitable Issue/work item rather than creating a parallel contract.
 
 Keep one contract for a cohesive outcome across partial commits or PRs. Do not close and recreate it at mechanical implementation seams.
 
@@ -60,13 +60,15 @@ Reconcile affected assignments through [correction/resume](worker-protocol.md#6-
 Before dispatch, persist enough identity for a replacement Master to reconstruct the assignment without chat:
 
 - `Assignment ID`: unique current generation;
-- exact `Repository` and assigned `Worker`;
+- exact `Repository` and assigned `Worker` (logical identity);
 - work item + `Contract Revision`;
 - exact immutable `Base SHA` the assignment was framed against;
 - `Assigned Branch`;
 - immutable `Start HEAD` for the generation, plus the exact `Checkpoint HEAD` for correction/resume;
 - `Integration Target`;
 - assignment-specific scope, acceptance, required validation, action authorizations and constraints not already clear from the referenced contract.
+
+When the runner returns a session or job ID, link it to that assignment for tracking. Save a private locator only if recovery needs it. If dispatch is uncertain, [find the original run](continuity.md#runtime-recovery-and-reuse) before retrying.
 
 The assigned branch must differ from the Integration Target. `Base SHA` remains the historical integration/stacking basis; `Start HEAD` is the immutable generation start and normally equals Base SHA unless intentional stacking/divergence is part of the assignment. Worktree paths are runtime locations, not assignment identity. Normal Worker commits may advance beyond `Start HEAD`; staleness means an external change invalidated assignment assumptions, not that the Worker made progress.
 

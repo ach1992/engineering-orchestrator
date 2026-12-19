@@ -125,6 +125,28 @@ def assert_filters_not_invoked(root: Path) -> None:
     print("PASS preflight-filter-sentinel")
 
 
+def assert_worktrees(repo: Path) -> None:
+    linked = repo.parent / ("کار فارسی linked" if os.name == "nt" else "کار فارسی\r\nlinked")
+    git(repo, "worktree", "add", "-b", "worker", str(linked))
+    (linked / "local.txt").write_text("uncommitted", encoding="utf-8")
+    main = repo_preflight.collect(repo)
+    worker = repo_preflight.collect(linked)
+    paths = {Path(item["worktree"]) for item in main["worktrees"]}
+    if paths != {repo.resolve(), linked.resolve()} or not main["worktrees_complete"]:
+        raise AssertionError(f"incorrect worktree inventory: {main['worktrees']}")
+    if main["dirty"] or not worker["dirty"] or Path(worker["repo_root"]) != linked.resolve():
+        raise AssertionError("dirty state or path leaked between worktrees")
+
+    raw = f"worktree {repo}\0HEAD {main['head']}\0branch refs/heads/main\0\0"
+    for code, output in ((1, raw), (0, ""), (0, raw[:-1]), (0, raw + "worktree other\0\0")):
+        result = subprocess.CompletedProcess([], code, output, "")
+        with patch.object(repo_preflight, "run_git_result", return_value=result):
+            inventory, error = repo_preflight.list_worktrees(repo)
+        if inventory or not error:
+            raise AssertionError("failed or malformed worktree list appears complete")
+    print("PASS preflight-worktrees")
+
+
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     repo = root / "repo"
@@ -138,6 +160,7 @@ with tempfile.TemporaryDirectory() as tmp:
     if clean["dirty"] or not clean["dirty_complete"]:
         raise AssertionError(f"simple clean repository was not proven clean: {clean}")
     print("PASS preflight-clean-identity")
+    assert_worktrees(repo)
 
     old_git_dir = os.environ.get("GIT_DIR")
     old_work_tree = os.environ.get("GIT_WORK_TREE")

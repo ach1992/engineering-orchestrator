@@ -1,6 +1,6 @@
 # Machine Relay Transport
 
-Load only for a **MachineRelay** intended for another agent/chat. Domain references own payload semantics; this file owns transport.
+A **MachineRelay** is a manual transfer through a person. Use only for the [manual route](../SKILL.md#sending-work-and-results). The role defines the content.
 
 Render one complete fenced copy block using the domain template. Before sending, verify:
 
