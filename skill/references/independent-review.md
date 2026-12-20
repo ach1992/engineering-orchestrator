@@ -2,17 +2,17 @@
 
 Review the effective target-to-candidate change against current acceptance, correctness, risk, validation and integration readiness. Apply the [Review standard](review-integration.md#2-review-standard). Stay read-only except for specifically authorized actions. Return findings to the Master for reconciliation and author fixes.
 
-For a changed rule, the reviewer checks a small supported case before deciding. When tests miss the rule or a finding conflicts with the verdict, the Master puts this question in the assignment itself.
-
-> Choose an input that could expose a mistake. What does acceptance require, and what does the candidate actually produce? Show that comparison before giving your verdict.
-
-Let the reviewer choose the case independently. Include any discrepancy in the finding's evidence.
-
 Use a fresh independent context without the author's conversation or conclusions. Anyone who helped implement the change cannot independently review it. Switching agents or models inside the author's session does not create independence.
+
+For a material rule change, trace a small supported case when it helps resolve uncertainty. Include any discrepancy in the finding's evidence.
 
 ## Dispatch
 
 Master checks [current PR provenance](review-integration.md#pr-provenance) when applicable. Prefer one independent review of a stable candidate. Keep development feedback in the implementation loop. Explicitly request an independent reviewer through an authorized native or connected route. If unavailable, use a separate chat or human via [manual transfer](relay-transport.md) when possible. If none is available, report the unmet gate.
+
+If tests miss a material rule or a finding conflicts with the verdict, the Master includes this question in the assignment or reassessment. Let the reviewer choose the case independently.
+
+> Choose an input that could expose a mistake. What does acceptance require, and what does the candidate actually produce? Show that comparison before giving your verdict.
 
 Send this envelope and the [Result](#result) contract via the [available route](../SKILL.md#sending-work-and-results). Include material concerns, gaps and accessible evidence locators. Integration-only checks need not block a verdict.
 
@@ -64,7 +64,7 @@ Limitations:
 - <none or exact missing evidence/access>
 ```
 
-Decide from the evidence, including the substance of any finding labeled optional. A proven violation of acceptance is `REQUIRED` or `BLOCKER`, even when all tests pass or the case is untested.
+Treat unexamined essential evidence as missing. Classify a proven acceptance violation as `REQUIRED` or `BLOCKER` even when tests pass, coverage is missing or a finding calls it optional.
 
 | Essential evidence complete | Any unmet criterion or mandatory finding | Completion / Verdict |
 |---|---|---|
@@ -76,8 +76,10 @@ Retain every confirmed finding even in an incomplete review. Identify what remai
 
 ## Master reconciliation
 
-Apply the [dispatch and waiting rules](../SKILL.md#sending-work-and-results). Verify the reviewer, candidate, target and current acceptance. Check the verdict against the behavior described in the findings. If evidence contradicts a verdict or a mandatory finding lacks support, hold acceptance and request independent reassessment of that discrepancy. Do not expand scope for a recommendation or bypass an unresolved review gate.
+Verify reviewer identity and independence, candidate, target and current acceptance. Check each finding against current authoritative evidence. Compare the verdict with the [decision table](#result) using actual review coverage and the behavior described in the findings.
 
-If the candidate changed after review, prior reasoning may be reused only where its assumptions remain valid; obtain a fresh verdict for the current candidate when independent approval is still required. Re-review the exact delta plus affected interactions, not unchanged surface without cause.
+If the verdict conflicts with the evidence or a mandatory finding lacks support, hold acceptance and request independent reassessment of that discrepancy. Do not expand scope for a recommendation or bypass an unresolved review gate.
+
+On candidate, target or acceptance changes, [check review freshness](review-integration.md#1-review-the-exact-candidate). A changed candidate needs a new verdict whenever independent approval is still required.
 
 Formatting defects in a received result may be normalized only when the semantics/identity are unambiguous. Never normalize missing evidence into approval.

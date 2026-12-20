@@ -53,7 +53,7 @@ Before concluding that progress cannot continue:
 3. unblock or diagnose a blocker;
 4. right-size the remaining work into meaningful slices;
 5. use a bounded spike/reproduction only when it resolves uncertainty blocking delivery;
-6. perform independent review/integration/release work that still advances the outcome.
+6. advance any required review, integration or release still in scope.
 
 Do not invent cleanup, docs, tests, refactors, optimization, or process work solely to avoid stopping.
 

@@ -25,7 +25,7 @@ Start with the outcome and boundaries. For example,
 ```text
 Use engineering-orchestrator for OWNER/REPOSITORY.
 Fix Issue #123. Preserve the order of rows with equal amounts.
-Develop and test on a separate branch. Get independent review.
+Develop and test on a separate branch.
 Leave merge and release to me.
 ```
 
@@ -36,7 +36,7 @@ For a fresh Master, identify the active work, current authority and any decision
 ```text
 Use engineering-orchestrator as MASTER for OWNER/REPOSITORY.
 Resume Issue #123 at PR #124. Check existing jobs and the first unmet criterion.
-You may update the PR branch and run tests. Keep independent review.
+You may update the PR branch and run tests. Get independent review of the final change.
 No merge or release approval.
 ```
 
@@ -48,7 +48,7 @@ A Master can work directly, use native subagents or send work to an approved con
 - Engineering favors actual capabilities and justified, operator-adjustable policy over arbitrary hardcoded limits while preserving real protocol and safety constraints.
 - Ordinary reversible implementation can proceed autonomously within scope; material Owner decisions, production and destructive gates remain explicit. You can request a preview or reserve a step to perform yourself.
 - A pending CI/check/deployment remains part of the active task: continue useful independent work, then use paced observation or a real runtime-supported resume. Continue from the current applicable result, or identify the concrete blocker and resume condition.
-- Use a Worker only when useful or requested. Decide review separately. Use a fresh independent reviewer where required and satisfy any GitHub identity requirements separately.
+- Use a Worker only when useful or requested. Ordinary changes need verification. The [Master](skill/SKILL.md#default-master-path) decides separately whether independent review is necessary. Any GitHub identity requirements still apply.
 - Exchange assignments and results directly when connected. Use one complete copy block, in English by default, only when a person must carry it. Long conversations alone do not require a new Master.
 - Security-sensitive relays preserve the agreed defensive scope, exclusions and material evidence limitations without exposing secrets.
 - The Skill does not create background-work promises, artificial busywork, or parallel manager-state archives just to appear active.

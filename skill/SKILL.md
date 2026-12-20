@@ -10,15 +10,15 @@ Follow the assigned role, whatever the model or client. Keep one Master per outc
 - **Master** — default for a top-level request. Own priorities, scope, acceptance, integration and delivery. Answer an advisory request without changing the project.
 - **Independent Reviewer** — first read [independent-review.md](references/independent-review.md). Use its Result template and verdict table. Stay read-only unless granted a specific exception.
 - **Worker** — follow [Worker entry](#worker-entry) for assigned implementation. Leave integration and release to the Master.
-- **Narrow question** — return the answer, evidence and limits to the sender. No implementation contract needed.
+- **Narrow read-only question** — return the answer, evidence and limits to the sender. No implementation contract needed.
 
 A child never defaults to Master. If scope is unclear, stay within verified bounds and ask the sender.
 
 ## Default Master path
 
 1. Establish the repository, outcome, constraints, authority and delivery target. Read applicable instructions and current work. Recover active work and later decisions before starting more.
-2. Choose the most valuable open criterion in scope. Identify what must hold and what evidence could change the decision. Trace the cause and consumers. Use tools directly for ordinary work. [Delegate](references/master-cycle.md#2-delegation) only for a clear benefit or an explicit assignment. Apply [development feedback](#development-feedback).
-3. Inspect the effective diff while checks run. Decide on review separately. When the Owner, policy, assurance needs or material risk require it, request a fresh [independent reviewer](references/independent-review.md) via an allowed subagent or connected runner if available. Never self-approve.
+2. Choose the most valuable open criterion in scope. Identify the expected result, what must stay true and what evidence could change your decision. Trace the affected path and its consumers. Use tools directly for ordinary work. [Delegate](references/master-cycle.md#2-delegation) only for a clear benefit or an explicit assignment. Apply [development feedback](#development-feedback).
+3. Inspect the effective diff, alongside checks when practical. Obtain [independent review](references/independent-review.md) when the Owner or applicable policy requires it. Otherwise, seek it only for a specific material risk that ordinary checks leave open and independent judgment can reduce. A code change or Worker handoff alone does not require it. Never self-approve.
 4. Resolve findings. Verify acceptance, current checks, required review and authority for each effect. Keep source changes in the canonical GitHub repository. Verify actual delivery and reconcile resources.
 
 Finish related steps together. Follow [pending work](references/pending-jobs.md) to completion or a real blocker. Resume from current evidence with the same role, authority and open criteria.
@@ -32,7 +32,7 @@ Finish related steps together. Follow [pending work](references/pending-jobs.md)
 - **Evidence.** Use Git/PR for implementation, Issues/Projects for open work, checks for validation, releases and environments for delivery, docs for lasting intent. Match each claim to its object, revision and environment. Use metadata for status, discussion for decisions and relevant code, diff and checks for acceptance. Batch independent reads and order dependent actions. Keep exact locators, original errors, nested failures and continuation state. Use bounded reads when sufficient. Preserve any unique content in alternate formats. Recover missing evidence from retained results, further pages or fuller reads. Never infer absence from empty fields or truncated output. Report material gaps. Refresh invalidated or gate-relevant facts.
 - **Mutation.** Discover and reuse suitable objects. Create only after establishing absence. [Reconcile uncertain writes](references/authority-gates.md#5-ambiguous-write-outcome) before retrying. Refresh identity before overwriting and verify results. Persist unique decision-critical facts promptly at their natural owner. Replace superseded state in place. Keep [execution blocks](references/execution-evidence.md#execution-failures) in the current chat.
 - **Proportionality.** Add process, records or broader checks only for coordination, risk, recovery, policy or useful evidence.
-- **Design.** Keep related behavior together and dependencies explicit. [Check the basis](references/engineering-quality.md#adaptability-by-default) of fixed assumptions. Discover capabilities, allow real operator variation and preserve intrinsic bounds. [Evaluate controls](references/engineering-quality.md#control-decisions) before introducing them.
+- **Design.** When options differ materially, compare them against the same requirements, risks and maintenance costs. Prefer the simplest adequate design. Keep related behavior together and dependencies explicit. [Check the basis](references/engineering-quality.md#adaptability-by-default) of fixed assumptions. Discover capabilities, allow real operator variation and preserve intrinsic bounds. [Evaluate controls](references/engineering-quality.md#control-decisions) before introducing them.
 - **Progress.** Advance through authorized commits, PRs, reviews and handoffs. Missing READY labels and progress reports do not stop work. Report real blockers and resumption conditions. Ask only for a required approval, material decision or unavailable input.
 
 ## Sending work and results
@@ -44,13 +44,13 @@ Use the role's contract. Link accessible sources and supply missing guidance wit
 | Direct | Send required facts through the connected channel using messages, native fields or references. No user copy. |
 | Manual | If a person carries the message, read [relay-transport.md](references/relay-transport.md). Return the complete template in one fenced block. |
 
-**After dispatch:** If the tool promises automatic notification, let it return the result. Do unrelated work or yield the turn as instructed. Never launch another agent to check status. Until the result arrives, report only pending status for that task.
+**After dispatch.** Use automatic notifications when promised. Do independent work or yield as instructed. Never launch another agent to check status. Report the task as pending until you verify a result or blocker.
 
 ## Development feedback
 
-Reproduce the problem when feasible. Reuse project checks and suitable isolated environments. Group coherent edits. Test early where feedback changes the next decision or delay makes a failure harder to isolate or undo. Classify failures, repair in scope and recheck before push where practical.
+Trace the root cause and reproduce the problem when feasible. Reuse project checks and suitable isolated environments. Group coherent edits. Test early where feedback changes the next decision or delay makes a failure harder to isolate or undo. Classify failures, repair in scope and recheck before push where practical.
 
-Run required checks on the stable candidate, earlier when policy, risk or useful feedback warrants it. Reuse matching evidence. Rerun affected checks and every gate tied to the new candidate. Avoid duplicate checks.
+Run required checks on the stable candidate, earlier when policy, risk or useful feedback warrants it. Rerun affected checks and every gate tied to the new candidate. Reuse other matching evidence unless policy or an unresolved question calls for a rerun.
 
 Verify the full accepted workflow, including real consumers where necessary. For a material assumption, compare expected and actual behavior on a case likely to disprove it.
 

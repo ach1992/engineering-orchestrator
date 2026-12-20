@@ -4,7 +4,7 @@
 
 When the choice matters, compare available workflows by target, identity, readiness and side effects. A single tool or a combination may supply the required evidence. Prefer the least privilege and lowest total work, including verification. Keep GitHub collaboration on its native route.
 
-For delegation, check that the route can start the role with the needed context, access evidence, return a result and support follow-up. Check connected runners even when the current client cannot spawn agents. Choose by observed capability, permitted data and cost, never by model or reasoning level.
+For delegation, check that the route can start the role with the needed context, access evidence, return a result and support follow-up. Check connected runners even when the current client cannot spawn agents. Respect explicit model choices. Select by demonstrated fit for the task, permitted data and total cost without assuming a particular model or reasoning tier.
 
 If a runner repeats launches or announces decisions too early, reconcile existing work. For future tasks, let the Master invoke the needed role directly when possible. Verify the role's final response before relying on a streamed summary.
 

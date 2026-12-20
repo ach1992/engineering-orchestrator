@@ -33,7 +33,7 @@ Inspect only concerns material to the change: acceptance/scope, architecture fit
 Classify findings against accepted obligations and current evidence:
 
 - `BLOCKER` means demonstrated material unsafe behavior or fundamental incorrectness that prevents integration.
-- `REQUIRED` covers unmet acceptance criteria and concrete material defects that need correction.
+- `REQUIRED` covers an unmet acceptance criterion or a concrete defect material to the current change.
 - `OPTIONAL` is an improvement beyond accepted obligations with no material defect.
 
 Check effective bounds of touched accepted behavior, including inherited dependency/platform limits, against [adaptability by default](engineering-quality.md#adaptability-by-default); no repository-wide constants audit.
@@ -84,7 +84,7 @@ If a merge queue creates a distinct merge-group commit, required queue evidence 
 
 ## 6. Self-authored and independent review
 
-Self-authored work still gets an exact-diff reviewer mindset. When the current envelope requires independent review, load [independent-review.md](independent-review.md); self-review never satisfies that separation.
+Apply the [Master’s review decision](../SKILL.md#default-master-path) even to your own changes. Self-review cannot satisfy a requirement for [independent review](independent-review.md).
 
 ## 7. After integration
 
