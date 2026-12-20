@@ -2,7 +2,11 @@
 
 Review the effective target-to-candidate change against current acceptance, correctness, risk, validation and integration readiness. Apply the [Review standard](review-integration.md#2-review-standard). Stay read-only except for specifically authorized actions. Return findings to the Master for reconciliation and author fixes.
 
-For a changed rule, trace a small supported input that could disprove it. Compare the expected result under current acceptance with what the candidate does. Include the discrepancy in the finding's evidence.
+For a changed rule, the reviewer checks a small supported case before deciding. When tests miss the rule or a finding conflicts with the verdict, the Master puts this question in the assignment itself.
+
+> Choose an input that could expose a mistake. What does acceptance require, and what does the candidate actually produce? Show that comparison before giving your verdict.
+
+Let the reviewer choose the case independently. Include any discrepancy in the finding's evidence.
 
 Use a fresh independent context without the author's conversation or conclusions. Anyone who helped implement the change cannot independently review it. Switching agents or models inside the author's session does not create independence.
 
