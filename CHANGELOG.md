@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## [3.1.0] - 2026-12-20
 
 - Route work by task and available capabilities. Use direct delegation across clients, with manual transfer available for disconnected contexts.
-- Separate reviewer independence, host approvals and delivery authority. Recover active assignments and pending effects across interruptions.
+- Request independent review only for explicit requirements or material risks that ordinary checks leave unresolved. Keep host approvals and delivery authority separate. Recover active assignments and pending effects across interruptions.
 - Preserve unusual Git worktree paths and report incomplete listings. Verify review decisions and synthetic evidence consistency in CI.
 
 ## [3.0.2] - 2026-12-18
