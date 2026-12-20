@@ -21,12 +21,20 @@ For an approved update, first compare the current installation with its original
 
 Use the same verified ZIP. For a project-local install, extract it under `.opencode/skills/` so the entry is `.opencode/skills/engineering-orchestrator/SKILL.md`. Preserve that directory name. Check the effective [skill source](https://opencode.ai/docs/skills/) for a same-name project override of a global copy. The OpenAI display files do not configure OpenCode agents.
 
-Use the installed version's [agents](https://opencode.ai/docs/agents/) and [permissions](https://opencode.ai/docs/permissions/). These checks exercised OpenCode v2.6.5.
+Check [agents](https://opencode.ai/docs/agents/) and [permissions](https://opencode.ai/docs/permissions/) for the installed version. The examples below target OpenCode v2.6.5.
 
 - A CLI entry needs a primary-capable profile. A child can use `mode: subagent`. Use `mode: all` when the same profile needs both. The assignment determines the engineering role.
 - Verify effective skill and evidence access. For a read-only reviewer, restrict writes including shell, MCP tools and further delegation. Use a fresh session. Changing profiles in the author's session keeps its history. A separate directory alone offers no permission boundary.
 - For a connected client, use an approved runner with a retrievable result. A persistent AI Server Agent job can capture `opencode run --format json`. Track the job and session separately. In a noninteractive run, return unresolved decisions to the caller. Do not enable blanket approval to answer a prompt.
 - To resume, confirm the intended project, parent and session. Use an explicit `--session` and verify the returned identity and history. Avoid relying on the last active session. A new parent may not control an existing child. Recover the original run or its result before starting another.
+
+A chat acting as Master can use an approved connection to invoke a read-only profile directly. For example, with an approved provider, an `inspector` profile and a non-sensitive assignment in `$review_request`, use the following in the intended working directory.
+
+```bash
+opencode run --standalone --format json --agent inspector "$review_request" </dev/null
+```
+
+This keeps unrelated shell input out of the prompt. For private inputs, use an approved protected channel. Check for the actual final result and any outstanding child work before acting. Intermediate text can disagree with the reviewer's final verdict.
 
 Smoke-test in an isolated workspace with synthetic input. Verify the effective Skill and reference reads, a bounded assignment and a separate reviewer's returned finding on a known defect. Confirm the parent received that result and the reviewer left the input unchanged. Check updated clients against their installed behavior.
 
