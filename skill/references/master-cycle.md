@@ -28,7 +28,7 @@ Use the simplest path that meets the task. Respect explicit assignments and requ
 | A separate investigation or expert judgment | Give the question, scope, evidence sources and expected answer. Get concise evidence back. Use [specialist guidance](specialist-composition.md) when relevant. |
 | Independent ownership of implementation | Give a [Worker](worker-protocol.md#2-dispatch) a bounded outcome only if expertise, parallelism or saved context justifies the total cost of coordination, retries and verification. |
 
-Use a permitted native subagent or [connected execution route](execution-evidence.md#capability-selection) for useful delegation. Send the role and task directly, track the run, collect the result and verify the work. If no suitable route exists, do what you can yourself. Use [manual transfer](relay-transport.md) only when a separate receiver is needed and reachable that way. Keep required review independent.
+Use a permitted native subagent or [connected runner](execution-evidence.md#capability-selection). [Send the role and task](../SKILL.md#sending-work-and-results), track the run and verify the result. If no suitable route exists, do what you can yourself. Keep required review independent.
 
 Keep concurrent work independent. Check for shared files, ports, databases and other mutable resources even across different worktrees. If integrating one change would invalidate another's required evidence, serialize only the affected acceptance or integration steps.
 

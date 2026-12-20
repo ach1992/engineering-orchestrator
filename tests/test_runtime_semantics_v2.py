@@ -140,8 +140,12 @@ def check_reviewer(protocol: str) -> None:
     ))
     if "(relay-transport.md)" not in result.split(body, 1)[0]:
         raise AssertionError("Reviewer lost the manual result route")
-    decisions = re.findall(r"^\| (Yes|No) \| (Yes|No|Either) \| `([^`]+)` \|$", result, re.M)
-    if sorted(decisions) != sorted([
+    header = "| Essential evidence complete | BLOCKER or REQUIRED | Completion / Verdict |"
+    if result.count(header) != 1:
+        raise AssertionError("Review decision axes missing or reversed")
+    rows = result.split(header, 1)[1].strip().split("\n\n", 1)[0].splitlines()
+    decisions = [tuple(cell.strip().strip("`") for cell in row.strip("|").split("|")) for row in rows[1:]]
+    if len(rows) != 4 or sorted(decisions) != sorted([
         ("No", "Either", "INCOMPLETE / NO_VERDICT"),
         ("Yes", "Yes", "COMPLETE / CHANGES_REQUIRED"),
         ("Yes", "No", "COMPLETE / APPROVE"),

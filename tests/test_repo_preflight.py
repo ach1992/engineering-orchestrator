@@ -127,23 +127,57 @@ def assert_filters_not_invoked(root: Path) -> None:
 
 def assert_worktrees(repo: Path) -> None:
     linked = repo.parent / ("کار فارسی linked" if os.name == "nt" else "کار فارسی\r\nlinked")
-    git(repo, "worktree", "add", "-b", "worker", str(linked))
+    git(repo, "worktree", "add", "--detach", str(linked), "HEAD")
     (linked / "local.txt").write_text("uncommitted", encoding="utf-8")
     main = repo_preflight.collect(repo)
     worker = repo_preflight.collect(linked)
     paths = {Path(item["worktree"]) for item in main["worktrees"]}
-    if paths != {repo.resolve(), linked.resolve()} or not main["worktrees_complete"]:
+    listing = subprocess.run(
+        ["git", "-C", str(repo), "worktree", "list", "--porcelain", "-z"],
+        capture_output=True,
+    )
+    if listing.returncode:
+        if main["worktrees_complete"] or not main["identity_notes"]:
+            raise AssertionError("unsupported listing must report an incomplete inventory")
+    elif paths != {repo.resolve(), linked.resolve()} or not main["worktrees_complete"]:
         raise AssertionError(f"incorrect worktree inventory: {main['worktrees']}")
     if main["dirty"] or not worker["dirty"] or Path(worker["repo_root"]) != linked.resolve():
         raise AssertionError("dirty state or path leaked between worktrees")
 
-    raw = f"worktree {repo}\0HEAD {main['head']}\0branch refs/heads/main\0\0"
+    # Keep positive and negative parser coverage even on Git without porcelain -z.
+    raw = (
+        f"worktree {repo.resolve()}\0HEAD {main['head']}\0branch refs/heads/main\0\0"
+        f"worktree {linked.resolve()}\0HEAD {main['head']}\0detached\0\0"
+    )
+    with patch.object(repo_preflight, "run_git_result", return_value=subprocess.CompletedProcess([], 0, raw, "")):
+        inventory, error = repo_preflight.list_worktrees(repo, repo.resolve(), repo / ".git")
+    if error or inventory[-1]["worktree"] != str(linked.resolve()) or not inventory[-1]["detached"]:
+        raise AssertionError("valid linked worktree failed to round-trip")
     for code, output in ((1, raw), (0, ""), (0, raw[:-1]), (0, raw + "worktree other\0\0")):
         result = subprocess.CompletedProcess([], code, output, "")
         with patch.object(repo_preflight, "run_git_result", return_value=result):
-            inventory, error = repo_preflight.list_worktrees(repo)
+            inventory, error = repo_preflight.list_worktrees(repo, repo.resolve(), repo / ".git")
         if inventory or not error:
             raise AssertionError("failed or malformed worktree list appears complete")
+    # Git may silently omit a damaged registration from a successful listing.
+    backpointer = Path(worker["git_dir"]) / "gitdir"
+    saved = backpointer.read_bytes()
+    try:
+        backpointer.unlink()
+        damaged = repo_preflight.collect(repo)
+        if damaged["worktrees_complete"] or not damaged["identity_notes"]:
+            raise AssertionError("missing linked worktree reported as a complete inventory")
+    finally:
+        backpointer.write_bytes(saved)
+    if listing.returncode == 0 and not repo_preflight.collect(repo)["worktrees_complete"]:
+        raise AssertionError("worktree listing stayed incomplete after repair")
+
+    separate = repo.parent / "separate"
+    git(repo.parent, "init", "--separate-git-dir", str(repo.parent / "metadata"), str(separate))
+    separate_state = repo_preflight.collect(separate)
+    listed = {Path(item["worktree"]) for item in separate_state["worktrees"]}
+    if separate.resolve() not in listed and separate_state["worktrees_complete"]:
+        raise AssertionError("inventory omitted the effective worktree root")
     print("PASS preflight-worktrees")
 
 

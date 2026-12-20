@@ -72,7 +72,7 @@ Retain every confirmed finding even in an incomplete review. Identify what remai
 
 ## Master reconciliation
 
-Master waits for the reviewer's actual result. Verify its identity, completeness, findings and verdict against current acceptance and evidence. If the verdict contradicts the change, hold acceptance and request reassessment with the concrete discrepancy. Challenge an unsupported mandatory finding against the Review standard and seek a corrected independent result through the existing review process. Do not grow scope merely to satisfy a recommendation, silently self-approve, or bypass an unresolved review gate.
+Apply the [dispatch and waiting rules](../SKILL.md#sending-work-and-results). Verify the returned reviewer, candidate, target, acceptance, findings and verdict. If evidence contradicts a verdict or a mandatory finding lacks support, hold acceptance and request independent reassessment of that discrepancy. Do not expand scope for a recommendation or bypass an unresolved review gate.
 
 If the candidate changed after review, prior reasoning may be reused only where its assumptions remain valid; obtain a fresh verdict for the current candidate when independent approval is still required. Re-review the exact delta plus affected interactions, not unchanged surface without cause.
 

@@ -418,7 +418,7 @@ def detect_history_rewrites(repo: Path) -> dict:
     }
 
 
-def list_worktrees(repo: Path) -> tuple[list[dict], str | None]:
+def list_worktrees(repo: Path, root: Path, common_dir: Path) -> tuple[list[dict], str | None]:
     result = run_git_result(repo, "worktree", "list", "--porcelain", "-z")
     if result.returncode:
         return [], f"Git worktree inventory unavailable (exit {result.returncode})."
@@ -444,6 +444,16 @@ def list_worktrees(repo: Path) -> tuple[list[dict], str | None]:
             if "head" not in current or ("branch" in current) == ("detached" in current):
                 return [], incomplete
         worktrees.append(current)
+    # Git can silently skip linked entries whose gitdir backpointer is unreadable.
+    try:
+        registrations = len(os.listdir(common_dir / "worktrees"))
+    except FileNotFoundError:
+        registrations = 0
+    except OSError:
+        return worktrees, "Cannot check local worktree registrations."
+    paths = {Path(item["worktree"]) for item in worktrees}
+    if len(worktrees) != 1 + registrations or len(paths) != len(worktrees) or root not in paths:
+        return worktrees, "Git worktree list disagrees with local registrations or the effective root."
     return worktrees, None
 
 
@@ -473,7 +483,7 @@ def collect(
         push = run_git(repo, "remote", "get-url", "--push", name, check=False) or None
         remotes.append({"name": name, "fetch_url": sanitize_remote_url(fetch), "push_url": sanitize_remote_url(push)})
 
-    worktrees, worktree_error = list_worktrees(repo)
+    worktrees, worktree_error = list_worktrees(repo, root, common_dir)
 
     upstream = run_git(repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}", check=False) or None
 

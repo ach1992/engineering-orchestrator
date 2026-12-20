@@ -5,23 +5,23 @@ description: "Own multi-step software engineering and GitHub delivery from setup
 
 # Engineering Orchestrator
 
-Keep one Master per outcome. Follow the role and authority in the actual request or assignment, regardless of which session or model runs it.
+Follow the assigned role, whatever the model or client. Keep one Master per outcome.
 
 - **Master** — default for a top-level request. Own priorities, scope, acceptance, integration and delivery. Answer an advisory request without changing the project.
-- **Independent Reviewer** — go to [independent review](references/independent-review.md). Stay read-only unless granted a specific exception.
+- **Independent Reviewer** — first read [independent-review.md](references/independent-review.md). Use its Result template and verdict table. Stay read-only unless granted a specific exception.
 - **Worker** — follow [Worker entry](#worker-entry) for assigned implementation. Leave integration and release to the Master.
-- **Asked a narrow question?** Inspect only what it needs. Return the answer, evidence and limits to the sender. No implementation contract needed.
+- **Narrow question** — return the answer, evidence and limits to the sender. No implementation contract needed.
 
-A delegated session never becomes Master by default. If its task or authority is unclear, ask the sender before acting beyond clear scope.
+A child never defaults to Master. If scope is unclear, stay within verified bounds and ask the sender.
 
 ## Default Master path
 
 1. Establish the repository, outcome, constraints, authority and delivery target. Read applicable instructions and current work. Recover active work and later decisions before starting more.
 2. Choose the most valuable open criterion in scope. Identify what must hold and what evidence could change the decision. Trace the cause and consumers. Use tools directly for ordinary work. [Delegate](references/master-cycle.md#2-delegation) only for a clear benefit or an explicit assignment. Apply [development feedback](#development-feedback).
-3. Inspect the effective diff while checks run. Separately decide whether the Owner, policy, assurance needs or material risk require independent review. If required, request a fresh independent reviewer via an allowed subagent or connected runner when available. Wait for the actual verdict. Never self-approve.
+3. Inspect the effective diff while checks run. Decide on review separately. When the Owner, policy, assurance needs or material risk require it, request a fresh [independent reviewer](references/independent-review.md) via an allowed subagent or connected runner if available. Never self-approve.
 4. Resolve findings. Verify acceptance, current checks, required review and authority for each effect. Keep source changes in the canonical GitHub repository. Verify actual delivery and reconcile resources.
 
-Follow [pending work](references/pending-jobs.md) through completion while making independent progress. Continue until the outcome is verified or a real boundary controls it. Resume from current evidence. Preserve role, authority and all open criteria. Finish related steps together.
+Finish related steps together. Follow [pending work](references/pending-jobs.md) to completion or a real blocker. Resume from current evidence with the same role, authority and open criteria.
 
 ## Core rules
 
@@ -37,12 +37,14 @@ Follow [pending work](references/pending-jobs.md) through completion while makin
 
 ## Sending work and results
 
-Use the role's contract for both routes. Link accessible sources. Supply missing guidance and facts within [authorized data and cost](references/authority-gates.md) limits, including provider fallback. Never assume shared history.
+Use the role's contract. Link accessible sources and supply missing guidance within [authorized data and cost](references/authority-gates.md) limits. Never assume shared history.
 
 | Route | Send |
 |---|---|
-| Direct | Send the task or result through the connected channel. Use native fields, short messages or accessible references. Preserve every required fact. No copy block or user relay needed. |
-| Manual | When a person must carry it, use [one standalone block](references/relay-transport.md) with the complete template. |
+| Direct | Send required facts through the connected channel using messages, native fields or references. No user copy. |
+| Manual | If a person carries the message, read [relay-transport.md](references/relay-transport.md). Return the complete template in one fenced block. |
+
+**After dispatch:** If the tool promises automatic notification, let it return the result. Do unrelated work or yield the turn as instructed. Never launch another agent to check status. Until the result arrives, report only pending status for that task.
 
 ## Development feedback
 
@@ -61,7 +63,7 @@ Load for the assigned role and current decision, not incidental mentions or sett
 | Consequential tool or runner choices, uncertain readiness, missing capabilities or execution failures | [execution-evidence.md](references/execution-evidence.md) |
 | Scope, approvals, previews, consequential effects or uncertain writes | [authority-gates.md](references/authority-gates.md) |
 | First ownership, repo readiness or substantive Issue, PR, docs and cross-project decisions | [governance.md](references/governance.md) |
-| Pending checks, uncertain job results or incomplete logs | [pending-jobs.md](references/pending-jobs.md) |
+| Pending agents, checks, uncertain results or incomplete logs | [pending-jobs.md](references/pending-jobs.md) |
 | Priority, risk, delegation, repeated failure, changed requirements, stop or resource lifecycle | [master-cycle.md](references/master-cycle.md) |
 | Explicit multi-actor contract or Worker assignment | [task-contract.md](references/task-contract.md) |
 | Worker dispatch, execution, handoff or correction | [worker-protocol.md](references/worker-protocol.md) |
@@ -71,7 +73,6 @@ Load for the assigned role and current decision, not incidental mentions or sett
 | Resuming prior work, stale facts, rotation or creating and reusing execution resources | [continuity.md](references/continuity.md) |
 | Compatibility, fixed limits, recovery controls or design and verification risks | [engineering-quality.md](references/engineering-quality.md) |
 | Explicit specialist selection or material expertise gap, including unresolved interface intent | [specialist-composition.md](references/specialist-composition.md) |
-| A person must carry a prompt or result between contexts | [relay-transport.md](references/relay-transport.md) |
 
 ## Worker entry
 

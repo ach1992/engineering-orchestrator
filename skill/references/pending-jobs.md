@@ -2,7 +2,7 @@
 
 Follow jobs within your assignment. Master owns delivery continuation; a read-only Reviewer may inspect/await relevant evidence, not repair or advance delivery. Pending evidence is not a pass.
 
-For delegated work, match the result to the active task, session, attempt and candidate. Use the returned session ID. Never invent one or send a new task as a status check. A launch receipt, idle session, successful process exit or cancellation request alone cannot prove completion, acceptance or a stop. Check the actual result and any surviving work. A late report from an earlier assignment cannot replace current evidence.
+For delegated work, match the result to the active task, session, attempt and candidate. Use the returned session ID. A launch receipt, idle session, successful process exit or cancellation request alone cannot prove completion, acceptance or a stop. Check the actual result and any surviving work. A late report from an earlier assignment cannot replace current evidence.
 
 Pending checks, deployments, and external jobs block only dependent work. Do useful independent work first. Reuse the run identity while it progresses. On drift, a stall, or before relying on a terminal result, confirm the target's current revision, required checks, and run attempt. Reuse an observation that already proves this binding.
 
