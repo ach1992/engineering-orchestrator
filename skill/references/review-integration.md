@@ -22,7 +22,9 @@ Use Draft/Ready when the platform or repository gives it useful semantics.
 
 Before adopting a PR, dispatching independent review, or merging, establish or reuse provenance for its current HEAD. Match the source repository and branch to the intended project. Compare the PR creator, each introduced commit’s author and committer, and any authenticated push actor available from GitHub with the accounts expected for the assignment, and check the introduced work against its authorized scope. Git metadata and green CI alone cannot establish origin. If provenance conflicts or remains unexplained, hold the PR and alert Owner. A merge approval request identifies origin, material changes and risks, and exact HEAD.
 
-Master owns the live prerequisite; a Reviewer assesses assigned provenance, and a narrower technical assessment does not clear the gate.
+For shared accounts, also match the assignment, run and resulting change. A shared account alone proves neither authorship nor separation. Master owns this check even when a reviewer only assesses the code.
+
+An independent technical verdict, a platform-required approval and Owner authority are separate. Verify each applicable gate.
 
 ## 2. Review standard
 
@@ -30,13 +32,13 @@ Inspect only concerns material to the change: acceptance/scope, architecture fit
 
 Classify findings against accepted obligations and current evidence:
 
-- `BLOCKER`: evidence-backed material unsafe behavior or fundamental incorrectness; cannot integrate.
-- `REQUIRED`: an unmet accepted obligation or concrete defect material to the current change that must be fixed.
-- `OPTIONAL`: useful improvement without a mandatory basis above.
+- `BLOCKER` means demonstrated material unsafe behavior or fundamental incorrectness that prevents integration.
+- `REQUIRED` covers an unmet acceptance criterion or a concrete defect material to the current change.
+- `OPTIONAL` is an improvement beyond accepted obligations with no material defect.
 
 Check effective bounds of touched accepted behavior, including inherited dependency/platform limits, against [adaptability by default](engineering-quality.md#adaptability-by-default); no repository-wide constants audit.
 
-A mandatory finding identifies the obligation or concrete failure path, current evidence, and smallest repair and verification. A label or style preference alone cannot establish that basis. Assess [proposed controls](engineering-quality.md#control-decisions) against the authorized workflow. Record a proven unmet obligation as a finding. If access prevents assessment, record the missing evidence as a limitation.
+A mandatory finding identifies the obligation or concrete failure path, current evidence, and smallest repair and verification. A label or style preference alone cannot establish that basis. Assess [proposed controls](engineering-quality.md#control-decisions) against the authorized workflow. If access prevents assessment, record the missing evidence as a limitation.
 
 Before executing untrusted contributor changes, inspect changed workflows/install/build/deploy hooks and use least privilege.
 
@@ -82,7 +84,7 @@ If a merge queue creates a distinct merge-group commit, required queue evidence 
 
 ## 6. Self-authored and independent review
 
-Self-authored work still gets an exact-diff reviewer mindset. When the current envelope requires independent review, load [independent-review.md](independent-review.md); self-review never satisfies that separation.
+Apply the [Master’s review decision](../SKILL.md#default-master-path) even to your own changes. Self-review cannot satisfy a requirement for [independent review](independent-review.md).
 
 ## 7. After integration
 

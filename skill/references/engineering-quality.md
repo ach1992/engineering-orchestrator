@@ -56,6 +56,8 @@ Preserve useful failure stage, provider error, correlation, and recovery context
 
 ## Performance, capacity, and cost
 
+When comparing agent workflows, compare accepted outcomes against direct execution on similar tasks. Count elapsed time, failed attempts, corrections, verification and review. Report observed costs separately from estimates. A lower call price alone proves little.
+
 Do not optimize from intuition alone when performance/resource impact is an accepted concern.
 
 Establish a representative baseline/constraint, identify the bottleneck with high-signal evidence when practical, make the smallest justified change, and compare the same workload afterward.

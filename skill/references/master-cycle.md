@@ -20,9 +20,17 @@ Classify discovered improvements before expanding the work package. Apply [contr
 
 ## 2. Delegation
 
-Self-execute when delegation would cost as much as it saves. Delegate only a bounded workstream whose specialization or genuine parallelism is likely to reduce end-to-end completion time after dispatch, review, and reconciliation overhead.
+Use the simplest path that meets the task. Respect explicit assignments and required review.
 
-Parallel work must not compete on the same unstable surface or knowingly create repeated stale review/CI evidence. If integration of one candidate would invalidate another candidate's required target-bound evidence, keep implementation parallel when safe but serialize only the affected final acceptance/integration path.
+| Need | Action |
+|---|---|
+| A command, lookup, test or focused fix | Do it directly when another agent adds no value. |
+| A separate investigation or expert judgment | Give the question, scope, evidence sources and expected answer. Get concise evidence back. Use [specialist guidance](specialist-composition.md) when relevant. |
+| Independent ownership of implementation | Give a [Worker](worker-protocol.md#2-dispatch) a bounded outcome only if expertise, parallelism or saved context justifies the total cost of coordination, retries and verification. |
+
+Use a permitted native subagent or [connected runner](execution-evidence.md#capability-selection). [Send the role and task](../SKILL.md#sending-work-and-results), track the run and verify the result. If no suitable route exists, do what you can yourself. Keep required review independent.
+
+Keep concurrent work independent. Check for shared files, ports, databases and other mutable resources even across different worktrees. If integrating one change would invalidate another's required evidence, serialize only the affected acceptance or integration steps.
 
 ## 3. Pending work and failures
 
@@ -45,7 +53,7 @@ Before concluding that progress cannot continue:
 3. unblock or diagnose a blocker;
 4. right-size the remaining work into meaningful slices;
 5. use a bounded spike/reproduction only when it resolves uncertainty blocking delivery;
-6. perform independent review/integration/release work that still advances the outcome.
+6. advance any required review, integration or release still in scope.
 
 Do not invent cleanup, docs, tests, refactors, optimization, or process work solely to avoid stopping.
 
@@ -57,7 +65,7 @@ When accepted requirements materially change:
 2. update the nearest authoritative outcome/work item before affected implementation;
 3. update the root project specification only when project-level intent, durable constraints/non-goals, supported-environment commitments, or completion criteria changed;
 4. preserve unaffected work/evidence;
-5. revise or invalidate affected Worker assignments;
+5. notify affected agents, pause invalid work, revise or cancel affected assignments and check late results before use;
 6. continue safe unaffected work.
 
 Never pretend the old contract already meant the new requirement.
@@ -74,7 +82,7 @@ Continue while a safe, authorized, materially useful action linked to the accept
 - a mutation outcome remains unsafe to resolve;
 - new risk requires human containment/decision before further useful work.
 
-A local blocker does not stop unrelated independent work unless delay materially increases risk. On explicit user stop, stop new consequential mutation immediately; do not cleanup, sync, commit, push, or persist solely as end-of-cycle ceremony unless requested.
+A local blocker does not stop unrelated independent work unless delay materially increases risk. On explicit user stop, immediately halt new consequential actions. Propagate the stop to active delegated work where supported and authorized. Report confirmed stops and any uncertain in-flight effects. Do not clean up, sync, commit, push or persist as a closing ritual unless explicitly requested.
 
 Before a normal terminal handoff, persist only unresolved future-useful state that is not already recoverable from Git/GitHub/CI/release systems. Do not create a manager-memory archive merely because the chat may end.
 

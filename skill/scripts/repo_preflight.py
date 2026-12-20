@@ -61,15 +61,17 @@ def clean_git_env() -> dict[str, str]:
 
 
 def run_process(command: list[str], *, input_text: str | None = None) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
+    # Text mode would rewrite CR/LF inside paths, even for NUL-delimited Git output.
+    result = subprocess.run(
         command,
-        input=input_text,
+        input=os.fsencode(input_text) if input_text is not None else None,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
-        text=True,
-        errors="surrogateescape",
         check=False,
         env=clean_git_env(),
+    )
+    return subprocess.CompletedProcess(
+        command, result.returncode, os.fsdecode(result.stdout), os.fsdecode(result.stderr)
     )
 
 
@@ -106,7 +108,7 @@ def run_git(
     result = run_git_result(repo, *args, config_overrides=config_overrides)
     if check and result.returncode != 0:
         raise RuntimeError(result.stderr.strip() or "git command failed")
-    return result.stdout.rstrip("\r\n")
+    return result.stdout.removesuffix("\n")
 
 
 @lru_cache(maxsize=1)
@@ -416,6 +418,45 @@ def detect_history_rewrites(repo: Path) -> dict:
     }
 
 
+def list_worktrees(repo: Path, root: Path, common_dir: Path) -> tuple[list[dict], str | None]:
+    result = run_git_result(repo, "worktree", "list", "--porcelain", "-z")
+    if result.returncode:
+        return [], f"Git worktree inventory unavailable (exit {result.returncode})."
+    incomplete = "Incomplete or invalid NUL-delimited worktree inventory."
+    if not result.stdout.endswith("\0\0"):
+        return [], incomplete
+
+    worktrees = []
+    for record in result.stdout[:-2].split("\0\0"):
+        current = {}
+        for field in record.split("\0"):
+            key, _, value = field.partition(" ")
+            if not key or key.lower() in current:
+                return [], incomplete
+            if key in {"worktree", "branch"} and not value:
+                return [], incomplete
+            if key == "HEAD" and not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", value):
+                return [], incomplete
+            current[key.lower()] = normalize_oid(value) if key == "HEAD" else value or True
+        if not record.startswith("worktree "):
+            return [], incomplete
+        if "bare" not in current:
+            if "head" not in current or ("branch" in current) == ("detached" in current):
+                return [], incomplete
+        worktrees.append(current)
+    # Git can silently skip linked entries whose gitdir backpointer is unreadable.
+    try:
+        registrations = len(os.listdir(common_dir / "worktrees"))
+    except FileNotFoundError:
+        registrations = 0
+    except OSError:
+        return worktrees, "Cannot check local worktree registrations."
+    paths = {Path(item["worktree"]) for item in worktrees}
+    if len(worktrees) != 1 + registrations or len(paths) != len(worktrees) or root not in paths:
+        return worktrees, "Git worktree list disagrees with local registrations or the effective root."
+    return worktrees, None
+
+
 def collect(
     repo: Path,
     recovery: bool = False,
@@ -442,20 +483,7 @@ def collect(
         push = run_git(repo, "remote", "get-url", "--push", name, check=False) or None
         remotes.append({"name": name, "fetch_url": sanitize_remote_url(fetch), "push_url": sanitize_remote_url(push)})
 
-    worktrees = []
-    raw = run_git(repo, "worktree", "list", "--porcelain", check=False)
-    current = {}
-    for line in raw.splitlines() + [""]:
-        if not line:
-            if current:
-                worktrees.append(current)
-                current = {}
-            continue
-        key, _, value = line.partition(" ")
-        if key in {"worktree", "HEAD", "branch"}:
-            current[key.lower()] = normalize_oid(value) if key == "HEAD" else value
-        else:
-            current[key] = True if not value else value
+    worktrees, worktree_error = list_worktrees(repo, root, common_dir)
 
     upstream = run_git(repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}", check=False) or None
 
@@ -488,6 +516,8 @@ def collect(
 
     requested_within_worktree = path_is_within(repo, root)
     identity_notes: list[str] = []
+    if worktree_error:
+        identity_notes.append(worktree_error)
     if not requested_within_worktree:
         identity_notes.append(
             "Requested repository context resolves to a different effective worktree; Git commands remained anchored to the requested repository identity."
@@ -511,6 +541,7 @@ def collect(
         **status,
         "remotes": remotes,
         "worktrees": worktrees,
+        "worktrees_complete": worktree_error is None,
         **history,
     }
 

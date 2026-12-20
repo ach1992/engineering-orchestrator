@@ -22,7 +22,7 @@ CHECKS = {
     "package": ("tests/test_package_skill.py",),
     "publisher": ("tests/test_publish_release.py",),
     "selection": ("tests/test_validation_selection.py",),
-    "fixture": ("-c", "import json; from pathlib import Path; json.loads(Path('design/fixtures/evidence-relay.json').read_text(encoding='utf-8'))"),
+    "fixture": ("tests/test_evidence_relay.py",),
     "build": ("tools/package_skill.py", "skill"),
 }
 FULL = frozenset(CHECKS)

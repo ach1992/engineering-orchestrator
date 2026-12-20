@@ -16,33 +16,31 @@ Typical uses include:
 
 ## Install or update
 
-For ChatGPT, use the published [release package](https://github.com/ach1992/engineering-orchestrator/releases). Follow [installation and verification](docs/RELEASE.md) for checksum checks, updates and other environments.
+For ChatGPT, use the published [release package](https://github.com/ach1992/engineering-orchestrator/releases). Follow [installation and verification](docs/RELEASE.md) for checksum checks and updates. [OpenCode](docs/RELEASE.md#opencode) can load the same package.
 
 ## Start using it
 
-For an existing repository, a compact Master prompt is usually enough:
+Start with the outcome and boundaries. For example,
 
 ```text
-Use engineering-orchestrator as MASTER for:
-https://github.com/OWNER/REPOSITORY
-
-Mode: RECOVER, then continue end-to-end.
-Project Authority: AUTONOMOUS_WITH_GATES
-
-Recover current truth from the repository and GitHub, then continue the next valid project action until a genuine external boundary or project completion.
+Use engineering-orchestrator for OWNER/REPOSITORY.
+Fix Issue #123. Preserve the order of rows with equal amounts.
+Develop and test on a separate branch.
+Leave merge and release to me.
 ```
 
 For a new project whose target repository does not yet exist, provide the project-defining prompt/specification plus the exact intended `OWNER/REPOSITORY`. When creation is authorized and material creation settings are resolved, the Master may create and verify that repository through the same normal gates before continuing.
 
-To resume a specific Issue, PR, milestone or release, state the intended outcome and authority. The same review and delivery gates apply.
+For a fresh Master, identify the active work, current authority and any decisions missing from the linked records.
 
 ```text
-Resume Issue #123 in OWNER/REPOSITORY in read-only mode.
-Verify how the chart distinguishes missing data from zero.
-Start with the first unverified case and cite the relevant code and tests.
+Use engineering-orchestrator as MASTER for OWNER/REPOSITORY.
+Resume Issue #123 at PR #124. Check existing jobs and the first unmet criterion.
+You may update the PR branch and run tests. Get independent review of the final change.
+No merge or release approval.
 ```
 
-When chat history is missing or stale, rely on current repository and GitHub evidence.
+A Master can work directly, use native subagents or send work to an approved connected runner. For example, a chat without native subagents can still request an independent reviewer in OpenCode if the connection can start a separate session, provide scoped evidence and return the result. OpenCode can also start as Master. No specific model, plugin or second manager is required.
 
 ## Operating expectations
 
@@ -50,8 +48,8 @@ When chat history is missing or stale, rely on current repository and GitHub evi
 - Engineering favors actual capabilities and justified, operator-adjustable policy over arbitrary hardcoded limits while preserving real protocol and safety constraints.
 - Ordinary reversible implementation can proceed autonomously within scope; material Owner decisions, production and destructive gates remain explicit. You can request a preview or reserve a step to perform yourself.
 - A pending CI/check/deployment remains part of the active task: continue useful independent work, then use paced observation or a real runtime-supported resume. Continue from the current applicable result, or identify the concrete blocker and resume condition.
-- Self-review is not relabeled independent review. When independent review is required, use a genuinely separate reviewer context/person/tool unless repository policy requires a native GitHub reviewer identity.
-- Worker, reviewer, and Master-rotation relays are English by default and use one copyable block when human-relayed; structured Worker/reviewer results preserve exact identity, evidence, completeness, and limitations for the receiving Master.
+- Use a Worker only when useful or requested. Ordinary changes need verification. The [Master](skill/SKILL.md#default-master-path) decides separately whether independent review is necessary. Any GitHub identity requirements still apply.
+- Exchange assignments and results directly when connected. Use one complete copy block, in English by default, only when a person must carry it. Long conversations alone do not require a new Master.
 - Security-sensitive relays preserve the agreed defensive scope, exclusions and material evidence limitations without exposing secrets.
 - The Skill does not create background-work promises, artificial busywork, or parallel manager-state archives just to appear active.
 

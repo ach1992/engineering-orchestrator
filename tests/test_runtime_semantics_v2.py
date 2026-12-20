@@ -138,12 +138,31 @@ def check_reviewer(protocol: str) -> None:
         "- Candidate", "- Pull Request", "- Work item/acceptance", "Findings", "  Evidence",
         "  Impact", "  Action", "  Verification", "Residual risk", "Limitations",
     ))
-    activation = result.split(body, 1)[0]
-    if "MachineRelay" not in activation or "(relay-transport.md)" not in activation:
-        raise AssertionError("Reviewer result must activate relay transport at the call site")
-    for pair in ("INCOMPLETE / NO_VERDICT", "COMPLETE / CHANGES_REQUIRED", "COMPLETE / APPROVE"):
-        if f"`{pair}`" not in result:
-            raise AssertionError(f"Independent review lost decision: {pair}")
+    if "(relay-transport.md)" not in result.split(body, 1)[0]:
+        raise AssertionError("Reviewer lost the manual result route")
+    header = "| Essential evidence complete | Any unmet criterion or mandatory finding | Completion / Verdict |"
+    if result.count(header) != 1:
+        raise AssertionError("Review decision axes missing or reversed")
+    rows = result.split(header, 1)[1].strip().split("\n\n", 1)[0].splitlines()
+    decisions = [tuple(cell.strip().strip("`") for cell in row.strip("|").split("|")) for row in rows[1:]]
+    if len(rows) != 4 or sorted(decisions) != sorted([
+        ("No", "Either", "INCOMPLETE / NO_VERDICT"),
+        ("Yes", "Yes", "COMPLETE / CHANGES_REQUIRED"),
+        ("Yes", "No", "COMPLETE / APPROVE"),
+    ]):
+        raise AssertionError(f"Inconsistent review decision table: {decisions}")
+
+
+def check_routes(kernel: str, references: Path) -> None:
+    routes = section(kernel, "## Sending work and results")
+    rows = re.findall(r"^\| (Direct|Manual) \| ([^|\n]+) \|$", routes, re.M)
+    if sorted((route, "(references/relay-transport.md)" in action) for route, action in rows) != [
+        ("Direct", False), ("Manual", True)
+    ]:
+        raise AssertionError("Only a human-mediated transfer routes to copy-block formatting")
+    for name in ("independent-review.md", "worker-protocol.md"):
+        if "(../SKILL.md#sending-work-and-results)" not in (references / name).read_text(encoding="utf-8"):
+            raise AssertionError(f"{name} lost the shared transport decision")
 
 
 def check_rotation(continuity: str) -> None:
@@ -214,6 +233,7 @@ def main() -> None:
         raise AssertionError("development evaluation leaked back into the packaged runtime")
 
     references = SKILL / "references"
+    check_routes(kernel.read_text(encoding="utf-8"), references)
     check_worker(
         (references / "task-contract.md").read_text(encoding="utf-8"),
         (references / "worker-protocol.md").read_text(encoding="utf-8"),

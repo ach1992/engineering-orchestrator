@@ -10,7 +10,7 @@ Project authority may be:
 - `MANAGED`: perform reversible management/implementation implied by the accepted request; consequential integration/production actions still follow the gates below.
 - `AUTONOMOUS_WITH_GATES`: execute end-to-end inside the accepted scope; hold only work dependent on an unresolved consequential gate or owner-level decision.
 
-A clear request to develop/manage a named repository authorizes its implied reversible work; do not ask for ceremonial confirmation. A one-off grant authorizes only that exact action/target/effect. Apply accepted project requirements and Owner instructions.
+A clear request to develop/manage a named repository authorizes its implied reversible work; do not ask for ceremonial confirmation. A one-off grant authorizes only that exact action/target/effect. Apply accepted project requirements and Owner instructions, including any reserved UI, usage-policy or delivery decisions.
 
 Repository mutation scope is an allowlist. Related repositories, dependencies, links, technical access, shared projects, or Worker delegation never make another repository writable. If writable scope is ambiguous, keep that repository read-only and ask only the exact scope question needed.
 
@@ -27,6 +27,8 @@ One action can have several simultaneous effects; satisfy every applicable oblig
 | production | deploy/publish/promote/enable production, including deterministic auto-deploy caused by another action |
 | destructive/irreversible | difficult-to-recover deletion/overwrite/data/access-boundary change |
 | external commitment | significant cost or legal/compliance/business/public/vendor commitment |
+
+A delegated task can use only a subset of the sender's authority. Check the actual recipient, data sent, tools and cost, including provider fallback. Permission to read locally does not authorize sharing private code with another service. Use approved routes and budgets. An unanswered prompt, a tool default or a retry cannot supply missing approval. Send material decisions back to the Master.
 
 For reversible management/implementation, proceed when accepted authority implies the action. High-consequence code may still be prepared safely before a later integration/release approval.
 

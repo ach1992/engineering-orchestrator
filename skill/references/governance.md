@@ -34,6 +34,8 @@ Do not create documentation tasks or handoff archives solely because work occurr
 
 ## Record maintenance
 
+Keep GitHub authoritative for project state. Sessions and plugin memory are working context. Keep essential private locators in approved private storage. Avoid per-agent Issues and transcript dumps.
+
 Update live records in place. Distinguish active decisions from historical ones. Preserve rationale, procedures, consumer links, parked intent and the acceptance revisions needed for active reviews or assignments. Delete a specific erroneous GitHub record only on explicit Owner request. Preserve the remaining review, decision and audit history.
 
 Before shortening a record, locate each open obligation, material decision and unique piece of evidence. Verify any destination links, refresh the original and retain anything that cannot be reliably recovered. Keep reusable guidance in the relevant docs and outcome-specific proof with the PR, check or release. Collapsing sections does not reduce the size of a full-body read.
