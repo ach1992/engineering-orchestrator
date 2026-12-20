@@ -140,7 +140,7 @@ def check_reviewer(protocol: str) -> None:
     ))
     if "(relay-transport.md)" not in result.split(body, 1)[0]:
         raise AssertionError("Reviewer lost the manual result route")
-    header = "| Essential evidence complete | BLOCKER or REQUIRED | Completion / Verdict |"
+    header = "| Essential evidence complete | Any unmet criterion or mandatory finding | Completion / Verdict |"
     if result.count(header) != 1:
         raise AssertionError("Review decision axes missing or reversed")
     rows = result.split(header, 1)[1].strip().split("\n\n", 1)[0].splitlines()

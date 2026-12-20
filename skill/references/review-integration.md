@@ -32,13 +32,13 @@ Inspect only concerns material to the change: acceptance/scope, architecture fit
 
 Classify findings against accepted obligations and current evidence:
 
-- `BLOCKER`: evidence-backed material unsafe behavior or fundamental incorrectness; cannot integrate.
-- `REQUIRED`: an unmet accepted obligation or concrete defect material to the current change that must be fixed.
-- `OPTIONAL`: useful improvement without a mandatory basis above.
+- `BLOCKER` means demonstrated material unsafe behavior or fundamental incorrectness that prevents integration.
+- `REQUIRED` covers unmet acceptance criteria and concrete material defects that need correction.
+- `OPTIONAL` is an improvement beyond accepted obligations with no material defect.
 
 Check effective bounds of touched accepted behavior, including inherited dependency/platform limits, against [adaptability by default](engineering-quality.md#adaptability-by-default); no repository-wide constants audit.
 
-A mandatory finding identifies the obligation or concrete failure path, current evidence, and smallest repair and verification. A label or style preference alone cannot establish that basis. Assess [proposed controls](engineering-quality.md#control-decisions) against the authorized workflow. Record a proven unmet obligation as a finding. If access prevents assessment, record the missing evidence as a limitation.
+A mandatory finding identifies the obligation or concrete failure path, current evidence, and smallest repair and verification. A label or style preference alone cannot establish that basis. Assess [proposed controls](engineering-quality.md#control-decisions) against the authorized workflow. If access prevents assessment, record the missing evidence as a limitation.
 
 Before executing untrusted contributor changes, inspect changed workflows/install/build/deploy hooks and use least privilege.
 

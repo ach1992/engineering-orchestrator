@@ -2,7 +2,7 @@
 
 Review the effective target-to-candidate change against current acceptance, correctness, risk, validation and integration readiness. Apply the [Review standard](review-integration.md#2-review-standard). Stay read-only except for specifically authorized actions. Return findings to the Master for reconciliation and author fixes.
 
-For a changed rule, pick a small case that could expose a mistake, especially if tests miss it. Derive the expected result from acceptance, then trace the actual change. Report any mismatch with the evidence. Green checks alone cannot decide it.
+For a changed rule, trace a small supported input that could disprove it. Compare the expected result under current acceptance with what the candidate does. Include the discrepancy in the finding's evidence.
 
 Use a fresh independent context without the author's conversation or conclusions. Anyone who helped implement the change cannot independently review it. Switching agents or models inside the author's session does not create independence.
 
@@ -60,9 +60,9 @@ Limitations:
 - <none or exact missing evidence/access>
 ```
 
-Choose the result for this exact envelope:
+Decide from the evidence, including the substance of any finding labeled optional. A proven violation of acceptance is `REQUIRED` or `BLOCKER`, even when all tests pass or the case is untested.
 
-| Essential evidence complete | BLOCKER or REQUIRED | Completion / Verdict |
+| Essential evidence complete | Any unmet criterion or mandatory finding | Completion / Verdict |
 |---|---|---|
 | No | Either | `INCOMPLETE / NO_VERDICT` |
 | Yes | Yes | `COMPLETE / CHANGES_REQUIRED` |
@@ -72,7 +72,7 @@ Retain every confirmed finding even in an incomplete review. Identify what remai
 
 ## Master reconciliation
 
-Apply the [dispatch and waiting rules](../SKILL.md#sending-work-and-results). Verify the returned reviewer, candidate, target, acceptance, findings and verdict. If evidence contradicts a verdict or a mandatory finding lacks support, hold acceptance and request independent reassessment of that discrepancy. Do not expand scope for a recommendation or bypass an unresolved review gate.
+Apply the [dispatch and waiting rules](../SKILL.md#sending-work-and-results). Verify the reviewer, candidate, target and current acceptance. Check the verdict against the behavior described in the findings. If evidence contradicts a verdict or a mandatory finding lacks support, hold acceptance and request independent reassessment of that discrepancy. Do not expand scope for a recommendation or bypass an unresolved review gate.
 
 If the candidate changed after review, prior reasoning may be reused only where its assumptions remain valid; obtain a fresh verdict for the current candidate when independent approval is still required. Re-review the exact delta plus affected interactions, not unchanged surface without cause.
 
