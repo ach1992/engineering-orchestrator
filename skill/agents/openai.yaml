@@ -1,12 +1,12 @@
 interface:
-  display_name: Engineering Orchestrator
-  short_description: Own software engineering, review, release, and GitHub-based project continuity
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
+  display_name: "Engineering Orchestrator"
+  short_description: "Own software engineering, review, release and project continuity"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
 policy:
   products:
-  - chatgpt
-  - codex
-  - api
-  - atlas
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
   allow_implicit_invocation: true
