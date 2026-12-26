@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0] - 2026-12-26
+
+- Use GitHub by default and honor an explicit local Git choice for each repository. Recover mixed projects without treating a checkout, remote or outage as a change of authority.
+- Match checks to the actual uncommitted patch and verify the original account and target before retrying an uncertain operation.
+- Guide work from a supplied diff when tools are unavailable. Open references as needed and prefer native delegation when eligible routes are equally suitable.
+- Shorten the OpenAI display description and normalize icon paths while keeping the same artwork and product settings.
+
 ## [3.1.0] - 2026-12-20
 
 - Route work by task and available capabilities. Use direct delegation across clients, with manual transfer available for disconnected contexts.
