@@ -1,6 +1,8 @@
 # Engineering Orchestrator
 
-An Agent Skill for end-to-end software engineering and delivery, using GitHub as the project source of truth. It combines an engineering project manager and senior developer workflow: recover current project state from Git/GitHub, choose the highest-value next action, implement or delegate bounded work, review and integrate safely, and drive release work to verified completion without unnecessary process or manual `continue` nudges.
+An Agent Skill for end-to-end software engineering and delivery. It recovers project state, chooses the next useful action, implements or delegates work, reviews and integrates changes, and verifies delivery.
+
+GitHub is the source of truth by default. You can explicitly choose local Git for an individual repository, even if it has a GitHub remote. With only files or a diff in chat, you can get analysis or a proposed patch with verification gaps identified.
 
 ## Why use it
 
@@ -29,7 +31,7 @@ Develop and test on a separate branch.
 Leave merge and release to me.
 ```
 
-For a new project whose target repository does not yet exist, provide the project-defining prompt/specification plus the exact intended `OWNER/REPOSITORY`. When creation is authorized and material creation settings are resolved, the Master may create and verify that repository through the same normal gates before continuing.
+For a new repository, provide the project brief and exact GitHub `OWNER/REPOSITORY` or explicitly choose a local Git target. Once creation is authorized and the settings are clear, the Master can create and verify the repository.
 
 For a fresh Master, identify the active work, current authority and any decisions missing from the linked records.
 

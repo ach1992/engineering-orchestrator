@@ -6,9 +6,9 @@ Follow [Worker assignment identity](task-contract.md#worker-assignment-identity)
 
 ## 2. Recovery sequence
 
-1. Resolve the exact repository, target, task, role and current authority. A prior chat or handoff is a pointer.
+1. Confirm the task, role and current authority. Recover each [canonical repository](../SKILL.md#core-rules) and its target ref. A prior chat or handoff is a pointer.
 2. Read the current outcome, constraints, open criterion and unresolved decisions. Inspect relevant changes or exceptions since the handoff.
-3. Match relevant evidence to the current revision and environment. When the work depends on a checkout, compare it with the intended remote branch and check the integration base separately. Identify blockers, dependencies, risks and active assignments.
+3. Match relevant evidence to the current revision and environment. For a checkout, compare HEAD with the expected working ref and revision. Check the integration base separately. Verify remote state when authoritative or otherwise required. Identify blockers, dependencies, risks and active assignments.
 4. Resolve conflicts by checking object, revision, environment and time. Newer authoritative facts supersede stale chat claims. A closed item, previous approval or old green result alone proves little about changed work.
 5. Continue with the next action supported by current evidence. Expand into older material only to resolve gaps or conflicts.
 
@@ -18,13 +18,13 @@ Follow [Worker assignment identity](task-contract.md#worker-assignment-identity)
 
 Before creating or reusing resources, or repeating uncertain work, locate the relevant worktrees, environments, jobs or sessions. Scope discovery to the project and plausible resources. A partial, filtered, failed or truncated lookup cannot establish absence. An inventory identifies paths. Verify cleanliness in each relevant worktree itself.
 
-Check the canonical remote, task or PR, branch and lineage, dirty or conflicting state, active operations, owner or principal where determinable, environment and consumers. Shared accounts, familiar paths and clean checkouts alone prove neither freshness nor ownership. Two connectors can reach the same filesystem, profile, port, service or database.
+Check the canonical repository, task or PR, branch and lineage, dirty or conflicting state, active operations, owner or principal where determinable, environment and consumers. Shared accounts, familiar paths and clean checkouts alone prove neither freshness nor ownership. Two connectors can reach the same filesystem, profile, port, service or database.
 
 Reuse verified matches. Prefer isolated worktrees for separate branches. Protect unrelated services. If ownership is uncertain and safe isolation is unavailable, report the blocker.
 
 For a handoff, identify the current Master, Workers and reviewers. Verify the old writer has stopped or transferred control before overlapping writes. Other projects can share the host. Reuse existing coordination without a registry or global lock.
 
-Match surviving jobs and sessions to the original task, parent and attempt. Verify the intended session actually resumed instead of trusting a recent session or a supplied ID. Recheck pending effects and follow [pending work](pending-jobs.md) when needed. Check the [effects of reconciliation](authority-gates.md#2-classify-the-actual-effects) before resuming. Reuse valid results. If a host disappears, recover pushed work and identify unverified or lost local changes. Save essential runtime locators and retention reasons only when unavailable elsewhere.
+Match surviving jobs and sessions to the original task, parent and attempt. Verify the intended session actually resumed instead of trusting a recent session or a supplied ID. Recheck pending effects and follow [pending work](pending-jobs.md) when needed. Check the [effects of reconciliation](authority-gates.md#2-classify-the-actual-effects) before resuming. Reuse valid results. If a host disappears, recover what surviving sources prove and flag lost or unverified changes. Save essential runtime locators and retention reasons only when unavailable elsewhere.
 
 ## 4. Recoverability test
 
@@ -38,7 +38,7 @@ Give a successor direct access to current records when possible. Use [relay-tran
 
 ```text
 Use engineering-orchestrator as MASTER.
-Repository(s): <exact active repository(s)>
+Repository(s): <exact active repositories, identifying any Owner-selected local Git repository>
 Mode: Recover and continue.
 Project authority: <ADVISORY | MANAGED | AUTONOMOUS_WITH_GATES>
 Repository mutation scope: <exact authorized repositories>

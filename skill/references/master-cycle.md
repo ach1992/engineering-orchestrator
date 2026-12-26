@@ -28,7 +28,7 @@ Use the simplest path that meets the task. Respect explicit assignments and requ
 | A separate investigation or expert judgment | Give the question, scope, evidence sources and expected answer. Get concise evidence back. Use [specialist guidance](specialist-composition.md) when relevant. |
 | Independent ownership of implementation | Give a [Worker](worker-protocol.md#2-dispatch) a bounded outcome only if expertise, parallelism or saved context justifies the total cost of coordination, retries and verification. |
 
-Use a permitted native subagent or [connected runner](execution-evidence.md#capability-selection). [Send the role and task](../SKILL.md#sending-work-and-results), track the run and verify the result. If no suitable route exists, do what you can yourself. Keep required review independent.
+Use a permitted native subagent or [connected runner](execution-evidence.md#capability-selection). Prefer native when both fit equally well. [Send the role and task](../SKILL.md#sending-work-and-results), track the run and verify the result. If no suitable route exists, do what you can yourself. Keep required review independent.
 
 Keep concurrent work independent. Check for shared files, ports, databases and other mutable resources even across different worktrees. If integrating one change would invalidate another's required evidence, serialize only the affected acceptance or integration steps.
 
@@ -93,7 +93,7 @@ Apply this to any temporary resource, regardless of provider or resource type. R
 At a real purpose/completion/validation/integration/handoff boundary, reconcile only the task's relevant resources:
 
 1. Verify identity/ownership, actual consumers, in-flight work and unique uncommitted/unpushed state. Check pending review, tests, deployment, diagnostic/audit evidence, rollback and other-project dependencies.
-2. Preserve needed unique state and transfer minimal valuable evidence to its natural durable GitHub owner where appropriate. Completion or merge alone does not prove a resource is no longer needed.
+2. Preserve unique work. Keep essential evidence at its natural durable source. Completion or merge alone does not prove a resource is no longer needed.
 3. Release/stop/remove only resources proved task-owned, no longer needed and safely disposable under [authority-gates.md](authority-gates.md). Never destroy dirty/shared state, force-delete or stop another actor's service for tidiness.
 4. Verify the effect before claiming cleanup succeeded. If ownership, safety, outcome or authority is uncertain, retain the resource and report its exact reason/decision at the boundary.
 

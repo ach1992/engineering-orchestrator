@@ -34,11 +34,13 @@ Do not create documentation tasks or handoff archives solely because work occurr
 
 ## Record maintenance
 
-Keep GitHub authoritative for project state. Sessions and plugin memory are working context. Keep essential private locators in approved private storage. Avoid per-agent Issues and transcript dumps.
+Follow the [repository choice](../SKILL.md#core-rules). Reuse native GitHub records where applicable. For local Git, start with refs and commits. Keep only missing decisions, assignments and evidence in an authorized durable record.
+
+Sessions and plugin memory are working context. Keep essential private locators in approved private storage. Avoid per-agent Issues and transcript dumps.
 
 Update live records in place. Distinguish active decisions from historical ones. Preserve rationale, procedures, consumer links, parked intent and the acceptance revisions needed for active reviews or assignments. Delete a specific erroneous GitHub record only on explicit Owner request. Preserve the remaining review, decision and audit history.
 
-Before shortening a record, locate each open obligation, material decision and unique piece of evidence. Verify any destination links, refresh the original and retain anything that cannot be reliably recovered. Keep reusable guidance in the relevant docs and outcome-specific proof with the PR, check or release. Collapsing sections does not reduce the size of a full-body read.
+Before shortening a record, locate each open obligation, material decision and unique piece of evidence. Verify any destination links, refresh the original and retain anything that cannot be reliably recovered. Keep reusable guidance in the relevant docs and outcome-specific proof with its work item, PR, check or release. Collapsing sections does not reduce the size of a full-body read.
 
 ## Bootstrap only what execution needs
 
@@ -81,13 +83,13 @@ Use an existing meaningful `type:idea` label/convention when appropriate, but pr
 
 ### Coordination structures
 
-Keep labels sparse and operationally useful. Use Projects/milestones when they reduce coordination cost across substantive items/releases. For multi-repository outcomes, keep one small global outcome/dependency/release spine while local Issues/PRs/CI remain authoritative in each repository; coordination never widens repository mutation scope. Do not mirror every local task into a central management artifact.
+Keep labels sparse and operationally useful. Use Projects/milestones when they reduce coordination cost across substantive items/releases. Across repositories, keep one view of the outcome, dependencies and release. Keep each repository’s work items, changes, checks and write permissions separate. Avoid duplicating backlogs.
 
 ## Project navigation
 
 If authoritative knowledge is materially fragmented, add or improve one lightweight project map/index in the most natural durable location. If no established location exists, prefer a short `README.md` section; otherwise use `docs/project-map.md`. Point to where truth lives—specification, architecture, active work, decisions, release/runbook—rather than copying status.
 
-Prefer native GitHub relationships/closing links for work-item, dependency, PR, and release traceability instead of mirroring live state in prose. Do not maintain a parallel manager-memory archive.
+On GitHub, prefer native relationships and closing links to trace work, dependencies, PRs and releases. Do not maintain a parallel manager-memory archive.
 
 ## Durable decisions and agent instructions
 

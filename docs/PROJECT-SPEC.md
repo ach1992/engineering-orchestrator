@@ -4,7 +4,7 @@ Status: canonical project-level specification for the development of `engineerin
 
 ## 1. Mission
 
-Build and distribute `engineering-orchestrator` as a production-quality Agent Skill with one validated canonical release package as defined in `docs/RELEASE.md`. The Skill must be able to take a project-defining prompt/specification plus either an existing authorized GitHub repository or an explicitly resolved repository creation target, establish or reuse that repository safely, and operate as a practical Engineering Master across the full delivery lifecycle.
+Build and distribute `engineering-orchestrator` as a production-quality Agent Skill with one validated canonical release package as defined in `docs/RELEASE.md`. Given a project brief, safely reuse an authorized repository or establish an explicitly resolved creation target. GitHub is the default for each repository. The Owner can explicitly select a specific local Git repository. Support the full engineering lifecycle in either case.
 
 The platform-neutral runtime under `skill/` is the single behavioral source of truth. Keep the runtime platform-neutral; other environments may consume the canonical source without separate release adapters or forks of its orchestration behavior.
 

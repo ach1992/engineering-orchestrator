@@ -16,6 +16,8 @@ Before review/integration, establish the current envelope:
 
 A review applies only while the effective change and material assumptions it reviewed remain current. For edited acceptance records, establish equivalent governing requirements before reusing a verdict; otherwise refresh affected review and required approvals. If the candidate or target changes, inspect the exact delta and refresh only affected analysis/evidence. Prior reasoning may remain useful; prior approval/verdict never automatically transfers to a different candidate.
 
+For work received without a PR, match its source, base and exact diff to the authorized scope and any applicable assignment and run.
+
 Use Draft/Ready when the platform or repository gives it useful semantics.
 
 ### PR provenance
